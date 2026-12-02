@@ -15,6 +15,8 @@ Itens registrados para as próximas versões. Não implementar até o pedido de 
   toque (hoje são dois passos: Cancelar tentativas e depois Reenviar). Não implementado.
 - **Backlog novo (18/11/2026, sugestão de PU2PYC):** #106 escolher o som de cada notificação (mensagem, ACK, digi).
   Não implementado.
+- **Backlog novo (02/12/2026, mantenedor):** #110 tela "Apoie o projeto" (PT2VHF Support: Pix, Buy Me a Coffee e
+  GitHub Sponsors com configuração assinada), portada do Mesh Analyzer v0.7.0. Em PR, sem versão nova.
 - **Backlog novo (24/11/2026, relato de PY4XV):** #109 estações LoRa APRS recebidas por RF aparecem no Log, mas não
   no mapa nem em Estações (falta decodificar posição comprimida). Correção em PR, sem versão nova.
 - **Backlog novo (18/11/2026, sugestão de PU2PYC):** #107 campo do servidor APRS-IS sempre em minúsculo ao digitar.
@@ -3789,3 +3791,50 @@ pacotes não comprimidos e Mic-E continuam iguais; testes unitários cobrindo o 
 
 **Status (24/11/2026):** registrado; correção em PR, sem versão nova (aguardar autorização).
 
+
+### 110. Tela "Apoie o projeto" (PT2VHF Support): contribuição voluntária por Pix, Buy Me a Coffee e GitHub Sponsors
+_Pedido do mantenedor em 02/12/2026: portar para o Android o módulo PT2VHF Support já publicado no PT2VHF Mesh
+Analyzer v0.7.0 (repositório `alexpmr/PT2VHF-Mesh-Analyzer`, tag `v0.7.0`, `docs/support/` e
+`mesh_analyzer/support/`), com o mesmo contrato, a mesma chave e a mesma configuração assinada._
+
+**Regras do produto:** o app continua 100% gratuito, sem publicidade, sem assinatura obrigatória, sem restrição de
+função e sem diferença entre quem contribui e quem não contribui. Nenhuma função consulta o módulo; falha dele nunca
+trava, atrasa ou derruba o restante.
+
+**Contrato (igual ao Mesh Analyzer):**
+- Nada é consultado até o usuário abrir a tela; a consulta roda em segundo plano.
+- Baixar `https://www.pt2vhf.com/api/support.json` (até 16 KiB) e `support.json.sig` (até 1 KiB) por HTTPS com cadeia e
+  nome do servidor conferidos, TLS 1.2+, tempo limite 8 s, sem redirecionamento, sem cookies, sem identificador do
+  aparelho. User-Agent `PT2VHF-APRS-Client/<versão>`.
+- Assinatura Ed25519 sobre os bytes recebidos, antes de ler o JSON. Chave embutida `c166fd0e203c8a4c`
+  (`wq5Jb4iLSJ4G1O1eb8aH+rUFa2HTVQFMLYbb8PUE9GQ=`), lista de revogadas vazia, algoritmo fixo no código.
+- JSON estrito (UTF-8 sem BOM, sem chave duplicada, sem ponto flutuante, sem null, profundidade até 6, textos até 512,
+  sem caracteres de controle/invisíveis) e esquema fechado (campo desconhecido recusado; datas UTC; chave Pix com
+  dígitos de CPF/CNPJ; nome até 25 e cidade até 15; valores sugeridos; endereços por comparação exata).
+- Validade (`expires_at` no futuro, `issued_at` até 4 h à frente, validade total até 366 dias) e versão (sem
+  rollback; mesma versão com conteúdo diferente recusada). Só então cache e estado com gravação atômica.
+- Falha de rede: cache revalidado de até 24 h. Falha de segurança: desabilita, apaga o cache e bloqueia até a próxima
+  validação. Sem chave embutida: módulo desligado, sem rede. Nova consulta após 1 h; após falha, 60 s dobrando até 1 h.
+  Em qualquer falha: "Contribuições temporariamente indisponíveis".
+- Endereços aceitos só por igualdade exata: `https://github.com/sponsors/alexpmr`, `https://buymeacoffee.com/pt2vhf`,
+  `https://www.pt2vhf.com`; abertos no navegador padrão, com o servidor de destino visível ao lado do link.
+- Pix Copia e Cola e QR Code gerados no aparelho, valores em decimal exato, idênticos caractere a caractere à
+  referência (`pix.py`, vetores de `test_support_pix.py`); valores sugeridos, valor digitado R$ 1,00 a R$ 10.000,00 e
+  valor livre; aviso fixo para conferir o beneficiário no banco; copiar usa o código em memória; chave Pix fora de
+  logs; o valor não sai do aparelho.
+- Botão ♥ Apoie o projeto em lugar visível e na aba Sobre; textos em pt, en, es, fr e it; nada disso na API para
+  outros apps (`ApiReceiver`).
+
+**Google Play:** a política de pagamentos do Play só dispensa o faturamento do Google para gorjeta 100% ao criador
+(pagamento entre pessoas) e não cita Pix. Proposta: tela só no APK do site; o build do Play (`-Pplay=true`) esconde
+o botão. Decisão do mantenedor pendente.
+
+**Critérios de aceite:** testes portados da referência (assinatura ausente/trocada/de outra chave/revogada/byte
+alterado, algoritmo diferente, JSON não estrito, campo desconhecido, vencida/do futuro, rollback/replay, cache
+revalidado e descartado quando adulterado, redirecionamento recusado, endereços proibidos, vetores do BR Code, logs sem
+dados sensíveis, nenhuma chave privada versionada, lista de chaves confiáveis = exatamente a chave de produção e
+revogadas vazia); suíte inteira e CI verdes; com o app montado, a tela mostra os meios da configuração publicada.
+Pendência só do mantenedor: ler o QR Code no app do banco e conferir o nome do beneficiário.
+
+**Status (02/12/2026):** registrado; implementação em PR em rascunho, sem versão nova (proposta: 1.5, aguardar
+autorização; nada no Google Play).
