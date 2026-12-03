@@ -136,6 +136,13 @@ Primeira versão pública depois da 0.1.9 (reúne as candidatas QA 0.1.10 a 0.1.
 - Beacon com ambiguidade de posição, frequência de voz, altitude e corner pegging editável; seletor visual
   de símbolo; alertas de estações favoritas; API opcional para outros apps ([API.md](API.md)).
 
+## Apoie o projeto (próxima versão, #110)
+
+O app é e continuará 100% gratuito, sem publicidade e sem funções restritas. No APK do site, o botão **♥** (topo e
+aba Sobre) abre a tela de contribuição voluntária por Pix, Buy Me a Coffee e GitHub Sponsors. Os meios vêm de uma
+configuração assinada publicada em www.pt2vhf.com e só são consultados quando a tela é aberta. O build do Google
+Play não tem a tela. Detalhes de segurança em [`docs/support/README.md`](docs/support/README.md).
+
 ## Desenvolvimento
 
 ```bash

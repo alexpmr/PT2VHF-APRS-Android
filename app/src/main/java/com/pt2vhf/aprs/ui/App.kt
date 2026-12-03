@@ -29,10 +29,12 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.ui.platform.testTag
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Info
@@ -121,6 +123,7 @@ fun App(onExit: () -> Unit) {
     var settings by remember { mutableStateOf(Settings.load(context)) }
     var tab by rememberSaveable { mutableStateOf(Tab.MAP) }
     var showSettings by rememberSaveable { mutableStateOf(!settings.configured) }
+    var showSupport by rememberSaveable { mutableStateOf(false) } // #110
     var selectedStation by rememberSaveable { mutableStateOf<String?>(null) }
     var chatWith by rememberSaveable { mutableStateOf<String?>(null) }
     var updateDismissed by rememberSaveable { mutableStateOf<String?>(null) }
@@ -166,7 +169,8 @@ fun App(onExit: () -> Unit) {
         Scaffold(
             containerColor = Pal.ground,
             topBar = { if (!keyboardVisible) TopBar(settings, onSettings = { showSettings = true }, onRadio = { tab = Tab.RADIO },
-                updateAvailable = updateState.available != null, onUpdate = { forceUpdateDialog = true }) },
+                updateAvailable = updateState.available != null, onUpdate = { forceUpdateDialog = true },
+                onSupport = { showSupport = true }) },
             bottomBar = {
                 if (!keyboardVisible) NavigationBar(containerColor = Pal.bar) {
                     Tab.entries.forEach { t ->
@@ -215,6 +219,8 @@ fun App(onExit: () -> Unit) {
                 selectedStation = null; chatWith = target; replyToId = null; tab = Tab.MESSAGES
             })
         }
+        // #110: tela "Apoie o projeto" (só no APK do site; nunca no build do Google Play).
+        if (showSupport && SupportModule.enabled) SupportDialog(onDismiss = { showSupport = false })
         if (showSettings && !banner) {
             SettingsDialog(settings, onDismiss = { if (settings.configured) showSettings = false }, onSave = {
                 Settings.save(context, it); settings = Settings.load(context); showSettings = false
@@ -283,7 +289,8 @@ fun App(onExit: () -> Unit) {
 }
 
 @Composable
-private fun TopBar(settings: Settings, onSettings: () -> Unit, onRadio: () -> Unit, updateAvailable: Boolean, onUpdate: () -> Unit) {
+private fun TopBar(settings: Settings, onSettings: () -> Unit, onRadio: () -> Unit, updateAvailable: Boolean, onUpdate: () -> Unit,
+                   onSupport: () -> Unit) {
     val context = LocalContext.current
     val status by AprsRepository.status.collectAsState()
     val beaconResults by AprsRepository.beaconResults.collectAsState()
@@ -355,6 +362,10 @@ private fun TopBar(settings: Settings, onSettings: () -> Unit, onRadio: () -> Un
             if (updateAvailable) TextButton(onClick = onUpdate) {
                 Text("⬆", color = Pal.yellow, fontSize = 18.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.semantics { contentDescription = UiText.text(R.string.update_badge) })
+            }
+            // #110: botão ♥ Apoie o projeto, sempre visível no topo (ausente no build do Google Play).
+            if (SupportModule.enabled) IconButton(onClick = onSupport, modifier = Modifier.testTag("supportButton")) {
+                Icon(Icons.Filled.Favorite, contentDescription = UiText.text(R.string.support_button_hint), tint = Color(0xFFFF6B8B))
             }
             IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = UiText.text(R.string.settings), tint = Pal.text) }
         }

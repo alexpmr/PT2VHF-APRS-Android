@@ -2,6 +2,13 @@
 
 ## Próxima versão — não lançada
 
+- **Apoie o projeto (#110, PT2VHF Support):** botão **♥** no topo e na aba Sobre abre a tela de contribuição
+  voluntária por Pix (QR Code e Pix Copia e Cola gerados no aparelho), Buy Me a Coffee e GitHub Sponsors. Só aparecem
+  os meios de uma configuração assinada (Ed25519) publicada em www.pt2vhf.com; qualquer falha mostra
+  "Contribuições temporariamente indisponíveis" e o resto do app segue igual. O app continua 100% gratuito, sem
+  publicidade e sem diferença entre quem contribui e quem não contribui. **Só no APK do site:** o build do Google
+  Play não tem a tela. Mesmo contrato do PT2VHF Mesh Analyzer v0.7.0 (`docs/support/README.md`). **Não testado em
+  aparelho físico; a leitura do QR Code no app do banco fica com o mantenedor.**
 - **Colaboradores:** PY4XV entra como apoiador na aba Sobre (Android e iOS); no iOS PY6TL também passa a aparecer.
 
 ## Não lançado — preparação para a Google Play

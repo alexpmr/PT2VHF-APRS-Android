@@ -6,12 +6,13 @@ plugins {
 
 // Versão única do app; o site (updates.json) e o aviso de atualização usam este valor.
 // Release solicitada pelo mantenedor. versionCode > v0.1.0 para atualização sem perda de dados.
-val appVersionName = "1.4"
-val appVersionCode = 20
+val appVersionName = "1.5"
+val appVersionCode = 21
 
 // Canal Google Play: `./gradlew bundleRelease -Pplay=true`. A Play proíbe que o app se atualize fora da loja,
 // então nesse build o aviso de nova versão do site (#39) fica desligado. Sem a propriedade = APK do site.
-val playBuild = (findProperty("play") as String?)?.toBoolean() == true
+// #110: o mesmo build esconde a tela "Apoie o projeto" (política de pagamentos do Play; decisão pendente do mantenedor).
+val playBuild = providers.gradleProperty("play").orNull == "true"
 
 android {
     namespace = "com.pt2vhf.aprs"
@@ -24,6 +25,8 @@ android {
         versionCode = appVersionCode
         versionName = appVersionName
         buildConfigField("boolean", "SELF_UPDATE", (!playBuild).toString())
+        buildConfigField("boolean", "SUPPORT_SCREEN", (!playBuild).toString())
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // Assinatura vinda dos segredos do GitHub Actions (nunca do repositório).
@@ -71,5 +74,15 @@ dependencies {
     implementation("org.osmdroid:osmdroid-android:6.1.20")
     // #68 Android Auto (modelos da biblioteca Car App)
     implementation("androidx.car.app:app:1.4.0")
+    // #110 PT2VHF Support: verificação Ed25519 (Android só tem Ed25519 nativo na API 33+; minSdk é 26) e QR Code local.
+    // Tink: Google, Apache-2.0. ZXing core: Apache-2.0, Java puro, sem acesso à rede.
+    implementation("com.google.crypto.tink:tink-android:1.24.0")
+    implementation("com.google.zxing:core:3.5.4")
     testImplementation("junit:junit:4.13.2")
+    // #110: teste de interface da tela de apoio em emulador (CI), só no androidTest.
+    androidTestImplementation(composeBom)
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }
