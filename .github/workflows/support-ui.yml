@@ -54,6 +54,14 @@ jobs:
             ./gradlew --no-daemon connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
             mkdir -p support-shots && adb pull /sdcard/Android/data/com.pt2vhf.aprs/files/support-shots support-shots || true
 
+      # Cópia das capturas no próprio log (base64), para quem não consegue baixar artefatos.
+      - name: Print screenshots
+        if: always()
+        run: |
+          find support-shots -name '*.png' | sort | while read -r f; do
+            echo "SHOT-BEGIN $f"; base64 -w0 "$f"; echo; echo "SHOT-END $f"
+          done
+
       - name: Upload screenshots and reports
         if: always()
         uses: actions/upload-artifact@v4
