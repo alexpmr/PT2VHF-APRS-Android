@@ -6,6 +6,9 @@ ou pelo próprio áudio do celular (modem AFSK 1200).
 
 **Download oficial:** https://www.pt2vhf.com/android
 
+**Google Play:** em preparação. O build da loja é gerado com `./gradlew bundleRelease -Pplay=true` (sem o aviso de
+atualização do site); guia, política de privacidade e ficha da loja em [docs/play](docs/play/README.md).
+
 ## Recursos da versão 1.4
 
 - APRS-IS com servidor à escolha (padrão `soam.aprs2.net:14580`, lista de servidores ou "Outro…"),
@@ -132,6 +135,19 @@ Primeira versão pública depois da 0.1.9 (reúne as candidatas QA 0.1.10 a 0.1.
 - Tracklog com cor, espessura, opacidade, retenção e exportação GPX.
 - Beacon com ambiguidade de posição, frequência de voz, altitude e corner pegging editável; seletor visual
   de símbolo; alertas de estações favoritas; API opcional para outros apps ([API.md](API.md)).
+
+## Novidades da 1.5 (candidata de teste, não publicada)
+
+- Estações **LoRa APRS** (posição comprimida) aparecem no mapa e em Estações (#109).
+- Tela **Apoie o projeto** (♥), só no APK do site (#110).
+- Nome do app **PT2VHF APRS Client** e Android 16 (`targetSdk` 36).
+
+## Apoie o projeto (1.5, #110)
+
+O app é e continuará 100% gratuito, sem publicidade e sem funções restritas. No APK do site, o botão **♥** (topo e
+aba Sobre) abre a tela de contribuição voluntária por Pix, Buy Me a Coffee e GitHub Sponsors. Os meios vêm de uma
+configuração assinada publicada em www.pt2vhf.com e só são consultados quando a tela é aberta. O build do Google
+Play não tem a tela. Detalhes de segurança em [`docs/support/README.md`](docs/support/README.md).
 
 ## Desenvolvimento
 
