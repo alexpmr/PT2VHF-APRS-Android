@@ -70,6 +70,29 @@ class SupportScreenTest {
         }
     }
 
+    /**
+     * Lê a área de transferência. Desde o Android 10 a leitura depende de foco; no teste o foco está na janela do
+     * Dialog, então a leitura usa a permissão do shell (READ_CLIPBOARD_IN_BACKGROUND) só durante a consulta.
+     */
+    private fun readClipboard(): String? {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        automation.adoptShellPermissionIdentity("android.permission.READ_CLIPBOARD_IN_BACKGROUND")
+        try {
+            var copied: String? = null
+            repeat(15) {
+                InstrumentationRegistry.getInstrumentation().runOnMainSync {
+                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                    copied = clipboard.primaryClip?.getItemAt(0)?.text?.toString()
+                }
+                if (copied != null) return copied
+                Thread.sleep(200)
+            }
+            return copied
+        } finally {
+            automation.dropShellPermissionIdentity()
+        }
+    }
+
     private fun waitForText(value: String, timeoutMs: Long = 20_000) {
         compose.waitUntil(timeoutMs) {
             runCatching { compose.onNodeWithText(value, substring = true).assertExists() }.isSuccess
@@ -102,12 +125,7 @@ class SupportScreenTest {
 
         compose.onNodeWithText(text(R.string.support_pix_copy)).performScrollTo().performClick()
         compose.waitForIdle()
-        var copied: String? = null
-        InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            copied = clipboard.primaryClip?.getItemAt(0)?.text?.toString()
-        }
-        assertEquals(expected, copied)
+        assertEquals(expected, readClipboard())
         compose.onNodeWithText(text(R.string.support_pix_copied)).performScrollTo().assertIsDisplayed()
         // O aviso continua visível com a tela rolada até o fim.
         compose.onNodeWithTag("supportWarning").assertIsDisplayed()

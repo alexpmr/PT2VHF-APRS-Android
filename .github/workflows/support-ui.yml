@@ -51,8 +51,11 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
-            ./gradlew --no-daemon connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true
+            ./gradlew --no-daemon connectedDebugAndroidTest -Pandroid.injected.androidTest.leaveApksInstalledAfterRun=true || touch android-tests-failed
             mkdir -p support-shots && adb pull /sdcard/Android/data/com.pt2vhf.aprs/files/support-shots support-shots || true
+
+      - name: Instrumented tests result
+        run: test ! -f android-tests-failed
 
       # Cópia das capturas no próprio log (base64), para quem não consegue baixar artefatos.
       - name: Print screenshots
