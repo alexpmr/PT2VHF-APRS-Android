@@ -136,7 +136,13 @@ Primeira versão pública depois da 0.1.9 (reúne as candidatas QA 0.1.10 a 0.1.
 - Beacon com ambiguidade de posição, frequência de voz, altitude e corner pegging editável; seletor visual
   de símbolo; alertas de estações favoritas; API opcional para outros apps ([API.md](API.md)).
 
-## Apoie o projeto (próxima versão, #110)
+## Novidades da 1.5 (candidata de teste, não publicada)
+
+- Estações **LoRa APRS** (posição comprimida) aparecem no mapa e em Estações (#109).
+- Tela **Apoie o projeto** (♥), só no APK do site (#110).
+- Nome do app **PT2VHF APRS Client** e Android 16 (`targetSdk` 36).
+
+## Apoie o projeto (1.5, #110)
 
 O app é e continuará 100% gratuito, sem publicidade e sem funções restritas. No APK do site, o botão **♥** (topo e
 aba Sobre) abre a tela de contribuição voluntária por Pix, Buy Me a Coffee e GitHub Sponsors. Os meios vêm de uma

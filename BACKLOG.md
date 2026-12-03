@@ -4,6 +4,10 @@ Itens registrados para as próximas versões. Não implementar até o pedido de 
 
 ## Onde estamos (18/11/2026)
 
+- **Candidata 1.5 (03/12/2026, versionCode 21 proposto, não confirmado; NÃO publicada):** APK de teste pedido pelo
+  mantenedor ("gere um apk para mim, com o backlog implementado") com #109 (PR #33), #110 (PR #34) e a preparação
+  da Google Play (PR #31). Sem Play, site ou OTA até ordem do mantenedor (teste fechado em contagem até ~05/12).
+
 - **v1.4** (18/11/2026, versionCode 20, autorizada pelo mantenedor: "Gere novo apk e suba no site"): #101 correção do
   ACK, #102/#103 tracker, #104 Você segue a minha estação, #105 desistir do ACK e reenviar, #106 aba Notificações
   por tipo com som próprio, #107 servidor em minúsculo, #108 chip do TNC com nome completo. **Nada disso foi testado
