@@ -24,6 +24,7 @@ android {
         versionCode = appVersionCode
         versionName = appVersionName
         buildConfigField("boolean", "SUPPORT_SCREEN", (!playBuild).toString())
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // Assinatura vinda dos segredos do GitHub Actions (nunca do repositório).
@@ -76,4 +77,10 @@ dependencies {
     implementation("com.google.crypto.tink:tink-android:1.24.0")
     implementation("com.google.zxing:core:3.5.4")
     testImplementation("junit:junit:4.13.2")
+    // #110: teste de interface da tela de apoio em emulador (CI), só no androidTest.
+    androidTestImplementation(composeBom)
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }

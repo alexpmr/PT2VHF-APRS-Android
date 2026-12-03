@@ -120,10 +120,11 @@ private fun displayAmount(amount: String): String =
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SupportDialog(onDismiss: () -> Unit) {
+fun SupportDialog(onDismiss: () -> Unit, injected: SupportService? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val service = remember { SupportModule.service(context) }
+    // [injected] só nos testes de interface (chave descartável e rede simulada); o app usa sempre o serviço real.
+    val service = remember { injected ?: SupportModule.service(context) }
     var status by remember { mutableStateOf<SupportStatus?>(null) }
     var code by remember { mutableStateOf<PixCode?>(null) }
     var typed by remember { mutableStateOf("") }
