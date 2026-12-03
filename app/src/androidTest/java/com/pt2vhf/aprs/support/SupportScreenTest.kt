@@ -9,7 +9,6 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -62,11 +61,12 @@ class SupportScreenTest {
  "buy_me_a_coffee": {"enabled": true, "url": "https://buymeacoffee.com/pt2vhf"},
  "github_sponsors": {"enabled": true, "url": "https://github.com/sponsors/alexpmr"}}""".toByteArray()
 
+    /** O conteúdo fica na janela do Dialog, não na raiz da Activity: captura o nó da tela de apoio. */
     private fun shot(name: String) {
         compose.waitForIdle()
         val folder = File(context.getExternalFilesDir(null), "support-shots").apply { mkdirs() }
         File(folder, "$name.png").outputStream().use {
-            compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
+            compose.onNodeWithTag("supportDialog").captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }
 
