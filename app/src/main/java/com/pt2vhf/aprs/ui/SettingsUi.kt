@@ -780,6 +780,12 @@ fun SettingsDialog(current: Settings, onDismiss: () -> Unit, onSave: (Settings) 
                 Text(UpdateCheck.SITE.removePrefix("https://").removePrefix("www."), color = Pal.accent, fontWeight = FontWeight.Bold,
                     textDecoration = TextDecoration.Underline,
                     modifier = Modifier.clickable { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(UpdateCheck.SITE))) })
+                // #110: acesso redundante à tela "Apoie o projeto" (ausente no build do Google Play).
+                if (SupportModule.enabled) {
+                    var showSupport by remember { mutableStateOf(false) }
+                    SupportButton(onClick = { showSupport = true })
+                    if (showSupport) SupportDialog(onDismiss = { showSupport = false })
+                }
                 SectionTitle(UiText.text(R.string.about_contributors))
                 Text(UiText.text(R.string.about_contributors_thanks), color = Pal.muted, fontSize = 12.sp)
                 CONTRIBUTORS.forEach { Text("• $it", fontSize = 15.sp, fontWeight = FontWeight.Bold) }

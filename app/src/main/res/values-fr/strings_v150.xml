@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #110 PT2VHF Support: tela "Apoie o projeto". -->
+<resources>
+    <string name="support_button">Soutenez le projet</string>
+    <string name="support_button_hint">Soutenez le projet : contribution volontaire. L\'application est et restera gratuite.</string>
+    <string name="support_intro" formatted="false">Toutes les applications PT2VHF sont 100 % gratuites, sans publicité, sans abonnement obligatoire ni limitation de fonctions. Votre contribution volontaire aide à maintenir l\'infrastructure, le matériel de test et le développement de nouvelles fonctions.</string>
+    <string name="support_unavailable">Contributions temporairement indisponibles. Les autres fonctions restent opérationnelles.</string>
+    <string name="support_loading">Consultation des moyens de contribution…</string>
+    <string name="support_pix_title">Pix — contribution en réaux brésiliens</string>
+    <string name="support_pix_choose">Choisissez un montant pour générer le QR code et le code Pix copier-coller.</string>
+    <string name="support_pix_other">Autre montant (R$)</string>
+    <string name="support_pix_generate">Générer le Pix</string>
+    <string name="support_pix_open">Montant libre</string>
+    <string name="support_pix_open_amount">Montant libre (vous le saisissez dans l\'application de votre banque)</string>
+    <string name="support_pix_recipient">Bénéficiaire attendu : %1$s, %2$s</string>
+    <string name="support_pix_amount">Montant : R$ %1$s</string>
+    <string name="support_pix_code">Pix copier-coller</string>
+    <string name="support_pix_copy">Copier le code Pix</string>
+    <string name="support_pix_copied">Code Pix copié. Copier ne confirme pas le paiement : terminez-le dans l\'application de votre banque.</string>
+    <string name="support_pix_how">Pour payer : ouvrez l\'application de votre banque, choisissez Pix et scannez le QR code, ou collez le code dans Pix copier-coller.</string>
+    <string name="support_pix_warning">Avant de confirmer le Pix, vérifiez le nom et les données du bénéficiaire affichés par votre banque.</string>
+    <string name="support_pix_never">L\'application ne demande jamais de mot de passe, de jeton, de code d\'authentification ni de données de carte, et ne suit ni ne confirme les paiements.</string>
+    <string name="support_invalid_amount">Montant invalide. Utilisez de R$ %1$s à R$ %2$s.</string>
+    <string name="support_bmc">☕ Buy Me a Coffee — contribution internationale</string>
+    <string name="support_sponsors">♥ GitHub Sponsors — contribution ponctuelle ou récurrente</string>
+    <string name="support_links_note">Les liens s\'ouvrent dans le navigateur par défaut du système. Le paiement se fait sur le site du service, jamais dans l\'application.</string>
+    <string name="support_thanks">Merci pour votre soutien ! 73 de PT2VHF</string>
+    <string name="support_close">Fermer</string>
+    <string name="support_qr_description">QR code du Pix</string>
+    <string name="support_no_browser">Aucun navigateur trouvé pour ouvrir le lien.</string>
+</resources>
