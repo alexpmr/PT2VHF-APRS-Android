@@ -3838,3 +3838,29 @@ Pendência só do mantenedor: ler o QR Code no app do banco e conferir o nome do
 
 **Status (02/12/2026):** registrado; implementação em PR em rascunho, sem versão nova (proposta: 1.5, aguardar
 autorização; nada no Google Play).
+
+### 111. Filtro de satélites por tipo de operação (ex.: listar só os que operam FM)
+_Pedido do mantenedor em 12/12/2026 ("Backlog"): "Algo que não vi em app algum até agora: filtrar os satélites por
+tipo de operação. Por exemplo, liste apenas os que operam FM, etc."_
+
+**Pedido:** na lista de satélites, filtrar por tipo de operação/modo, por exemplo só os que operam **FM** (repetidora
+FM), e também SSB/CW (transponder linear), APRS/digipeater, packet/dados, SSTV, beacon etc. Diferencial: não foi visto
+em nenhum outro app.
+
+**Observação importante:** o app Android **não tem hoje lista nem rastreamento de satélites**. A única menção a
+satélite no código é a região `*SAT` (ISS e satélites) do `core/PacketDecoder.kt`/`DeviceIdTable.kt` e o comentário
+do `data/MapType.kt` sobre mapa de satélite (imagem aérea). Portanto o item ou (a) depende de criar antes uma
+tela de satélites no APRS Client (ex.: passagens de satélites com digipeater APRS como ISS, para TX via satélite), ou
+(b) é ideia para o **PT2VHF SAT Tool**, produto irmão no site. Decisão do mantenedor pendente sobre onde implementar.
+
+**Proposta (quando houver lista de satélites):**
+1. Classificar cada satélite pelos modos que opera (fonte: dados de transponders, ex. SatNOGS DB/AMSAT, com cache
+   local), aceitando mais de um modo por satélite e o estado (ativo/inativo).
+2. Chips de filtro de seleção múltipla acima da lista: FM, SSB/CW (linear), APRS/digi, Dados/packet, SSTV, Beacon,
+   e "Só ativos"; filtro aplicado também às próximas passagens.
+3. Lembrar o filtro escolhido entre aberturas; textos nos 5 idiomas (regra T66).
+
+**Critérios de aceite:** marcando só "FM", a lista e as passagens mostram apenas satélites com repetidora FM ativa;
+combinação de filtros funciona (união dos modos); sem filtro, lista completa; filtro persiste após reabrir o app.
+
+**Status (12/12/2026):** registrado; não implementar até pedido explícito.
