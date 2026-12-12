@@ -15,6 +15,10 @@ Itens registrados para as próximas versões. Não implementar até o pedido de 
   toque (hoje são dois passos: Cancelar tentativas e depois Reenviar). Não implementado.
 - **Backlog novo (18/11/2026, sugestão de PU2PYC):** #106 escolher o som de cada notificação (mensagem, ACK, digi).
   Não implementado.
+- **Backlog novo (02/12/2026, mantenedor):** #110 tela "Apoie o projeto" (PT2VHF Support: Pix, Buy Me a Coffee e
+  GitHub Sponsors com configuração assinada), portada do Mesh Analyzer v0.7.0. Em PR, sem versão nova.
+- **Backlog novo (24/11/2026, relato de PY4XV):** #109 estações LoRa APRS recebidas por RF aparecem no Log, mas não
+  no mapa nem em Estações (falta decodificar posição comprimida). Correção em PR, sem versão nova.
 - **Backlog novo (18/11/2026, sugestão de PU2PYC):** #107 campo do servidor APRS-IS sempre em minúsculo ao digitar.
   Não implementado.
 - **Backlog (18/11/2026, mantenedor):** #106 ampliado (notificações por tipo: pessoal, boletim, genérica etc., em
@@ -3765,3 +3769,144 @@ num chip pequeno; os chips APRS-IS/GPS continuam visíveis em celular comum.
 **Relacionados:** #98 (nome do rádio no chip), #74.
 
 **Status (18/11/2026):** implementado e lançado na **v1.4** (versionCode 20). Aguarda teste em aparelho.
+
+### 109. Estações LoRa APRS recebidas por RF não aparecem no mapa nem em Estações
+_Relato de PY4XV, repassado pelo mantenedor em 24/11/2026 ("Recebe por RF, aparecem as estações no log mas não no mapa
+nem em estações")._
+
+**Hoje (conferido no código):** o pacote chega pelo TNC, vira texto TNC2 e é gravado no Log
+(`AprsService.handleLine`), mas a posição só é lida em dois formatos: não comprimida (`parsePosition`, `core/Aprs.kt`)
+e Mic-E (`parseMicE`). Não existe decodificação de **posição comprimida** (base-91, APRS 1.0.1 cap. 9). Trackers e
+iGates LoRa APRS (ex.: firmwares CA2RXU/richonguzman) transmitem posição comprimida por padrão para economizar tempo
+de ar, por isso a estação nunca ganha coordenadas e não entra no mapa nem na lista. O app iOS já decodifica esse
+formato; só o Android está sem.
+
+**Pedido:** estações com posição comprimida (com ou sem horário, e objetos/itens comprimidos) aparecem no mapa e em
+Estações, com curso/velocidade quando vierem no pacote.
+
+**Critérios de aceite:** um pacote como `PY4XV-7>APLRT1,WIDE1-1:!/5L!!<*e7>7P[` aparece no mapa na posição certa;
+pacotes não comprimidos e Mic-E continuam iguais; testes unitários cobrindo o formato.
+
+**Relacionados:** #89 (Mic-E e dados do pacote).
+
+**Status (24/11/2026):** registrado; correção em PR, sem versão nova (aguardar autorização).
+
+
+### 110. Tela "Apoie o projeto" (PT2VHF Support): contribuição voluntária por Pix, Buy Me a Coffee e GitHub Sponsors
+_Pedido do mantenedor em 02/12/2026: portar para o Android o módulo PT2VHF Support já publicado no PT2VHF Mesh
+Analyzer v0.7.0 (repositório `alexpmr/PT2VHF-Mesh-Analyzer`, tag `v0.7.0`, `docs/support/` e
+`mesh_analyzer/support/`), com o mesmo contrato, a mesma chave e a mesma configuração assinada._
+
+**Regras do produto:** o app continua 100% gratuito, sem publicidade, sem assinatura obrigatória, sem restrição de
+função e sem diferença entre quem contribui e quem não contribui. Nenhuma função consulta o módulo; falha dele nunca
+trava, atrasa ou derruba o restante.
+
+**Contrato (igual ao Mesh Analyzer):**
+- Nada é consultado até o usuário abrir a tela; a consulta roda em segundo plano.
+- Baixar `https://www.pt2vhf.com/api/support.json` (até 16 KiB) e `support.json.sig` (até 1 KiB) por HTTPS com cadeia e
+  nome do servidor conferidos, TLS 1.2+, tempo limite 8 s, sem redirecionamento, sem cookies, sem identificador do
+  aparelho. User-Agent `PT2VHF-APRS-Client/<versão>`.
+- Assinatura Ed25519 sobre os bytes recebidos, antes de ler o JSON. Chave embutida `c166fd0e203c8a4c`
+  (`wq5Jb4iLSJ4G1O1eb8aH+rUFa2HTVQFMLYbb8PUE9GQ=`), lista de revogadas vazia, algoritmo fixo no código.
+- JSON estrito (UTF-8 sem BOM, sem chave duplicada, sem ponto flutuante, sem null, profundidade até 6, textos até 512,
+  sem caracteres de controle/invisíveis) e esquema fechado (campo desconhecido recusado; datas UTC; chave Pix com
+  dígitos de CPF/CNPJ; nome até 25 e cidade até 15; valores sugeridos; endereços por comparação exata).
+- Validade (`expires_at` no futuro, `issued_at` até 4 h à frente, validade total até 366 dias) e versão (sem
+  rollback; mesma versão com conteúdo diferente recusada). Só então cache e estado com gravação atômica.
+- Falha de rede: cache revalidado de até 24 h. Falha de segurança: desabilita, apaga o cache e bloqueia até a próxima
+  validação. Sem chave embutida: módulo desligado, sem rede. Nova consulta após 1 h; após falha, 60 s dobrando até 1 h.
+  Em qualquer falha: "Contribuições temporariamente indisponíveis".
+- Endereços aceitos só por igualdade exata: `https://github.com/sponsors/alexpmr`, `https://buymeacoffee.com/pt2vhf`,
+  `https://www.pt2vhf.com`; abertos no navegador padrão, com o servidor de destino visível ao lado do link.
+- Pix Copia e Cola e QR Code gerados no aparelho, valores em decimal exato, idênticos caractere a caractere à
+  referência (`pix.py`, vetores de `test_support_pix.py`); valores sugeridos, valor digitado R$ 1,00 a R$ 10.000,00 e
+  valor livre; aviso fixo para conferir o beneficiário no banco; copiar usa o código em memória; chave Pix fora de
+  logs; o valor não sai do aparelho.
+- Botão ♥ Apoie o projeto em lugar visível e na aba Sobre; textos em pt, en, es, fr e it; nada disso na API para
+  outros apps (`ApiReceiver`).
+
+**Google Play:** a política de pagamentos do Play só dispensa o faturamento do Google para gorjeta 100% ao criador
+(pagamento entre pessoas) e não cita Pix. Proposta: tela só no APK do site; o build do Play (`-Pplay=true`) esconde
+o botão. Decisão do mantenedor pendente.
+
+**Critérios de aceite:** testes portados da referência (assinatura ausente/trocada/de outra chave/revogada/byte
+alterado, algoritmo diferente, JSON não estrito, campo desconhecido, vencida/do futuro, rollback/replay, cache
+revalidado e descartado quando adulterado, redirecionamento recusado, endereços proibidos, vetores do BR Code, logs sem
+dados sensíveis, nenhuma chave privada versionada, lista de chaves confiáveis = exatamente a chave de produção e
+revogadas vazia); suíte inteira e CI verdes; com o app montado, a tela mostra os meios da configuração publicada.
+Pendência só do mantenedor: ler o QR Code no app do banco e conferir o nome do beneficiário.
+
+**Status (02/12/2026):** registrado; implementação em PR em rascunho, sem versão nova (proposta: 1.5, aguardar
+autorização; nada no Google Play).
+
+### 111. Filtro de satélites por tipo de operação (ex.: listar só os que operam FM)
+_Pedido do mantenedor em 12/12/2026 ("Backlog"): "Algo que não vi em app algum até agora: filtrar os satélites por
+tipo de operação. Por exemplo, liste apenas os que operam FM, etc."_
+
+**Pedido:** na lista de satélites, filtrar por tipo de operação/modo, por exemplo só os que operam **FM** (repetidora
+FM), e também SSB/CW (transponder linear), APRS/digipeater, packet/dados, SSTV, beacon etc. Diferencial: não foi visto
+em nenhum outro app.
+
+**Observação importante:** o app Android **não tem hoje lista nem rastreamento de satélites**. A única menção a
+satélite no código é a região `*SAT` (ISS e satélites) do `core/PacketDecoder.kt`/`DeviceIdTable.kt` e o comentário
+do `data/MapType.kt` sobre mapa de satélite (imagem aérea). Portanto o item ou (a) depende de criar antes uma
+tela de satélites no APRS Client (ex.: passagens de satélites com digipeater APRS como ISS, para TX via satélite), ou
+(b) é ideia para o **PT2VHF SAT Tool**, produto irmão no site. Decisão do mantenedor pendente sobre onde implementar.
+
+**Proposta (quando houver lista de satélites):**
+1. Classificar cada satélite pelos modos que opera (fonte: dados de transponders, ex. SatNOGS DB/AMSAT, com cache
+   local), aceitando mais de um modo por satélite e o estado (ativo/inativo).
+2. Chips de filtro de seleção múltipla acima da lista: FM, SSB/CW (linear), APRS/digi, Dados/packet, SSTV, Beacon,
+   e "Só ativos"; filtro aplicado também às próximas passagens.
+3. Lembrar o filtro escolhido entre aberturas; textos nos 5 idiomas (regra T66).
+
+**Critérios de aceite:** marcando só "FM", a lista e as passagens mostram apenas satélites com repetidora FM ativa;
+combinação de filtros funciona (união dos modos); sem filtro, lista completa; filtro persiste após reabrir o app.
+
+**Referência visual (12/12/2026):** sugestão de tela enviada pelo mantenedor em
+`docs/inspiracao/item111-radar-passagem-iss.png`: detalhe de um satélite (ISS) com abas Radar/Detalhes/Vídeo
+em direto; contagem regressiva "Visível em" e duração da passagem; radar polar (azimute/elevação) com a trajetória
+da passagem, posição atual, Sol e Lua; cartões "Transmissores de rádio amador" (1/50) com nome, estado (Ativo),
+uplink/downlink e correção Doppler (ex.: 632,000 MHz +0,51 kHz = 632,001 MHz); direção e elevação iniciais.
+Os cartões de transmissores são onde o filtro por modo (FM, SSB etc.) se apoia.
+
+**Status (12/12/2026):** registrado; não implementar até pedido explícito.
+
+### 112. Satélites habilitados por padrão: SO-50, IO-86, AO-123, UNNE-1B e ISS
+_Pedido do mantenedor em 12/12/2026 ("Backlog"): "sats habilitados por padrão: SO-50, IO-86, AO-123 e UNNE-1B, ISS"._
+
+**Pedido:** na lista/rastreamento de satélites (ver #111), vir habilitados de fábrica, em instalação nova, apenas
+estes cinco: **SO-50**, **IO-86**, **AO-123**, **UNNE-1B** e **ISS**. Os demais ficam disponíveis, mas desligados até
+o usuário ativar.
+
+**Observações:** depende da tela de satélites do #111, que o app ainda não tem (ou vale para o SAT Tool, conforme a
+decisão do #111). Identificar cada um por número NORAD no catálogo (não só pelo nome, que muda entre fontes);
+conferir os NORAD na implementação. Em atualização, não sobrescrever a escolha que o usuário já tiver feito; ter
+opção "Restaurar padrão".
+
+**Critérios de aceite:** em instalação nova, só os cinco aparecem habilitados (radar/passagens/notificações); os
+outros podem ser ligados manualmente; "Restaurar padrão" volta exatamente a esses cinco.
+
+**Dependências/relacionados:** item 111 (lista, filtro por modo e tela de passagem).
+
+**Status (12/12/2026):** registrado; não implementar até pedido explícito.
+
+### 113. Compatibilidade por BLE com o rádio TIDRADIO H3 ("TDI H3")
+_Pedido do mantenedor em 12/12/2026 ("Backlog"): "compatível por BLE com o TDI H3"._
+
+**Pedido:** o app funcionar com o rádio **TIDRADIO H3** conectado por **Bluetooth Low Energy**, como TNC para APRS.
+
+**O que já existe:** TNC KISS por BLE desde a 1.1 (#92, `service/BleTnc.kt`), que aceita o serviço KISS BLE "padrão"
+(Mobilinkd TNC4, PicoAPRS, trackers LoRa APRS) e o Nordic UART. Não se sabe se o H3 expõe um desses serviços.
+
+**A investigar na implementação:** se o H3 tem TNC KISS embutido via BLE ou só o protocolo do app de programação
+do fabricante; UUIDs de serviço/características (ex.: com nRF Connect no rádio real); se precisa de modo/menu
+específico no rádio. Se usar UUID próprio com KISS, acrescentar ao `BleTnc`; se não tiver KISS, registrar a limitação.
+Precisa de teste no rádio real (o mantenedor ou um testador com o H3).
+
+**Critérios de aceite:** com o H3 pareado por BLE, o app conecta, recebe e transmite pacotes APRS; H3 incluído na
+lista de rádios que funcionam (README, site `/android`, como no #78) com a forma de conexão e o menu do rádio.
+
+**Dependências/relacionados:** itens 78 (lista de rádios), 92 (TNC BLE).
+
+**Status (12/12/2026):** registrado; não implementar até pedido explícito.

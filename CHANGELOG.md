@@ -7,6 +7,7 @@ Versão 1.4.1 (versionCode 21), autorizada pelo mantenedor para reenviar à Goog
 - **Android Auto não fecha mais ao abrir:** a tela do carro tinha dois botões com texto na barra de ações, e o
   modelo de lista do Android Auto aceita só um; o app fechava ao abrir no carro e o Google recusou a produção da 1.4
   ("Auto App Quality: App crashes"). "Última mensagem" agora é uma linha clicável no topo da lista.
+- **Colaboradores:** PY4XV entra como apoiador na aba Sobre (Android e iOS); no iOS PY6TL também passa a aparecer.
 
 ## Não lançado — preparação para a Google Play
 
