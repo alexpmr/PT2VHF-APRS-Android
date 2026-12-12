@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.1 — Google Play (12/12/2026)
+
+Versão 1.4.1 (versionCode 21), autorizada pelo mantenedor para reenviar à Google Play.
+
+- **Android Auto não fecha mais ao abrir:** a tela do carro tinha dois botões com texto na barra de ações, e o
+  modelo de lista do Android Auto aceita só um; o app fechava ao abrir no carro e o Google recusou a produção da 1.4
+  ("Auto App Quality: App crashes"). "Última mensagem" agora é uma linha clicável no topo da lista.
+
 ## Não lançado — preparação para a Google Play
 
 - Nome do app passa a ser **PT2VHF APRS Client** em todos os idiomas (Android e iOS).
