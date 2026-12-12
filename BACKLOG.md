@@ -3871,3 +3871,22 @@ uplink/downlink e correção Doppler (ex.: 632,000 MHz +0,51 kHz = 632,001 MHz);
 Os cartões de transmissores são onde o filtro por modo (FM, SSB etc.) se apoia.
 
 **Status (12/12/2026):** registrado; não implementar até pedido explícito.
+
+### 112. Satélites habilitados por padrão: SO-50, IO-86, AO-123, UNNE-1B e ISS
+_Pedido do mantenedor em 12/12/2026 ("Backlog"): "sats habilitados por padrão: SO-50, IO-86, AO-123 e UNNE-1B, ISS"._
+
+**Pedido:** na lista/rastreamento de satélites (ver #111), vir habilitados de fábrica, em instalação nova, apenas
+estes cinco: **SO-50**, **IO-86**, **AO-123**, **UNNE-1B** e **ISS**. Os demais ficam disponíveis, mas desligados até
+o usuário ativar.
+
+**Observações:** depende da tela de satélites do #111, que o app ainda não tem (ou vale para o SAT Tool, conforme a
+decisão do #111). Identificar cada um por número NORAD no catálogo (não só pelo nome, que muda entre fontes);
+conferir os NORAD na implementação. Em atualização, não sobrescrever a escolha que o usuário já tiver feito; ter
+opção "Restaurar padrão".
+
+**Critérios de aceite:** em instalação nova, só os cinco aparecem habilitados (radar/passagens/notificações); os
+outros podem ser ligados manualmente; "Restaurar padrão" volta exatamente a esses cinco.
+
+**Dependências/relacionados:** item 111 (lista, filtro por modo e tela de passagem).
+
+**Status (12/12/2026):** registrado; não implementar até pedido explícito.
