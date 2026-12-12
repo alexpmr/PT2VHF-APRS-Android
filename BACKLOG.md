@@ -3890,3 +3890,23 @@ outros podem ser ligados manualmente; "Restaurar padrão" volta exatamente a ess
 **Dependências/relacionados:** item 111 (lista, filtro por modo e tela de passagem).
 
 **Status (12/12/2026):** registrado; não implementar até pedido explícito.
+
+### 113. Compatibilidade por BLE com o rádio TIDRADIO H3 ("TDI H3")
+_Pedido do mantenedor em 12/12/2026 ("Backlog"): "compatível por BLE com o TDI H3"._
+
+**Pedido:** o app funcionar com o rádio **TIDRADIO H3** conectado por **Bluetooth Low Energy**, como TNC para APRS.
+
+**O que já existe:** TNC KISS por BLE desde a 1.1 (#92, `service/BleTnc.kt`), que aceita o serviço KISS BLE "padrão"
+(Mobilinkd TNC4, PicoAPRS, trackers LoRa APRS) e o Nordic UART. Não se sabe se o H3 expõe um desses serviços.
+
+**A investigar na implementação:** se o H3 tem TNC KISS embutido via BLE ou só o protocolo do app de programação
+do fabricante; UUIDs de serviço/características (ex.: com nRF Connect no rádio real); se precisa de modo/menu
+específico no rádio. Se usar UUID próprio com KISS, acrescentar ao `BleTnc`; se não tiver KISS, registrar a limitação.
+Precisa de teste no rádio real (o mantenedor ou um testador com o H3).
+
+**Critérios de aceite:** com o H3 pareado por BLE, o app conecta, recebe e transmite pacotes APRS; H3 incluído na
+lista de rádios que funcionam (README, site `/android`, como no #78) com a forma de conexão e o menu do rádio.
+
+**Dependências/relacionados:** itens 78 (lista de rádios), 92 (TNC BLE).
+
+**Status (12/12/2026):** registrado; não implementar até pedido explícito.
