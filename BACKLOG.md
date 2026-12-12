@@ -3863,4 +3863,11 @@ tela de satélites no APRS Client (ex.: passagens de satélites com digipeater A
 **Critérios de aceite:** marcando só "FM", a lista e as passagens mostram apenas satélites com repetidora FM ativa;
 combinação de filtros funciona (união dos modos); sem filtro, lista completa; filtro persiste após reabrir o app.
 
+**Referência visual (12/12/2026):** sugestão de tela enviada pelo mantenedor em
+`docs/inspiracao/item111-radar-passagem-iss.png`: detalhe de um satélite (ISS) com abas Radar/Detalhes/Vídeo
+em direto; contagem regressiva "Visível em" e duração da passagem; radar polar (azimute/elevação) com a trajetória
+da passagem, posição atual, Sol e Lua; cartões "Transmissores de rádio amador" (1/50) com nome, estado (Ativo),
+uplink/downlink e correção Doppler (ex.: 632,000 MHz +0,51 kHz = 632,001 MHz); direção e elevação iniciais.
+Os cartões de transmissores são onde o filtro por modo (FM, SSB etc.) se apoia.
+
 **Status (12/12/2026):** registrado; não implementar até pedido explícito.
