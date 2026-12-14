@@ -9,6 +9,10 @@ plugins {
 val appVersionName = "1.4"
 val appVersionCode = 20
 
+// #110: o build do Google Play (`-Pplay=true`) esconde a tela "Apoie o projeto" (política de pagamentos do Play;
+// decisão do mantenedor). O APK distribuído pelo site mostra a tela.
+val playBuild = providers.gradleProperty("play").orNull == "true"
+
 android {
     namespace = "com.pt2vhf.aprs"
     compileSdk = 35
@@ -19,6 +23,8 @@ android {
         targetSdk = 35
         versionCode = appVersionCode
         versionName = appVersionName
+        buildConfigField("boolean", "SUPPORT_SCREEN", (!playBuild).toString())
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     // Assinatura vinda dos segredos do GitHub Actions (nunca do repositório).
@@ -66,5 +72,15 @@ dependencies {
     implementation("org.osmdroid:osmdroid-android:6.1.20")
     // #68 Android Auto (modelos da biblioteca Car App)
     implementation("androidx.car.app:app:1.4.0")
+    // #110 PT2VHF Support: verificação Ed25519 (Android só tem Ed25519 nativo na API 33+; minSdk é 26) e QR Code local.
+    // Tink: Google, Apache-2.0. ZXing core: Apache-2.0, Java puro, sem acesso à rede.
+    implementation("com.google.crypto.tink:tink-android:1.24.0")
+    implementation("com.google.zxing:core:3.5.4")
     testImplementation("junit:junit:4.13.2")
+    // #110: teste de interface da tela de apoio em emulador (CI), só no androidTest.
+    androidTestImplementation(composeBom)
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }
