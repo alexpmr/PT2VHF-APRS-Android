@@ -1,8 +1,28 @@
 # Changelog
 
-## Próxima versão — não lançada
+## 1.5 — candidata de teste, NÃO publicada (03/12/2026)
 
+Versão 1.5 (versionCode 21) **proposta, ainda não confirmada pelo mantenedor**. APK assinado só para teste do
+mantenedor: nada no Google Play, no site ou no aviso de atualização (OTA). Instala por cima da 1.4 (site ou Play,
+mesma assinatura) sem perder dados.
+
+- **Estações LoRa APRS no mapa (#109, relato de PY4XV):** posições comprimidas (Base91, comuns em trackers e iGates
+  LoRa) passam a ser decodificadas; essas estações deixam de aparecer só no Log e vão para o mapa e Estações, com
+  rumo/velocidade ou altitude quando vierem no pacote. **Não testado com estação LoRa real.**
+- **Apoie o projeto (#110, PT2VHF Support):** botão **♥** no topo e na aba Sobre abre a tela de contribuição
+  voluntária por Pix (QR Code e Pix Copia e Cola gerados no aparelho), Buy Me a Coffee e GitHub Sponsors. Só aparecem
+  os meios de uma configuração assinada (Ed25519) publicada em www.pt2vhf.com; qualquer falha mostra
+  "Contribuições temporariamente indisponíveis" e o resto do app segue igual. O app continua 100% gratuito, sem
+  publicidade e sem diferença entre quem contribui e quem não contribui. **Só no APK do site:** o build do Google
+  Play não tem a tela. Mesmo contrato do PT2VHF Mesh Analyzer v0.7.0 (`docs/support/README.md`). **Não testado em
+  aparelho físico; a leitura do QR Code no app do banco fica com o mantenedor.**
 - **Colaboradores:** PY4XV entra como apoiador na aba Sobre (Android e iOS); no iOS PY6TL também passa a aparecer.
+- **Preparação para a Google Play (já usada no build 1.4 da Play):** nome do app passa a ser **PT2VHF APRS
+  Client** em todos os idiomas (Android e iOS).
+- `targetSdk`/`compileSdk` 36 (Android 16), exigência da Google Play; Android Gradle Plugin 8.9.1.
+- Build da Google Play (`./gradlew bundleRelease -Pplay=true`): sem aviso de nova versão do site, porque a Play
+  proíbe atualização fora da loja. O APK do site continua igual. O CI gera o `.aab` assinado (artefato
+  `google-play-aab`). Guia, política de privacidade e ficha da loja em `docs/play/`.
 
 ## 1.4 — Publicada (18/11/2026; teste em aparelho pendente)
 
