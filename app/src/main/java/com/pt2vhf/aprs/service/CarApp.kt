@@ -89,7 +89,11 @@ private class CarStationsScreen(carContext: CarContext) : Screen(carContext) {
         fun onOff(b: Boolean) = UiText.text(if (b) R.string.car_on else R.string.car_off)
         items.addItem(Row.Builder().setTitle(UiText.text(R.string.car_status,
             onOff(s.aprsIsVerified), onOff(s.tncConnected), onOff(s.lat != null))).build())
-        val near = nearbyStations(5)
+        // A faixa de ações do ListTemplate aceita só 1 ação com título (ACTIONS_CONSTRAINTS_SIMPLE): duas
+        // derrubavam o app ao abrir no carro (rejeição do Google Play). "Última mensagem" virou linha clicável.
+        items.addItem(Row.Builder().setTitle(UiText.text(R.string.auto_last_message))
+            .setOnClickListener { screenManager.push(CarMessageScreen(carContext)) }.build())
+        val near = nearbyStations(4)
         if (near.isEmpty()) items.addItem(Row.Builder().setTitle(UiText.text(R.string.car_no_stations)).build())
         near.forEach { (call, detail) ->
             val row = Row.Builder().setTitle(call)
@@ -103,8 +107,6 @@ private class CarStationsScreen(carContext: CarContext) : Screen(carContext) {
             .setActionStrip(ActionStrip.Builder()
                 .addAction(Action.Builder().setTitle(UiText.text(R.string.car_beacon_now))
                     .setOnClickListener { beaconNow(carContext) }.build())
-                .addAction(Action.Builder().setTitle(UiText.text(R.string.auto_last_message))
-                    .setOnClickListener { screenManager.push(CarMessageScreen(carContext)) }.build())
                 .build())
             .build()
     }

@@ -24,6 +24,15 @@ mesma assinatura) sem perder dados.
   proíbe atualização fora da loja. O APK do site continua igual. O CI gera o `.aab` assinado (artefato
   `google-play-aab`). Guia, política de privacidade e ficha da loja em `docs/play/`.
 
+## 1.4.1 — Google Play (12/12/2026)
+
+Versão 1.4.1 (versionCode 21), autorizada pelo mantenedor para reenviar à Google Play.
+
+- **Android Auto não fecha mais ao abrir:** a tela do carro tinha dois botões com texto na barra de ações, e o
+  modelo de lista do Android Auto aceita só um; o app fechava ao abrir no carro e o Google recusou a produção da 1.4
+  ("Auto App Quality: App crashes"). "Última mensagem" agora é uma linha clicável no topo da lista.
+- **Colaboradores:** PY4XV entra como apoiador na aba Sobre (Android e iOS); no iOS PY6TL também passa a aparecer.
+
 ## 1.4 — Publicada (18/11/2026; teste em aparelho pendente)
 
 Versão 1.4 (versionCode 20), autorizada pelo mantenedor ("Gere novo apk e suba no site"). Instala por cima da 1.3
