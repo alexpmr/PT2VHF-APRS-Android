@@ -9,7 +9,7 @@ ou pelo próprio áudio do celular (modem AFSK 1200).
 **Google Play:** em preparação. O build da loja é gerado com `./gradlew bundleRelease -Pplay=true` (sem o aviso de
 atualização do site); guia, política de privacidade e ficha da loja em [docs/play](docs/play/README.md).
 
-## Recursos da versão 1.4
+## Recursos da versão 1.5
 
 - APRS-IS com servidor à escolha (padrão `soam.aprs2.net:14580`, lista de servidores ou "Outro…"),
   passcode calculado automaticamente a partir do indicativo e filtro editável (padrão `r/4000`).
@@ -21,9 +21,18 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
 - Botão **Enviar beacon** e **modo tracker** (SmartBeaconing) com notificação fixa.
 - TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares) com monitor ao vivo.
 - TNC KISS por **Bluetooth LE** (serviço KISS BLE ou Nordic UART) e, no modo AFSK, **PTT por RTS/DTR ou CAT** por
-  adaptador USB-serial.
+  adaptador USB-serial. Rádios cujo Bluetooth é só de programação (TIDRADIO H3/H8/H9) funcionam pelo modem de
+  áudio (AFSK) com cabo.
 - **iGate** (RF ↔ APRS-IS) e **digipeater inteligente** no próprio celular, ligados pelo TNC (padrão desligado).
 - Aviso de nova versão pelo site www.pt2vhf.com (o aviso de "Downloads no site oficial" na abertura saiu na 0.1.8).
+
+## Novidades da 1.5
+
+- Estações **LoRa APRS** (posição comprimida) aparecem no mapa e em Estações (#109).
+- Tela **Apoie o projeto** (♥), só no APK do site; o build do Google Play não tem a tela (#110).
+- **TIDRADIO H3** (#113): o Bluetooth do H3 é só para programação (não tem TNC KISS nem APRS). Ao tentar
+  conectar pelo BLE, o app explica isso e indica o modem de áudio (AFSK) com cabo, em vez de "sem serviço KISS".
+- **Android Auto** não fecha mais ao abrir (correção da 1.4.1 enviada à Google Play).
 
 ## Novidades da 1.4
 
@@ -135,12 +144,6 @@ Primeira versão pública depois da 0.1.9 (reúne as candidatas QA 0.1.10 a 0.1.
 - Tracklog com cor, espessura, opacidade, retenção e exportação GPX.
 - Beacon com ambiguidade de posição, frequência de voz, altitude e corner pegging editável; seletor visual
   de símbolo; alertas de estações favoritas; API opcional para outros apps ([API.md](API.md)).
-
-## Novidades da 1.5 (candidata de teste, não publicada)
-
-- Estações **LoRa APRS** (posição comprimida) aparecem no mapa e em Estações (#109).
-- Tela **Apoie o projeto** (♥), só no APK do site (#110).
-- Nome do app **PT2VHF APRS Client** e Android 16 (`targetSdk` 36).
 
 ## Apoie o projeto (1.5, #110)
 

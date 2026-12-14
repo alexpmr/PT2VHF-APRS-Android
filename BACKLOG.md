@@ -2,7 +2,14 @@
 
 Itens registrados para as próximas versões. Não implementar até o pedido de versão nova.
 
-## Onde estamos (18/11/2026)
+## Onde estamos (14/12/2026)
+
+- **v1.5** (14/12/2026, versionCode 22, pedida pelo mantenedor: "implemente estes 3 itens e gere nova versão"):
+  #109 LoRa/posição comprimida, #110 Apoie o projeto (escondida na Play), #113 TIDRADIO H3 (BLE só de programação:
+  aviso claro e modem AFSK), mais a correção do Android Auto da 1.4.1. Só pela Google Play (AAB do CI); envio à
+  Play Console depende do mantenedor, porque a 1.4.1 está em revisão no Google.
+- **v1.4.1** (12/12/2026, versionCode 21): correção do Android Auto, reenviada à revisão da Google Play.
+
 
 - **Candidata 1.5 (03/12/2026, versionCode 21 proposto, não confirmado; NÃO publicada):** APK de teste pedido pelo
   mantenedor ("gere um apk para mim, com o backlog implementado") com #109 (PR #33), #110 (PR #34) e a preparação
@@ -3796,6 +3803,9 @@ pacotes não comprimidos e Mic-E continuam iguais; testes unitários cobrindo o 
 **Status (24/11/2026):** implementado em PR (`parseCompressedPosition` em `core/Aprs.kt`, testes em
 `CompressedPositionTest`); sem versão nova até autorização. Precisa de confirmação de PY4XV com o rádio LoRa.
 
+**Status (14/12/2026):** incluído na **v1.5** (versionCode 22), pedida pelo mantenedor. Aguarda teste com estação
+LoRa real.
+
 
 ### 110. Tela "Apoie o projeto" (PT2VHF Support): contribuição voluntária por Pix, Buy Me a Coffee e GitHub Sponsors
 _Pedido do mantenedor em 02/12/2026: portar para o Android o módulo PT2VHF Support já publicado no PT2VHF Mesh
@@ -3844,6 +3854,9 @@ Pendência só do mantenedor: ler o QR Code no app do banco e conferir o nome do
 **Status (02/12/2026):** registrado; implementação em PR em rascunho, sem versão nova (proposta: 1.5, aguardar
 autorização; nada no Google Play).
 
+**Status (14/12/2026):** incluído na **v1.5** (versionCode 22). Decisão do mantenedor: **escondida no build da Google
+Play** (`-Pplay=true` → `SUPPORT_SCREEN=false`). Não testado em aparelho físico.
+
 ### 111 e 112. Removidos (14/12/2026)
 _Itens de satélites (filtro por tipo de operação e satélites habilitados por padrão) registrados aqui por engano em
 12/12/2026; o mantenedor esclareceu que não são deste app. Números não reutilizados._
@@ -3867,3 +3880,11 @@ lista de rádios que funcionam (README, site `/android`, como no #78) com a form
 **Dependências/relacionados:** itens 78 (lista de rádios), 92 (TNC BLE).
 
 **Status (12/12/2026):** registrado; não implementar até pedido explícito.
+
+**Status (14/12/2026):** investigado e incluído na **v1.5**. Pelas fichas técnicas e análises públicas, o Bluetooth
+4.2 do H3 serve **só para programação** (app Odmaster/web do fabricante; no H3 Plus também fone e PTT sem fio): o
+rádio **não tem TNC KISS nem APRS**, então não há como conectar como TNC por BLE. Feito: `BleKiss.programmingOnly`
+reconhece TIDRADIO/TD-H3/H3/H3 Plus/TD-H8/TD-H9 pelo nome anunciado e o app mostra "O Bluetooth deste rádio é só
+para programação (não tem TNC). Ligue-o por cabo de áudio e use o modem de áudio (AFSK)" (5 idiomas), com testes em
+`BleProgrammingOnlyTest`. O H3 funciona pelo modem AFSK com cabo de áudio (Kenwood 2 pinos). **Sem teste com o rádio
+real**; se aparecer um H3 com serviço KISS BLE (UUIDs via nRF Connect), acrescentar o perfil em `BleKiss.PROFILES`.
