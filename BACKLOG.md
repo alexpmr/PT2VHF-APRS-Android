@@ -217,6 +217,12 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 
 ## Pendentes
 
+### Instalação sem Google Play (celular sem serviços Google, e/OS) e texto do site sobre APK (15/12/2026)
+- **Relato:** Martin, OE5REO, testador do teste fechado. Instalou pelo Google Play no tablet e funciona bem com tracker LoRa por BLE. Perguntou se pode usar o app sem o Google Play, porque o celular dele usa e/OS (Android sem Google). Procurou em www.pt2vhf.com/aprs-android e não achou link direto para o APK, só o link do Google Play.
+- **Causa provável:** as versões Android passaram a ser distribuídas só pelo Google Play e a página esconde a seção de downloads; não há canal de instalação para aparelhos sem Google Play. Além disso, o site ainda cita o APK nos requisitos e recursos ("Instalação pelo APK do site...", "Aviso de nova versão e downloads pelo site oficial") e o updates.json ainda lista o APK 1.4, o que confunde.
+- **Resolver:** decidir se haverá APK para aparelhos sem Google Play (e por qual canal) ou se o app fica só na loja; alinhar os textos do site (products.js, locales e updates.json do aprs-android) com a decisão.
+- **Atualização (15/12/2026):** o mantenedor respondeu ao Martin, em alemão, que a 1.5 ainda não está no Play e ofereceu enviar o APK diretamente para o celular com e/OS.
+
 ### 1. Mapa: ícones APRS por estação/objeto e site PT2VHF no comentário padrão
 _Registrado em 31/10/2026 (referência: print do mapa do APRSdroid)._
 
