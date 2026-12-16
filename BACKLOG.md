@@ -223,6 +223,24 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 - **Resolver:** decidir se haverá APK para aparelhos sem Google Play (e por qual canal) ou se o app fica só na loja; alinhar os textos do site (products.js, locales e updates.json do aprs-android) com a decisão.
 - **Atualização (15/12/2026):** o mantenedor respondeu ao Martin, em alemão, que a 1.5 ainda não está no Play e ofereceu enviar o APK diretamente para o celular com e/OS.
 
+### Mensagens: campo de filtro não aceita digitação (16/12/2026)
+- **Relato:** Martin, OE5REO, v1.4, em Samsung Galaxy Tab S9 (Android 17, OneUI 9.0) e Fairphone 6 (Android 16, e/OS 4.5.1). Na tela Mensagens, ao tocar em "Filter callsign or text" não consegue digitar nada. Captura de tela enviada (aba Chats, 1 conversa).
+  - Complemento (16/12/2026): Martin informou que, ao tocar no campo, o teclado aparece por menos de um segundo e fecha sozinho.
+  - Complemento 2 (16/12/2026): Martin confirmou que acontece nas 4 abas de Mensagens (Chats, General, Bulletins, Community), nos dois aparelhos (Samsung Galaxy Tab S9, Android 17, OneUI 9.0; Fairphone 6, Android 16, e/OS 4.5.1), na V1.4.
+- **Causa provável:** o campo recebe o foco e o perde em seguida (teclado abre e fecha): provável recomposição da tela que recria o campo ou devolve o foco a outro componente (lista/abas), ou chamada que limpa o foco/esconde o teclado logo depois do toque. Como ocorre nas 4 abas, o problema está no campo de filtro em si (componente comum às abas), não em uma lista específica.
+- **Resolver:** fazer o campo receber foco, manter o foco e o teclado aberto ao ser tocado; filtrar por indicativo ou texto nas abas Chats, General, Bulletins e Community; testar nas 4 abas, em tablet (paisagem) e celular.
+
+### Mensagens: apagar uma única conversa ou mensagem (16/12/2026)
+- **Relato:** Martin, OE5REO, v1.4. A lixeira da tela Mensagens só apaga todas as conversas; pede opção de apagar uma conversa só.
+- **Causa provável:** só existe a ação "apagar tudo" na barra; não há ação por item.
+- **Resolver:** avaliar apagar por conversa (e por mensagem), por exemplo manter pressionado ou deslizar, com confirmação; manter o "apagar tudo".
+
+### Sair: notificação "APRS-IS disconnected" continua na barra depois do Exit (16/12/2026)
+- **Relato:** Martin, OE5REO, v1.4, nos dois aparelhos acima. Depois de confirmar "Exit" no diálogo "Exit PT2VHF APRS Client? Close the app and stop its connections?", fica na barra de status a notificação "OE5REO-11 · APRS-IS disconnected" (16:03 na captura); ele precisa fechá-la à mão para sair por completo.
+  - Complemento (16/12/2026): Martin confirmou que, depois de dispensada, a notificação não volta. Ou seja, o app encerra de fato; sobra só a última notificação de estado. Isso reforça a causa provável abaixo.
+- **Causa provável:** ao sair, a desconexão do APRS-IS publica a notificação de estado depois que as notificações foram canceladas, ou o serviço em primeiro plano não remove a própria notificação ao parar (notificação "disconnected" publicada depois do cancelamento, sem serviço ativo para removê-la).
+- **Resolver:** no Exit, parar o serviço e cancelar todas as notificações do app, sem publicar "APRS-IS disconnected" quando a desconexão foi pedida pelo usuário.
+
 ### 1. Mapa: ícones APRS por estação/objeto e site PT2VHF no comentário padrão
 _Registrado em 31/10/2026 (referência: print do mapa do APRSdroid)._
 
