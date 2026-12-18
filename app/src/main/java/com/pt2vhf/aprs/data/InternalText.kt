@@ -45,6 +45,7 @@ object InternalText {
     const val ERR_CONNECT_FAILED = "Falha ao conectar"
     const val ERR_BLE_CLOSED = "Conexão Bluetooth LE encerrada"
     const val ERR_BLE_NO_KISS = "Aparelho sem serviço KISS BLE"
+    const val ERR_BLE_PROGRAMMING_ONLY = "Bluetooth deste rádio é só para programação (sem TNC)"
     const val ERR_PTT_FAILED = "Falha ao acionar o PTT"
     const val ERR_WRITE_PREFIX = "Erro na escrita APRS-IS: "
     fun writeError(cause: String) = ERR_WRITE_PREFIX + cause

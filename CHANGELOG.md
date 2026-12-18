@@ -1,7 +1,50 @@
 # Changelog
 
-## Próxima versão — não lançada
+## 1.5 — Google Play, aguardando envio (14/12/2026)
 
+Versão 1.5 (versionCode 23), pedida pelo mantenedor ("implemente estes 3 itens e gere nova versão"). Distribuição só
+pela Google Play (AAB assinado gerado pelo CI); **ainda não enviada à Play Console**, porque a 1.4.2 está em revisão
+no Google. Instala por cima da 1.4/1.4.1/1.4.2 (mesma assinatura) sem perder dados.
+
+- **TIDRADIO H3 por BLE (#113):** o Bluetooth do H3 (e da linha TD-H8/H9) é só para programação pelo app do
+  fabricante: o rádio não tem TNC KISS nem APRS. Ao tentar conectar um desses pelo BLE, o app agora diz isso e
+  indica o modem de áudio (AFSK) com cabo, em vez de "Aparelho sem serviço KISS BLE". O reconhecimento é pelo nome
+  anunciado (TD-H3, H3, H3 Plus, TIDRADIO…). **Não testado com o rádio real**; se um H3 anunciar outro nome ou um
+  serviço KISS, basta incluir no `BleKiss`.
+- **Android Auto removido** (como na 1.4.2, ver abaixo): o app não aparece mais no painel do carro; o modo carro dentro
+  do app continua.
+- **Estações LoRa APRS no mapa (#109, relato de PY4XV):** posições comprimidas (Base91, comuns em trackers e iGates
+  LoRa) passam a ser decodificadas; essas estações deixam de aparecer só no Log e vão para o mapa e Estações, com
+  rumo/velocidade ou altitude quando vierem no pacote. **Não testado com estação LoRa real.**
+- **Apoie o projeto (#110, PT2VHF Support):** botão **♥** no topo e na aba Sobre abre a tela de contribuição
+  voluntária por Pix (QR Code e Pix Copia e Cola gerados no aparelho), Buy Me a Coffee e GitHub Sponsors. Só aparecem
+  os meios de uma configuração assinada (Ed25519) publicada em www.pt2vhf.com; qualquer falha mostra
+  "Contribuições temporariamente indisponíveis" e o resto do app segue igual. O app continua 100% gratuito, sem
+  publicidade e sem diferença entre quem contribui e quem não contribui. **Escondida no build do Google Play**
+  (decisão do mantenedor em 14/12/2026); fica no código para o APK do site. Mesmo contrato do PT2VHF Mesh Analyzer v0.7.0 (`docs/support/README.md`). **Não testado em
+  aparelho físico; a leitura do QR Code no app do banco fica com o mantenedor.**
+- **Preparação para a Google Play (já usada nos builds 1.4, 1.4.1 e 1.4.2 da Play):** nome do app passa a ser **PT2VHF APRS
+  Client** em todos os idiomas (Android e iOS).
+- `targetSdk`/`compileSdk` 36 (Android 16), exigência da Google Play; Android Gradle Plugin 8.9.1.
+- Build da Google Play (`./gradlew bundleRelease -Pplay=true`): sem aviso de nova versão do site, porque a Play
+  proíbe atualização fora da loja. O APK do site continua igual. O CI gera o `.aab` assinado (artefato
+  `google-play-aab`). Guia, política de privacidade e ficha da loja em `docs/play/`.
+
+## 1.4.2 — Google Play (18/12/2026)
+
+Versão 1.4.2 (versionCode 22), para reenviar à Google Play.
+
+- **Android Auto removido:** o Google recusou a 1.4.1 porque o app se declarava no Android Auto na categoria de
+  pontos de interesse (estacionamento/recarga), e um cliente APRS não se encaixa em nenhuma categoria permitida.
+  O app deixa de aparecer no painel do carro. O **modo carro** dentro do próprio app continua igual.
+
+## 1.4.1 — Google Play (12/12/2026)
+
+Versão 1.4.1 (versionCode 21), autorizada pelo mantenedor para reenviar à Google Play.
+
+- **Android Auto não fecha mais ao abrir:** a tela do carro tinha dois botões com texto na barra de ações, e o
+  modelo de lista do Android Auto aceita só um; o app fechava ao abrir no carro e o Google recusou a produção da 1.4
+  ("Auto App Quality: App crashes"). "Última mensagem" agora é uma linha clicável no topo da lista.
 - **Colaboradores:** PY4XV entra como apoiador na aba Sobre (Android e iOS); no iOS PY6TL também passa a aparecer.
 
 ## 1.4 — Publicada (18/11/2026; teste em aparelho pendente)

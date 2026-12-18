@@ -6,7 +6,10 @@ ou pelo próprio áudio do celular (modem AFSK 1200).
 
 **Download oficial:** https://www.pt2vhf.com/android
 
-## Recursos da versão 1.4
+**Google Play:** em preparação. O build da loja é gerado com `./gradlew bundleRelease -Pplay=true` (sem o aviso de
+atualização do site); guia, política de privacidade e ficha da loja em [docs/play](docs/play/README.md).
+
+## Recursos da versão 1.5
 
 - APRS-IS com servidor à escolha (padrão `soam.aprs2.net:14580`, lista de servidores ou "Outro…"),
   passcode calculado automaticamente a partir do indicativo e filtro editável (padrão `r/4000`).
@@ -18,9 +21,19 @@ ou pelo próprio áudio do celular (modem AFSK 1200).
 - Botão **Enviar beacon** e **modo tracker** (SmartBeaconing) com notificação fixa.
 - TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares) com monitor ao vivo.
 - TNC KISS por **Bluetooth LE** (serviço KISS BLE ou Nordic UART) e, no modo AFSK, **PTT por RTS/DTR ou CAT** por
-  adaptador USB-serial.
+  adaptador USB-serial. Rádios cujo Bluetooth é só de programação (TIDRADIO H3/H8/H9) funcionam pelo modem de
+  áudio (AFSK) com cabo.
 - **iGate** (RF ↔ APRS-IS) e **digipeater inteligente** no próprio celular, ligados pelo TNC (padrão desligado).
 - Aviso de nova versão pelo site www.pt2vhf.com (o aviso de "Downloads no site oficial" na abertura saiu na 0.1.8).
+
+## Novidades da 1.5
+
+- Estações **LoRa APRS** (posição comprimida) aparecem no mapa e em Estações (#109).
+- Tela **Apoie o projeto** (♥), só no APK do site; o build do Google Play não tem a tela (#110).
+- **TIDRADIO H3** (#113): o Bluetooth do H3 é só para programação (não tem TNC KISS nem APRS). Ao tentar
+  conectar pelo BLE, o app explica isso e indica o modem de áudio (AFSK) com cabo, em vez de "sem serviço KISS".
+- **Android Auto removido** (como na 1.4.2): o Google não aceita cliente APRS no painel do carro; o modo carro
+  dentro do app continua.
 
 ## Novidades da 1.4
 
@@ -77,8 +90,7 @@ CC BY-SA 2.0).
 - Janela **"Qual SSID usar?"** com as recomendações de WB4APR (ⓘ ao lado do campo SSID).
 - Nova aba **Sobre** com versão, site e colaboradores (PU2PYC, PP5AU, PU2MUS).
 - Mensagens saem **sem acentos** por padrão (opção em Configurações → Mensagens).
-- **Android Auto**: estações próximas, Beacon agora e última mensagem no painel do carro (modo desenvolvedor do
-  Android Auto para APK fora da Play Store).
+- ~~Android Auto~~: removido na 1.4.2 (o Google não aceita cliente APRS em nenhuma categoria de app de carro).
 - Indicativo informado na consulta de versão nova (lista de estações no site; pode desligar).
 - ICOM ID-5200 na lista de rádios que funcionam.
 
@@ -132,6 +144,13 @@ Primeira versão pública depois da 0.1.9 (reúne as candidatas QA 0.1.10 a 0.1.
 - Tracklog com cor, espessura, opacidade, retenção e exportação GPX.
 - Beacon com ambiguidade de posição, frequência de voz, altitude e corner pegging editável; seletor visual
   de símbolo; alertas de estações favoritas; API opcional para outros apps ([API.md](API.md)).
+
+## Apoie o projeto (1.5, #110)
+
+O app é e continuará 100% gratuito, sem publicidade e sem funções restritas. No APK do site, o botão **♥** (topo e
+aba Sobre) abre a tela de contribuição voluntária por Pix, Buy Me a Coffee e GitHub Sponsors. Os meios vêm de uma
+configuração assinada publicada em www.pt2vhf.com e só são consultados quando a tela é aberta. O build do Google
+Play não tem a tela. Detalhes de segurança em [`docs/support/README.md`](docs/support/README.md).
 
 ## Desenvolvimento
 
