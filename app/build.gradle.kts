@@ -7,7 +7,7 @@ plugins {
 // Versão única do app; o site (updates.json) e o aviso de atualização usam este valor.
 // Release solicitada pelo mantenedor. versionCode > v0.1.0 para atualização sem perda de dados.
 val appVersionName = "1.5"
-val appVersionCode = 22
+val appVersionCode = 23
 
 // Canal Google Play: `./gradlew bundleRelease -Pplay=true`. A Play proíbe que o app se atualize fora da loja,
 // então nesse build o aviso de nova versão do site (#39) fica desligado. Sem a propriedade = APK do site.
@@ -72,8 +72,6 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
-    // #68 Android Auto (modelos da biblioteca Car App)
-    implementation("androidx.car.app:app:1.4.0")
     // #110 PT2VHF Support: verificação Ed25519 (Android só tem Ed25519 nativo na API 33+; minSdk é 26) e QR Code local.
     // Tink: Google, Apache-2.0. ZXing core: Apache-2.0, Java puro, sem acesso à rede.
     implementation("com.google.crypto.tink:tink-android:1.24.0")

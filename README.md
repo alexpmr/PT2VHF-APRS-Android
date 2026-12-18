@@ -32,7 +32,8 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
 - Tela **Apoie o projeto** (♥), só no APK do site; o build do Google Play não tem a tela (#110).
 - **TIDRADIO H3** (#113): o Bluetooth do H3 é só para programação (não tem TNC KISS nem APRS). Ao tentar
   conectar pelo BLE, o app explica isso e indica o modem de áudio (AFSK) com cabo, em vez de "sem serviço KISS".
-- **Android Auto** não fecha mais ao abrir (correção da 1.4.1 enviada à Google Play).
+- **Android Auto removido** (como na 1.4.2): o Google não aceita cliente APRS no painel do carro; o modo carro
+  dentro do app continua.
 
 ## Novidades da 1.4
 
@@ -89,8 +90,7 @@ CC BY-SA 2.0).
 - Janela **"Qual SSID usar?"** com as recomendações de WB4APR (ⓘ ao lado do campo SSID).
 - Nova aba **Sobre** com versão, site e colaboradores (PU2PYC, PP5AU, PU2MUS).
 - Mensagens saem **sem acentos** por padrão (opção em Configurações → Mensagens).
-- **Android Auto**: estações próximas, Beacon agora e última mensagem no painel do carro (modo desenvolvedor do
-  Android Auto para APK fora da Play Store).
+- ~~Android Auto~~: removido na 1.4.2 (o Google não aceita cliente APRS em nenhuma categoria de app de carro).
 - Indicativo informado na consulta de versão nova (lista de estações no site; pode desligar).
 - ICOM ID-5200 na lista de rádios que funcionam.
 

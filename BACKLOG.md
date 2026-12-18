@@ -4,11 +4,13 @@ Itens registrados para as próximas versões. Não implementar até o pedido de 
 
 ## Onde estamos (14/12/2026)
 
-- **v1.5** (14/12/2026, versionCode 22, pedida pelo mantenedor: "implemente estes 3 itens e gere nova versão"):
+- **v1.5** (14/12/2026; versionCode 23 desde 18/12, pedida pelo mantenedor: "implemente estes 3 itens e gere nova versão"):
   #109 LoRa/posição comprimida, #110 Apoie o projeto (escondida na Play), #113 TIDRADIO H3 (BLE só de programação:
-  aviso claro e modem AFSK), mais a correção do Android Auto da 1.4.1. Só pela Google Play (AAB do CI); envio à
-  Play Console depende do mantenedor, porque a 1.4.1 está em revisão no Google.
-- **v1.4.1** (12/12/2026, versionCode 21): correção do Android Auto, reenviada à revisão da Google Play.
+  aviso claro e modem AFSK), sem Android Auto (removido como na 1.4.2). Só pela Google Play (AAB do CI); envio à
+  Play Console só depois que o Google aprovar a 1.4.2 (decisão do mantenedor).
+- **v1.4.2** (18/12/2026, versionCode 22): Android Auto removido (o Google recusou a 1.4.1 pela categoria POI),
+  enviada à revisão da Google Play.
+- **v1.4.1** (12/12/2026, versionCode 21): correção do Android Auto, recusada pelo Google.
 
 
 - **Candidata 1.5 (03/12/2026, versionCode 21 proposto, não confirmado; NÃO publicada):** APK de teste pedido pelo
@@ -3803,7 +3805,7 @@ pacotes não comprimidos e Mic-E continuam iguais; testes unitários cobrindo o 
 **Status (24/11/2026):** implementado em PR (`parseCompressedPosition` em `core/Aprs.kt`, testes em
 `CompressedPositionTest`); sem versão nova até autorização. Precisa de confirmação de PY4XV com o rádio LoRa.
 
-**Status (14/12/2026):** incluído na **v1.5** (versionCode 22), pedida pelo mantenedor. Aguarda teste com estação
+**Status (14/12/2026):** incluído na **v1.5** (versionCode 23), pedida pelo mantenedor. Aguarda teste com estação
 LoRa real.
 
 
@@ -3854,7 +3856,7 @@ Pendência só do mantenedor: ler o QR Code no app do banco e conferir o nome do
 **Status (02/12/2026):** registrado; implementação em PR em rascunho, sem versão nova (proposta: 1.5, aguardar
 autorização; nada no Google Play).
 
-**Status (14/12/2026):** incluído na **v1.5** (versionCode 22). Decisão do mantenedor: **escondida no build da Google
+**Status (14/12/2026):** incluído na **v1.5** (versionCode 23). Decisão do mantenedor: **escondida no build da Google
 Play** (`-Pplay=true` → `SUPPORT_SCREEN=false`). Não testado em aparelho físico.
 
 ### 111 e 112. Removidos (14/12/2026)

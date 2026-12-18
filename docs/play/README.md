@@ -36,8 +36,9 @@ Essa escolha não pode ser desfeita depois do primeiro envio.
 8. Declarações de permissões e serviços em primeiro plano: textos abaixo (a Play pede um vídeo curto para cada tipo).
 9. Classificação de conteúdo (questionário IARC): ferramenta/utilitário, sem conteúdo sensível. Público-alvo: 18+
    (radioamadorismo exige licença; evita as regras de apps infantis).
-10. Android Auto: o app declara um serviço de carro (categoria POI). A Play faz uma revisão separada para
-    Android Auto; se ela reprovar, o resto do app pode ser publicado sem essa parte.
+10. Android Auto: removido na 1.4.2. A 1.4 foi recusada por travar no carro e a 1.4.1 porque a categoria POI
+    (estacionamento/recarga) não corresponde a um cliente APRS. Não declarar `CarAppService` de novo sem uma
+    categoria que o Google aceite para este tipo de app.
 
 ## Requisitos técnicos atendidos
 
