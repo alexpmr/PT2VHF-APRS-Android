@@ -6,19 +6,24 @@ plugins {
 
 // Versão única do app; o site (updates.json) e o aviso de atualização usam este valor.
 // Release solicitada pelo mantenedor. versionCode > v0.1.0 para atualização sem perda de dados.
-val appVersionName = "1.4"
-val appVersionCode = 20
+val appVersionName = "1.4.2"
+val appVersionCode = 22
+
+// Canal Google Play: `./gradlew bundleRelease -Pplay=true`. A Play proíbe que o app se atualize fora da loja,
+// então nesse build o aviso de nova versão do site (#39) fica desligado. Sem a propriedade = APK do site.
+val playBuild = (findProperty("play") as String?)?.toBoolean() == true
 
 android {
     namespace = "com.pt2vhf.aprs"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.pt2vhf.aprs"
         minSdk = 26
-        targetSdk = 35
+        targetSdk = 36  // exigência da Google Play desde 31/08/2026
         versionCode = appVersionCode
         versionName = appVersionName
+        buildConfigField("boolean", "SELF_UPDATE", (!playBuild).toString())
     }
 
     // Assinatura vinda dos segredos do GitHub Actions (nunca do repositório).
@@ -65,6 +70,5 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
     // #68 Android Auto (modelos da biblioteca Car App)
-    implementation("androidx.car.app:app:1.4.0")
     testImplementation("junit:junit:4.13.2")
 }

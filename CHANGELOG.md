@@ -1,8 +1,29 @@
 # Changelog
 
-## Próxima versão — não lançada
+## 1.4.2 — Google Play (18/12/2026)
 
+Versão 1.4.2 (versionCode 22), para reenviar à Google Play.
+
+- **Android Auto removido:** o Google recusou a 1.4.1 porque o app se declarava no Android Auto na categoria de
+  pontos de interesse (estacionamento/recarga), e um cliente APRS não se encaixa em nenhuma categoria permitida.
+  O app deixa de aparecer no painel do carro. O **modo carro** dentro do próprio app continua igual.
+
+## 1.4.1 — Google Play (12/12/2026)
+
+Versão 1.4.1 (versionCode 21), autorizada pelo mantenedor para reenviar à Google Play.
+
+- **Android Auto não fecha mais ao abrir:** a tela do carro tinha dois botões com texto na barra de ações, e o
+  modelo de lista do Android Auto aceita só um; o app fechava ao abrir no carro e o Google recusou a produção da 1.4
+  ("Auto App Quality: App crashes"). "Última mensagem" agora é uma linha clicável no topo da lista.
 - **Colaboradores:** PY4XV entra como apoiador na aba Sobre (Android e iOS); no iOS PY6TL também passa a aparecer.
+
+## Não lançado — preparação para a Google Play
+
+- Nome do app passa a ser **PT2VHF APRS Client** em todos os idiomas (Android e iOS).
+- `targetSdk`/`compileSdk` 36 (Android 16), exigência da Google Play; Android Gradle Plugin 8.9.1.
+- Build da Google Play (`./gradlew bundleRelease -Pplay=true`): sem aviso de nova versão do site, porque a Play
+  proíbe atualização fora da loja. O APK do site continua igual. O CI gera o `.aab` assinado (artefato
+  `google-play-aab`). Guia, política de privacidade e ficha da loja em `docs/play/`.
 
 ## 1.4 — Publicada (18/11/2026; teste em aparelho pendente)
 
