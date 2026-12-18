@@ -19,7 +19,7 @@ PT2VHF APRS Client é um cliente APRS completo para radioamadores licenciados, g
 • Funciona com rádios como Kenwood TH-D74/TH-D75, ICOM ID-5200 e TNCs KISS
 • iGate e digipeater inteligente no próprio celular
 • Decodificador de pacotes, Mic-E completo e identificação do equipamento de cada estação
-• Android Auto, widget da tela inicial e modo carro
+• Widget da tela inicial e modo carro
 • Em português, inglês, espanhol, francês e italiano
 
 Requer licença de radioamador para transmitir. Versão para iOS e outras plataformas em breve.
@@ -42,7 +42,7 @@ PT2VHF APRS Client is a full APRS client for licensed radio amateurs, free and a
 • Works with radios such as Kenwood TH-D74/TH-D75, ICOM ID-5200 and KISS TNCs
 • iGate and smart digipeater on the phone
 • Packet decoder, full Mic-E and device identification for each station
-• Android Auto, home screen widget and car mode
+• Home screen widget and car mode
 • In Portuguese, English, Spanish, French and Italian
 
 A ham radio licence is required to transmit. iOS and other platforms coming soon.

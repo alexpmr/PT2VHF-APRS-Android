@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.2 — Google Play (18/12/2026)
+
+Versão 1.4.2 (versionCode 22), para reenviar à Google Play.
+
+- **Android Auto removido:** o Google recusou a 1.4.1 porque o app se declarava no Android Auto na categoria de
+  pontos de interesse (estacionamento/recarga), e um cliente APRS não se encaixa em nenhuma categoria permitida.
+  O app deixa de aparecer no painel do carro. O **modo carro** dentro do próprio app continua igual.
+
 ## 1.4.1 — Google Play (12/12/2026)
 
 Versão 1.4.1 (versionCode 21), autorizada pelo mantenedor para reenviar à Google Play.

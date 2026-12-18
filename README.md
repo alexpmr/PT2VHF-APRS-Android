@@ -80,8 +80,7 @@ CC BY-SA 2.0).
 - Janela **"Qual SSID usar?"** com as recomendações de WB4APR (ⓘ ao lado do campo SSID).
 - Nova aba **Sobre** com versão, site e colaboradores (PU2PYC, PP5AU, PU2MUS).
 - Mensagens saem **sem acentos** por padrão (opção em Configurações → Mensagens).
-- **Android Auto**: estações próximas, Beacon agora e última mensagem no painel do carro (modo desenvolvedor do
-  Android Auto para APK fora da Play Store).
+- ~~Android Auto~~: removido na 1.4.2 (o Google não aceita cliente APRS em nenhuma categoria de app de carro).
 - Indicativo informado na consulta de versão nova (lista de estações no site; pode desligar).
 - ICOM ID-5200 na lista de rádios que funcionam.
 
