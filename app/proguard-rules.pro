@@ -16,6 +16,8 @@
 -dontwarn javax.annotation.**
 -dontwarn com.google.api.client.**
 -dontwarn org.joda.time.**
+# Tink 1.24 referencia a API HPKE de Androids futuros (fora do compileSdk 36); só é usada se existir.
+-dontwarn android.crypto.hpke.**
 
 # ZXing (QR Code do Pix, #110): Java puro.
 -keep class com.google.zxing.** { *; }
