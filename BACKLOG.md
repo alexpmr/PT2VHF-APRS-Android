@@ -3886,3 +3886,18 @@ lista de rádios que funcionam (README, site `/android`, como no #78) com a form
 **Dependências/relacionados:** itens 78 (lista de rádios), 92 (TNC BLE).
 
 **Status (12/12/2026):** registrado; não implementar até pedido explícito.
+
+### 114. Tracklog: novo trecho ao ligar outro dia em outro lugar (22/12/2026)
+_Pedido do mantenedor: "tracklog, quando uso em um dia e ligo no outro em outro lugar, ele marca uma linha entre
+os 2 pontos. O certo é iniciar outro tracklog separado."_
+
+**Como está:** o tracklog da minha estação (`own_track`) é desenhado como uma única linha contínua; o último ponto
+de um dia é ligado ao primeiro ponto do dia seguinte, mesmo que o aparelho tenha sido ligado em outro lugar,
+criando uma reta falsa no mapa.
+
+**Resolver:** separar o tracklog em trechos (sessões). Começar um trecho novo quando o tracker é iniciado de novo /
+o app volta depois de desligado, ou quando há um intervalo grande sem pontos (tempo e/ou distância acima de um
+limite). Desenhar cada trecho como linha própria, sem ligar o fim de um ao começo do outro. A exportação GPX deve
+sair com um `<trkseg>` por trecho. Manter retenção, cor e estilo atuais.
+
+**Status (22/12/2026):** registrado; não implementar até pedido explícito.
