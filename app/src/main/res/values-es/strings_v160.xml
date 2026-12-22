@@ -5,4 +5,8 @@
     <string name="msg_delete_conversation">Borrar conversación</string>
     <string name="msg_delete_confirm_one">¿Borrar el mensaje \"%1$s\"? No se puede deshacer.</string>
     <string name="msg_delete_confirm_conversation">¿Borrar la conversación con %1$s (%2$d mensajes)? No se puede deshacer.</string>
+    <string name="play_update_ready_title">Actualización descargada</string>
+    <string name="play_update_ready_body">La nueva versión de Google Play está lista. ¿Reiniciar la app para instalarla?</string>
+    <string name="play_update_restart">Reiniciar ahora</string>
+    <string name="play_update_later">Más tarde</string>
 </resources>

@@ -82,6 +82,10 @@ dependencies {
     // Tink: Google, Apache-2.0. ZXing core: Apache-2.0, Java puro, sem acesso à rede.
     implementation("com.google.crypto.tink:tink-android:1.24.0")
     implementation("com.google.zxing:core:3.5.4")
+    // 1.6: aviso de versão nova da Google Play ao abrir o app (In-App Updates, fluxo flexível). Só é usado no
+    // build da Play; o APK do site continua com o aviso próprio (#39).
+    implementation("com.google.android.play:app-update:2.1.0")
+    implementation("com.google.android.play:app-update-ktx:2.1.0")
     testImplementation("junit:junit:4.13.2")
     // #110: teste de interface da tela de apoio em emulador (CI), só no androidTest.
     androidTestImplementation(composeBom)

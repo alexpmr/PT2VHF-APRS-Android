@@ -1,5 +1,12 @@
 # Changelog
 
+## Próxima versão — não enviada à Play
+
+- **Aviso de versão nova da Google Play ao abrir (pedido do mantenedor, 22/12/2026):** no build da Play, a cada
+  abertura o app consulta a loja (Play In-App Updates). Se houver versão nova, a Play mostra o aviso de atualizar;
+  o download corre em segundo plano e, ao terminar, o app pergunta "Reiniciar agora / Depois". O APK do site
+  continua com o aviso próprio (#39). Só funciona com o app instalado pela Play; **não testado em aparelho**.
+
 ## 1.6 — Google Play (22/12/2026)
 
 Versão 1.6 (versionCode 24), pedida pelo mantenedor ("Implemente tudo pendente da versão android e suba o aab").

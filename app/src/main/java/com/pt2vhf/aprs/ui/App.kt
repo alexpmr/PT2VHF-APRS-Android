@@ -229,6 +229,26 @@ fun App(onExit: () -> Unit) {
                 UpdateManager.maybeCheck(context, UpdateManager.RESUME_MS)
             })
         }
+        val playUpdateReady by com.pt2vhf.aprs.MainActivity.playUpdateReady.collectAsState()
+        if (playUpdateReady) {
+            AlertDialog(
+                onDismissRequest = { com.pt2vhf.aprs.MainActivity.playUpdateReady.value = false },
+                containerColor = Pal.bar,
+                title = { Text(UiText.text(R.string.play_update_ready_title)) },
+                text = { Text(UiText.text(R.string.play_update_ready_body)) },
+                confirmButton = {
+                    TextButton(onClick = {
+                        com.pt2vhf.aprs.MainActivity.playUpdateReady.value = false
+                        com.pt2vhf.aprs.MainActivity.completePlayUpdate()
+                    }) { Text(UiText.text(R.string.play_update_restart)) }
+                },
+                dismissButton = {
+                    TextButton(onClick = { com.pt2vhf.aprs.MainActivity.playUpdateReady.value = false }) {
+                        Text(UiText.text(R.string.play_update_later))
+                    }
+                },
+            )
+        }
         if (exitDialog) {
             AlertDialog(
                 onDismissRequest = { exitDialog = false },
