@@ -102,6 +102,8 @@ class AprsService : Service(), LocationListener {
     private var networkCallback: ConnectivityManager.NetworkCallback? = null
     @Volatile private var previousDefaultNetwork: Network? = null
 
+    /** Liga no onDestroy: callbacks atrasados (APRS-IS/TNC) não republicam a notificação de estado. */
+    @Volatile private var stopping = false
     private val aprsIs = AprsIsClient(
         onLine = { line -> handleLine(line, Medium.INTERNET) },
         onState = { connected, verified, error ->
@@ -382,6 +384,9 @@ class AprsService : Service(), LocationListener {
     }
 
     override fun onDestroy() {
+        // Saída pedida pelo usuário: nada mais publica a notificação de estado depois daqui (o "APRS-IS
+        // disconnected" que o stop() abaixo gera ficava na barra depois do Sair).
+        stopping = true
         AprsRepository.soundListener = null
         handler.removeCallbacksAndMessages(null)
         txWorker.shutdownNow()
@@ -399,6 +404,8 @@ class AprsService : Service(), LocationListener {
         networkCallback?.let { runCatching { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(it) } }
         AprsRepository.updateStatus { it.copy(aprsIsConnected = false, aprsIsVerified = false, tncConnected = false, trackerOn = false) }
         runCatching { StatusWidget.refresh(this) }
+        runCatching { ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE) }
+        runCatching { getSystemService(NotificationManager::class.java).cancel(NOTIF_SERVICE) }
         super.onDestroy()
     }
 
@@ -1211,7 +1218,7 @@ class AprsService : Service(), LocationListener {
     private fun refreshNotification() {
         runCatching { publishGatewayStatus() }
         runCatching { StatusWidget.refresh(this) }
-        if (!canNotify()) return
+        if (stopping || !canNotify()) return
         runCatching { getSystemService(NotificationManager::class.java).notify(NOTIF_SERVICE, buildNotification()) }
     }
 

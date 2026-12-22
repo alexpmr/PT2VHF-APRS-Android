@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos da versão 1.6 (relatos do OE5REO e nome curto no ícone). -->
+<resources>
+    <string name="msg_delete_one">Elimina questo messaggio</string>
+    <string name="msg_delete_conversation">Elimina conversazione</string>
+    <string name="msg_delete_confirm_one">Eliminare il messaggio \"%1$s\"? Non si può annullare.</string>
+    <string name="msg_delete_confirm_conversation">Eliminare la conversazione con %1$s (%2$d messaggi)? Non si può annullare.</string>
+</resources>

@@ -407,9 +407,12 @@ object AprsRepository {
      * worker, before removing them from the displayed list. Messages received during
      * deletion remain untouched, and failure must not pretend the deletion succeeded.
      */
-    suspend fun clearMessages(category: MessageCategory? = null): Boolean {
+    suspend fun clearMessages(category: MessageCategory? = null): Boolean =
+        deleteMessages(deletionVictimIds(_messages.value, category))
+
+    /** Pedido do OE5REO (16/12/2026): apagar só uma conversa ou uma mensagem, pelos ids escolhidos. */
+    suspend fun deleteMessages(victims: Set<Long>): Boolean {
         val store = messageStore ?: return false
-        val victims = deletionVictimIds(_messages.value, category)
         if (victims.isEmpty()) return true
         val success = withContext(Dispatchers.IO) {
             try {

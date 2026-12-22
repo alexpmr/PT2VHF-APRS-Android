@@ -6,10 +6,10 @@ ou pelo próprio áudio do celular (modem AFSK 1200).
 
 **Download oficial:** https://www.pt2vhf.com/android
 
-**Google Play:** em preparação. O build da loja é gerado com `./gradlew bundleRelease -Pplay=true` (sem o aviso de
+**Google Play:** https://play.google.com/store/apps/details?id=com.pt2vhf.aprs (desde a 1.4.2). O build da loja é gerado com `./gradlew bundleRelease -Pplay=true` (sem o aviso de
 atualização do site); guia, política de privacidade e ficha da loja em [docs/play](docs/play/README.md).
 
-## Recursos da versão 1.5
+## Recursos da versão 1.6
 
 - APRS-IS com servidor à escolha (padrão `soam.aprs2.net:14580`, lista de servidores ou "Outro…"),
   passcode calculado automaticamente a partir do indicativo e filtro editável (padrão `r/4000`).
@@ -25,6 +25,16 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
   áudio (AFSK) com cabo.
 - **iGate** (RF ↔ APRS-IS) e **digipeater inteligente** no próprio celular, ligados pelo TNC (padrão desligado).
 - Aviso de nova versão pelo site www.pt2vhf.com (o aviso de "Downloads no site oficial" na abertura saiu na 0.1.8).
+
+## Novidades da 1.6
+
+- **Mensagens:** o campo de filtro aceita digitação de novo (o teclado abria e fechava sozinho), e dá para apagar
+  **uma conversa** (manter pressionada na lista) ou **uma mensagem** (manter pressionado o balão), com confirmação.
+- **Sair** não deixa mais a notificação "APRS-IS disconnected" na barra.
+- Nome curto **APRS** embaixo do ícone na tela inicial.
+- **Chips de tipo com contagem** sobre o mapa (Todos, Móvel, Fixa, Clima, Digipeater, iGate…): tocar filtra o mapa e a
+  aba Estações juntos (#58.1).
+- Build da Google Play otimizado com **R8** (app menor), com teste de fumaça em emulador no CI.
 
 ## Novidades da 1.5
 

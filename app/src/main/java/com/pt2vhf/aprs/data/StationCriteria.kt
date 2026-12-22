@@ -137,3 +137,15 @@ fun stationTypeRank(role: String): Int = STATION_TYPE_ORDER.indexOf(role).let { 
 fun toggleStationSort(currentSort: String, currentDescending: Boolean, tapped: String): Pair<String, Boolean> =
     if (tapped == currentSort) tapped to !currentDescending
     else tapped to (tapped == "heard") // "Recentes" começa pela mais recente.
+
+/**
+ * #58.1: contagem por tipo para os chips sobre o mapa, na ordem de [STATION_TYPE_ORDER]; tipos sem estação
+ * não aparecem e tipos fora da lista vêm no fim, em ordem alfabética.
+ */
+fun stationRoleCounts(stations: Collection<Station>): List<Pair<String, Int>> =
+    stations.groupingBy { it.role }.eachCount().toList()
+        .sortedWith(compareBy<Pair<String, Int>> { stationTypeRank(it.first) }.thenBy { it.first })
+
+/** #58.1: tocar no chip do tipo ativo volta a "Todos"; tocar em outro tipo filtra só por ele. */
+fun toggleMapRole(current: Set<String>, tapped: String?): Set<String> =
+    if (tapped == null || current == setOf(tapped)) emptySet() else setOf(tapped)

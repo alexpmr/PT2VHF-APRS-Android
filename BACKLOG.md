@@ -2,8 +2,15 @@
 
 Itens registrados para as próximas versões. Não implementar até o pedido de versão nova.
 
-## Onde estamos (14/12/2026)
+## Onde estamos (22/12/2026)
 
+- **v1.6** (22/12/2026, versionCode 24, pedida pelo mantenedor: "Implemente tudo pendente da versão android e suba o
+  aab"): filtro de Mensagens aceita digitação, apagar uma conversa/mensagem e Sair sem notificação sobrando (relatos
+  do OE5REO), nome curto "APRS" embaixo do ícone, #58.1 chips de tipo com contagem no mapa e R8 no build da Play.
+  Só Google Play. **Não testado em aparelho.** Ficam pendentes: busca por lugar do #58.1 (geocodificação manda o
+  texto digitado a um serviço externo; precisa de decisão e de revisar a Segurança dos dados da Play) e o TOCALL
+  APVHFA/APVHFI (só quando nas lojas).
+- **Situação na Play (22/12/2026):** 1.4.2 pública desde 19/12; 1.5 enviada à revisão em 19/12.
 - **v1.5** (14/12/2026; versionCode 23 desde 18/12, pedida pelo mantenedor: "implemente estes 3 itens e gere nova versão"):
   #109 LoRa/posição comprimida, #110 Apoie o projeto (escondida na Play), #113 TIDRADIO H3 (BLE só de programação:
   aviso claro e modem AFSK), sem Android Auto (removido como na 1.4.2). Só pela Google Play (AAB do CI); envio à
@@ -231,12 +238,14 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 ## Pendentes
 
 ### Instalação sem Google Play (celular sem serviços Google, e/OS) e texto do site sobre APK (15/12/2026)
+- **Decisão (19/12/2026, mantenedor):** "vai tudo para o Play"; sem APK novo. Falta só alinhar os textos do site.
 - **Relato:** Martin, OE5REO, testador do teste fechado. Instalou pelo Google Play no tablet e funciona bem com tracker LoRa por BLE. Perguntou se pode usar o app sem o Google Play, porque o celular dele usa e/OS (Android sem Google). Procurou em www.pt2vhf.com/aprs-android e não achou link direto para o APK, só o link do Google Play.
 - **Causa provável:** as versões Android passaram a ser distribuídas só pelo Google Play e a página esconde a seção de downloads; não há canal de instalação para aparelhos sem Google Play. Além disso, o site ainda cita o APK nos requisitos e recursos ("Instalação pelo APK do site...", "Aviso de nova versão e downloads pelo site oficial") e o updates.json ainda lista o APK 1.4, o que confunde.
 - **Resolver:** decidir se haverá APK para aparelhos sem Google Play (e por qual canal) ou se o app fica só na loja; alinhar os textos do site (products.js, locales e updates.json do aprs-android) com a decisão.
 - **Atualização (15/12/2026):** o mantenedor respondeu ao Martin, em alemão, que a 1.5 ainda não está no Play e ofereceu enviar o APK diretamente para o celular com e/OS.
 
 ### Mensagens: campo de filtro não aceita digitação (16/12/2026)
+- **Status:** implementado na 1.6 (22/12/2026); aguarda confirmação do OE5REO em aparelho.
 - **Relato:** Martin, OE5REO, v1.4, em Samsung Galaxy Tab S9 (Android 17, OneUI 9.0) e Fairphone 6 (Android 16, e/OS 4.5.1). Na tela Mensagens, ao tocar em "Filter callsign or text" não consegue digitar nada. Captura de tela enviada (aba Chats, 1 conversa).
   - Complemento (16/12/2026): Martin informou que, ao tocar no campo, o teclado aparece por menos de um segundo e fecha sozinho.
   - Complemento 2 (16/12/2026): Martin confirmou que acontece nas 4 abas de Mensagens (Chats, General, Bulletins, Community), nos dois aparelhos (Samsung Galaxy Tab S9, Android 17, OneUI 9.0; Fairphone 6, Android 16, e/OS 4.5.1), na V1.4.
@@ -244,11 +253,13 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 - **Resolver:** fazer o campo receber foco, manter o foco e o teclado aberto ao ser tocado; filtrar por indicativo ou texto nas abas Chats, General, Bulletins e Community; testar nas 4 abas, em tablet (paisagem) e celular.
 
 ### Mensagens: apagar uma única conversa ou mensagem (16/12/2026)
+- **Status:** implementado na 1.6 (22/12/2026); aguarda confirmação do OE5REO em aparelho.
 - **Relato:** Martin, OE5REO, v1.4. A lixeira da tela Mensagens só apaga todas as conversas; pede opção de apagar uma conversa só.
 - **Causa provável:** só existe a ação "apagar tudo" na barra; não há ação por item.
 - **Resolver:** avaliar apagar por conversa (e por mensagem), por exemplo manter pressionado ou deslizar, com confirmação; manter o "apagar tudo".
 
 ### Sair: notificação "APRS-IS disconnected" continua na barra depois do Exit (16/12/2026)
+- **Status:** implementado na 1.6 (22/12/2026); aguarda confirmação do OE5REO em aparelho.
 - **Relato:** Martin, OE5REO, v1.4, nos dois aparelhos acima. Depois de confirmar "Exit" no diálogo "Exit PT2VHF APRS Client? Close the app and stop its connections?", fica na barra de status a notificação "OE5REO-11 · APRS-IS disconnected" (16:03 na captura); ele precisa fechá-la à mão para sair por completo.
   - Complemento (16/12/2026): Martin confirmou que, depois de dispensada, a notificação não volta. Ou seja, o app encerra de fato; sobra só a última notificação de estado. Isso reforça a causa provável abaixo.
 - **Causa provável:** ao sair, a desconexão do APRS-IS publica a notificação de estado depois que as notificações foram canceladas, ou o serviço em primeiro plano não remove a própria notificação ao parar (notificação "disconnected" publicada depois do cancelamento, sem serviço ativo para removê-la).
@@ -2072,7 +2083,7 @@ _Solicitado em 06/11/2026: "Backlog: formato das mensagens estilo whatsapp, com 
 - **Status:** registrado no backlog, **não implementado**. Nenhum APK novo gerado.
 
 ### 58. Estações, ficha da estação e comunidade inspiradas no app APRS World
-**Status 0.1.14:** abas Trilha e Mensagens da ficha (58.4), painel de filtros (58.3) e Comunidade (58.5) implementados; chips de tipo com contagem sobre o mapa e busca por lugar (58.1) ainda não. Aguarda teste em aparelho.
+**Status 0.1.14:** abas Trilha e Mensagens da ficha (58.4), painel de filtros (58.3) e Comunidade (58.5) implementados; chips de tipo com contagem sobre o mapa (58.1) implementados na 1.6; busca por lugar (58.1) ainda não. Aguarda teste em aparelho.
 
 _Solicitado em 06/11/2026: "Backlog: Aproveite os recursos do aprs world para colocar neste aplicativo. Algumas telas de exemplo"_ —
 12 prints de referência em `docs/inspiracao/item58-*.png`:

@@ -6,13 +6,16 @@ plugins {
 
 // Versão única do app; o site (updates.json) e o aviso de atualização usam este valor.
 // Release solicitada pelo mantenedor. versionCode > v0.1.0 para atualização sem perda de dados.
-val appVersionName = "1.5"
-val appVersionCode = 23
+val appVersionName = "1.6"
+val appVersionCode = 24
 
 // Canal Google Play: `./gradlew bundleRelease -Pplay=true`. A Play proíbe que o app se atualize fora da loja,
 // então nesse build o aviso de nova versão do site (#39) fica desligado. Sem a propriedade = APK do site.
 // #110: o mesmo build esconde a tela "Apoie o projeto" (política de pagamentos do Play; decisão pendente do mantenedor).
 val playBuild = providers.gradleProperty("play").orNull == "true"
+// R8 (encolher e otimizar) no build da Play desde a 1.6. `-Pr8smoke=true` assina o mesmo build com a chave de
+// debug para o teste de fumaça no emulador do CI (o APK do site continua sem R8).
+val r8Smoke = providers.gradleProperty("r8smoke").orNull == "true"
 
 android {
     namespace = "com.pt2vhf.aprs"
@@ -44,8 +47,11 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = playBuild
+            isShrinkResources = playBuild
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (r8Smoke) signingConfig = signingConfigs.getByName("debug")
+            else if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 

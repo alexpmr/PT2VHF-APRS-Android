@@ -82,6 +82,47 @@ jobs:
           path: dist/
           retention-days: 14
 
+  r8-smoke:
+    name: R8 smoke test (emulator)
+    needs: build
+    # 1.6: o build da Play passou a usar R8. Instala o mesmo build (assinado com a chave de debug) num emulador,
+    # abre o app e passa o monkey pelas telas; qualquer falha (classe removida pelo R8, crash) reprova o job.
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Download and verify APRS symbol sprites
+        run: bash scripts/fetch-aprs-symbols.sh
+      - name: Build minified Play APK (debug key)
+        run: ./gradlew --no-daemon assembleRelease -Pplay=true -Pr8smoke=true
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Launch and monkey
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash scripts/r8-smoke.sh app/build/outputs/apk/release/app-release.apk
+      - name: Upload smoke logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: r8-smoke
+          path: r8-smoke/
+
   play-bundle:
     name: Signed AAB for Google Play (no upload)
     needs: build

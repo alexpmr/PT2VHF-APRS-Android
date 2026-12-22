@@ -1,6 +1,32 @@
 # Changelog
 
-## 1.5 — Google Play, aguardando envio (14/12/2026)
+## 1.6 — Google Play (22/12/2026)
+
+Versão 1.6 (versionCode 24), pedida pelo mantenedor ("Implemente tudo pendente da versão android e suba o aab").
+Distribuição só pela Google Play (AAB assinado gerado pelo CI). Instala por cima da 1.5/1.4.x sem perder dados.
+
+- **Mensagens: filtro aceita digitação (relato de OE5REO):** a linha do filtro sumia quando o teclado abria; o campo
+  saía da tela, perdia o foco e o teclado fechava em menos de um segundo, nas quatro abas. A linha agora fica sempre
+  visível.
+- **Mensagens: apagar uma conversa ou uma mensagem (OE5REO):** manter pressionada uma conversa na lista (ou uma linha
+  no modo Lista) oferece **Apagar conversa**; no balão, o menu ganha **Apagar esta mensagem** (conversas, CQ e
+  boletins). Sempre com confirmação; mensagem ainda aguardando ACK para as tentativas antes de sumir. A lixeira de
+  "apagar tudo" continua.
+- **Sair sem notificação sobrando (OE5REO):** ao sair, o "APRS-IS disconnected" gerado pela própria desconexão
+  republicava a notificação de estado depois que o serviço já tinha parado. O serviço agora não publica mais nada a
+  partir do encerramento e remove a própria notificação.
+- **Nome curto embaixo do ícone:** a tela inicial mostra **APRS**; o nome completo PT2VHF APRS Client continua na loja,
+  nas configurações do Android e nas notificações.
+- **Mapa: chips de tipo com contagem (#58.1):** sobre o mapa, "Todos N" e um chip por tipo presente (Móvel, Fixa, Clima,
+  Digipeater, iGate…), com rolagem para o lado. Tocar filtra o mapa e usa o mesmo filtro de tipo da aba Estações
+  (mapa e lista juntos); tocar de novo volta a Todos. A estação seguida continua no mapa com qualquer filtro.
+  A busca por lugar (geocodificação) do #58.1 ficou para depois.
+- **R8 no build da Google Play:** código e recursos encolhidos e otimizados (regras em `app/proguard-rules.pro` para
+  osmdroid, Tink e ZXing; o AAB leva o mapping para os relatórios de falha). O APK do site continua sem R8. Novo job
+  "R8 smoke test" no CI instala esse build num emulador, abre o app e passa o monkey pelas telas.
+- **Não testado em aparelho físico.** Os três relatos do OE5REO precisam de confirmação dele.
+
+## 1.5 — Google Play (enviada à revisão em 19/12/2026)
 
 Versão 1.5 (versionCode 23), pedida pelo mantenedor ("implemente estes 3 itens e gere nova versão"). Distribuição só
 pela Google Play (AAB assinado gerado pelo CI); **ainda não enviada à Play Console**, porque a 1.4.2 está em revisão

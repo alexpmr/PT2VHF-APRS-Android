@@ -11,12 +11,10 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -60,7 +58,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -107,6 +104,7 @@ private fun saveCriteria(context: android.content.Context, c: MessageCriteria) {
     Settings.saveOption(context, "messages_period", c.period)
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun MessagesScreen(
     settings: Settings,
@@ -134,10 +132,12 @@ fun MessagesScreen(
     var showAll by rememberSaveable { mutableStateOf(Settings.readOption(context, "messages_scope", "mine") == "all") }
     var listMode by rememberSaveable { mutableStateOf(Settings.readOption(context, "messages_layout", "grouped") == "list") }
     var thirdPartyOpen by rememberSaveable { mutableStateOf<String?>(null) }
+    var deleteOne by remember { mutableStateOf<Pair<String, List<ChatMessage>>?>(null) }
     val clock = minuteClock()
-    val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     Column(Modifier.fillMaxSize()) {
-        if (!keyboardVisible) Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 2.dp),
+        // OE5REO (16/12/2026): a linha do filtro sumia quando o teclado abria; o campo saía da tela, perdia o
+        // foco e o teclado fechava na hora. A linha agora fica sempre visível, com ou sem teclado.
+        Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             CompactSearchField(criteria.text, {
                 criteria = criteria.copy(text = it); saveCriteria(context, criteria)
@@ -202,9 +202,11 @@ fun MessagesScreen(
                 LazyColumn(state = listState) {
                     if (listMode) items(timeline, key = { "m" + it.id }) { m ->
                         val third = isThirdPartyMessage(m, own)
-                        Column(Modifier.fillMaxWidth().clickable {
-                            if (third) thirdPartyOpen = thirdPartyKey(m) else onOpenChat(if (m.outgoing) m.to else m.from, null)
-                        }.padding(16.dp, 8.dp)) {
+                        Column(Modifier.fillMaxWidth().combinedClickable(
+                            onClick = { if (third) thirdPartyOpen = thirdPartyKey(m) else onOpenChat(if (m.outgoing) m.to else m.from, null) },
+                            onLongClick = { deleteOne = m.text to listOf(m) },
+                            onLongClickLabel = UiText.text(R.string.msg_delete_one),
+                        ).padding(16.dp, 8.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("${m.from} → ${m.to}", fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1,
                                     color = if (third) Pal.muted else Pal.text, modifier = Modifier.weight(1f))
@@ -215,9 +217,11 @@ fun MessagesScreen(
                     } else items(byContact, key = { it.first }) { (contact, list) ->
                         val last = list.maxBy { it.time }
                         val third = isThirdPartyMessage(last, own)
-                        Column(Modifier.fillMaxWidth().clickable {
-                            if (third) thirdPartyOpen = contact else onOpenChat(contact, null)
-                        }.padding(16.dp, 12.dp)) {
+                        Column(Modifier.fillMaxWidth().combinedClickable(
+                            onClick = { if (third) thirdPartyOpen = contact else onOpenChat(contact, null) },
+                            onLongClick = { deleteOne = contact to list },
+                            onLongClickLabel = UiText.text(R.string.msg_delete_conversation),
+                        ).padding(16.dp, 12.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(contact, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1,
                                     color = if (third) Pal.muted else Pal.text)
@@ -255,6 +259,12 @@ fun MessagesScreen(
         filterOpen = false
     }
     if (deleteOpen) DeleteMessagesDialog(onDismiss = { deleteOpen = false }, onResult = { deleteResult = it })
+    deleteOne?.let { (label, list) ->
+        DeleteSelectedDialog(
+            if (list.size == 1) UiText.text(R.string.msg_delete_confirm_one, label.take(40))
+            else UiText.text(R.string.msg_delete_confirm_conversation, label, list.size),
+            list, onDismiss = { deleteOne = null }, onResult = { deleteResult = it })
+    }
     thirdPartyOpen?.let { key ->
         ThirdPartyDialog(key, messages.filter { isThirdPartyMessage(it, settings.fullCall) && thirdPartyKey(it) == key }, clock,
             onDismiss = { thirdPartyOpen = null }, onStation = { thirdPartyOpen = null; onStation(it) })
@@ -400,7 +410,7 @@ private fun ThirdPartyDialog(key: String, list: List<ChatMessage>, clock: Long, 
 }
 
 /** Ações da pressão longa (#20). Nenhuma delas transmite; só o botão Enviar transmite. */
-private enum class BubbleAction { REPLY, REPLY_PUBLIC, REPLY_PRIVATE, DIRECT, COPY, RESEND, CANCEL, GIVE_UP_RESEND }
+private enum class BubbleAction { REPLY, REPLY_PUBLIC, REPLY_PRIVATE, DIRECT, COPY, RESEND, CANCEL, GIVE_UP_RESEND, DELETE }
 
 /** #47: ícone, cor e texto do estado de entrega; null para mensagens recebidas ou sem confirmação. */
 private fun deliveryIcon(m: ChatMessage): Pair<String, androidx.compose.ui.graphics.Color>? = when {
@@ -481,6 +491,7 @@ private fun Bubble(
                                 BubbleAction.REPLY_PRIVATE -> UiText.text(R.string.reply_private, m.from)
                                 BubbleAction.DIRECT -> UiText.text(R.string.direct_message_to, m.from)
                                 BubbleAction.COPY -> UiText.text(R.string.copy_text)
+                                BubbleAction.DELETE -> UiText.text(R.string.msg_delete_one)
                             })
                         }, onClick = { menu = false; onAction(action) })
                     }
@@ -603,6 +614,7 @@ internal fun Conversation(
         while (retries.isNotEmpty()) { kotlinx.coroutines.delay(1000); tick = System.currentTimeMillis() }
     }
     val clock = maxOf(minuteClock(), tick)
+    var deleteBubble by remember { mutableStateOf<ChatMessage?>(null) }
     val state = rememberLazyListState()
     val unseen = followNewest(state, list)
     val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -624,8 +636,8 @@ internal fun Conversation(
                 val actions = if (m.outgoing) listOfNotNull(
                     BubbleAction.RESEND.takeIf { canResend(m) && !settings.rxOnly },
                     BubbleAction.GIVE_UP_RESEND.takeIf { !settings.rxOnly && !canResend(m) },
-                    BubbleAction.CANCEL.takeIf { canCancel(m) }, BubbleAction.COPY)
-                    else listOf(BubbleAction.REPLY, BubbleAction.DIRECT, BubbleAction.COPY)
+                    BubbleAction.CANCEL.takeIf { canCancel(m) }, BubbleAction.COPY, BubbleAction.DELETE)
+                    else listOf(BubbleAction.REPLY, BubbleAction.DIRECT, BubbleAction.COPY, BubbleAction.DELETE)
                 Bubble(m, false, actions, onStation, clock, retries[m.id], settings.msgRetries) { action ->
                     when (action) {
                         BubbleAction.REPLY -> onReplyChange(m.id)
@@ -637,6 +649,7 @@ internal fun Conversation(
                             mapOf(AprsService.EXTRA_MESSAGE_ID to m.id.toString()))
                         BubbleAction.CANCEL -> AprsService.send(context, AprsService.ACTION_MSG_CANCEL,
                             mapOf(AprsService.EXTRA_MESSAGE_ID to m.id.toString()))
+                        BubbleAction.DELETE -> deleteBubble = m
                         else -> {}
                     }
                 }
@@ -647,6 +660,8 @@ internal fun Conversation(
             scope.launch { if (list.isNotEmpty()) state.animateScrollToItem(list.size - 1) }
         }
         }
+        deleteBubble?.let { m -> DeleteSelectedDialog(UiText.text(R.string.msg_delete_confirm_one, m.text.take(40)),
+            listOf(m), onDismiss = { deleteBubble = null }) }
         if (contact == settings.fullCall) Text(UiText.text(R.string.cannot_message_self), color = Pal.orange,
             modifier = Modifier.padding(12.dp))
         else Composer(UiText.text(R.string.message_to, contact), contact, replyContext, { onReplyChange(null) },
@@ -670,6 +685,7 @@ private fun GroupChat(
     var publicReplyId by rememberSaveable(defaultTo) { mutableStateOf<Long?>(null) }
     val publicReply = list.firstOrNull { it.id == publicReplyId }
     val isCq = defaultTo == "CQ"
+    var deleteBubble by remember { mutableStateOf<ChatMessage?>(null) }
     val clock = minuteClock()
     val unseen = followNewest(state, list, settings.fullCall)
     val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -680,10 +696,10 @@ private fun GroupChat(
             items(list, key = { it.id }) { m ->
                 val mine = m.outgoing || m.from == settings.fullCall
                 val actions = when {
-                    mine -> listOf(BubbleAction.COPY)
-                    isCq -> listOf(BubbleAction.REPLY_PUBLIC, BubbleAction.REPLY_PRIVATE, BubbleAction.DIRECT, BubbleAction.COPY)
+                    mine -> listOf(BubbleAction.COPY, BubbleAction.DELETE)
+                    isCq -> listOf(BubbleAction.REPLY_PUBLIC, BubbleAction.REPLY_PRIVATE, BubbleAction.DIRECT, BubbleAction.COPY, BubbleAction.DELETE)
                     // Bulletins: never answer to BLN0 silently; the safe reply is private to the sender.
-                    else -> listOf(BubbleAction.REPLY_PRIVATE, BubbleAction.DIRECT, BubbleAction.COPY)
+                    else -> listOf(BubbleAction.REPLY_PRIVATE, BubbleAction.DIRECT, BubbleAction.COPY, BubbleAction.DELETE)
                 }
                 Bubble(m, true, actions, onStation, clock) { action ->
                     when (action) {
@@ -691,6 +707,7 @@ private fun GroupChat(
                         BubbleAction.REPLY_PRIVATE -> onPrivate(m.from, m.id)
                         BubbleAction.DIRECT -> onPrivate(m.from, null)
                         BubbleAction.COPY -> clipboard.setText(AnnotatedString(m.text))
+                        BubbleAction.DELETE -> deleteBubble = m
                         else -> {}
                     }
                 }
@@ -701,6 +718,8 @@ private fun GroupChat(
             scope.launch { if (list.isNotEmpty()) state.animateScrollToItem(list.size - 1) }
         }
         }
+        deleteBubble?.let { m -> DeleteSelectedDialog(UiText.text(R.string.msg_delete_confirm_one, m.text.take(40)),
+            listOf(m), onDismiss = { deleteBubble = null }) }
         Composer(
             if (isCq) UiText.text(R.string.message_all) else UiText.text(R.string.bulletin_default),
             if (isCq) UiText.text(R.string.destination_public_cq) else UiText.text(R.string.destination_bulletin),
@@ -757,4 +776,41 @@ private fun followNewest(state: LazyListState, list: List<ChatMessage>, ownCall:
     val atEnd by remember { derivedStateOf { !state.canScrollForward } }
     LaunchedEffect(atEnd) { if (atEnd) unseen.value = false }
     return unseen
+}
+
+/**
+ * Pedido do OE5REO (16/12/2026): apagar uma conversa ou uma mensagem, com confirmação. Mensagens ainda
+ * aguardando ACK param as tentativas antes de sumir, para o serviço não continuar retransmitindo.
+ */
+@Composable
+private fun DeleteSelectedDialog(
+    question: String,
+    list: List<ChatMessage>,
+    onDismiss: () -> Unit,
+    onResult: (String) -> Unit = {},
+) {
+    val context = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var busy by remember { mutableStateOf(false) }
+    AlertDialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        containerColor = Pal.bar,
+        title = { Text(UiText.text(if (list.size == 1) R.string.msg_delete_one else R.string.msg_delete_conversation)) },
+        text = { Text(question) },
+        confirmButton = {
+            TextButton(enabled = !busy, onClick = {
+                busy = true
+                list.filter { canCancel(it) }.forEach { m ->
+                    AprsService.send(context, AprsService.ACTION_MSG_CANCEL, mapOf(AprsService.EXTRA_MESSAGE_ID to m.id.toString()))
+                }
+                scope.launch {
+                    val ok = runCatching { AprsRepository.deleteMessages(list.map { it.id }.toSet()) }.getOrDefault(false)
+                    onResult(UiText.text(if (ok) R.string.clear_local_data_success else R.string.clear_local_data_error))
+                    busy = false
+                    onDismiss()
+                }
+            }) { Text(UiText.text(R.string.clear_data_confirm), color = Pal.orange) }
+        },
+        dismissButton = { TextButton(enabled = !busy, onClick = onDismiss) { Text(UiText.text(R.string.cancel)) } },
+    )
 }

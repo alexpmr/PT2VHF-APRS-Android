@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos da versão 1.6 (relatos do OE5REO e nome curto no ícone). -->
+<resources>
+    <string name="msg_delete_one">Borrar este mensaje</string>
+    <string name="msg_delete_conversation">Borrar conversación</string>
+    <string name="msg_delete_confirm_one">¿Borrar el mensaje \"%1$s\"? No se puede deshacer.</string>
+    <string name="msg_delete_confirm_conversation">¿Borrar la conversación con %1$s (%2$d mensajes)? No se puede deshacer.</string>
+</resources>

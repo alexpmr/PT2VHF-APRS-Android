@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos da versão 1.6 (relatos do OE5REO e nome curto no ícone). -->
+<resources>
+    <string name="msg_delete_one">Supprimer ce message</string>
+    <string name="msg_delete_conversation">Supprimer la conversation</string>
+    <string name="msg_delete_confirm_one">Supprimer le message « %1$s » ? Action irréversible.</string>
+    <string name="msg_delete_confirm_conversation">Supprimer la conversation avec %1$s (%2$d messages) ? Action irréversible.</string>
+</resources>

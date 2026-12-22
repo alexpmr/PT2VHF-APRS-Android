@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos da versão 1.6 (relatos do OE5REO e nome curto no ícone). -->
+<resources>
+    <string name="launcher_name" translatable="false">APRS</string>
+    <string name="msg_delete_one">Delete this message</string>
+    <string name="msg_delete_conversation">Delete conversation</string>
+    <string name="msg_delete_confirm_one">Delete the message \"%1$s\"? This cannot be undone.</string>
+    <string name="msg_delete_confirm_conversation">Delete the conversation with %1$s (%2$d messages)? This cannot be undone.</string>
+</resources>
