@@ -10,8 +10,9 @@ Itens registrados para as próximas versões. Não implementar até o pedido de 
   Só Google Play. **Não testado em aparelho.** Ficam pendentes: busca por lugar do #58.1 (geocodificação manda o
   texto digitado a um serviço externo; precisa de decisão e de revisar a Segurança dos dados da Play) e o TOCALL
   APVHFA/APVHFI (só quando nas lojas).
-- **Em PR, sem versão (22/12/2026, mantenedor: "habilite este recurso de verificar versão assim que é aberto"):**
-  aviso de versão nova da Google Play ao abrir o app (In-App Updates, fluxo flexível). Entra no próximo envio à Play.
+- **v1.6.1** (22/12/2026, versionCode 25, mantenedor: "habilite o auto update" / "gere nova versão e suba no site,
+  sem precisar divulgar"): atualização automática pela Google Play ao abrir o app (In-App Updates, fluxo flexível).
+  Substitui a 1.6 na revisão da Play. **Não testado em aparelho.**
 - **Situação na Play (22/12/2026):** 1.4.2 pública desde 19/12; 1.5 enviada à revisão em 19/12.
 - **v1.5** (14/12/2026; versionCode 23 desde 18/12, pedida pelo mantenedor: "implemente estes 3 itens e gere nova versão"):
   #109 LoRa/posição comprimida, #110 Apoie o projeto (escondida na Play), #113 TIDRADIO H3 (BLE só de programação:

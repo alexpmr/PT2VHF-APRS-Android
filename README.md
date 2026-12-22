@@ -9,7 +9,7 @@ ou pelo próprio áudio do celular (modem AFSK 1200).
 **Google Play:** https://play.google.com/store/apps/details?id=com.pt2vhf.aprs (desde a 1.4.2). O build da loja é gerado com `./gradlew bundleRelease -Pplay=true` (sem o aviso de
 atualização do site); guia, política de privacidade e ficha da loja em [docs/play](docs/play/README.md).
 
-## Recursos da versão 1.6
+## Recursos da versão 1.6.1
 
 - APRS-IS com servidor à escolha (padrão `soam.aprs2.net:14580`, lista de servidores ou "Outro…"),
   passcode calculado automaticamente a partir do indicativo e filtro editável (padrão `r/4000`).
@@ -25,6 +25,12 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
   áudio (AFSK) com cabo.
 - **iGate** (RF ↔ APRS-IS) e **digipeater inteligente** no próprio celular, ligados pelo TNC (padrão desligado).
 - Aviso de nova versão pelo site www.pt2vhf.com (o aviso de "Downloads no site oficial" na abertura saiu na 0.1.8).
+- Na versão da Google Play, atualização automática ao abrir o app (Play In-App Updates).
+
+## Novidades da 1.6.1
+
+- **Atualização automática pela Google Play:** ao abrir, o app verifica se há versão nova na loja, baixa em segundo
+  plano e pergunta "Reiniciar agora / Depois" quando termina.
 
 ## Novidades da 1.6
 

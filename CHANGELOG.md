@@ -1,6 +1,9 @@
 # Changelog
 
-## Próxima versão — não enviada à Play
+## 1.6.1 — Google Play (22/12/2026)
+
+Versão 1.6.1 (versionCode 25), pedida pelo mantenedor ("gere nova versão"). Substitui a 1.6 na revisão da Play.
+Traz tudo da 1.6 mais:
 
 - **Aviso de versão nova da Google Play ao abrir (pedido do mantenedor, 22/12/2026):** no build da Play, a cada
   abertura o app consulta a loja (Play In-App Updates). Se houver versão nova, a Play mostra o aviso de atualizar;
