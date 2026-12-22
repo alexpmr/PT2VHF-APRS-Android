@@ -223,6 +223,11 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 - **Resolver:** decidir se haverá APK para aparelhos sem Google Play (e por qual canal) ou se o app fica só na loja; alinhar os textos do site (products.js, locales e updates.json do aprs-android) com a decisão.
 - **Atualização (15/12/2026):** o mantenedor respondeu ao Martin, em alemão, que a 1.5 ainda não está no Play e ofereceu enviar o APK diretamente para o celular com e/OS.
 
+### Conexão Bluetooth com o Retevis Ailunce HA2 (verificar/suportar) — 22/12/2026
+- **Relato:** Gerardo Aveldano (PY2ZOT, GG66ns), por e-mail em 20/12/2026. Quer usar o app com o Retevis Ailunce HA2 por Bluetooth e com o Retevis 3S por conexão física, com adaptador de impedâncias. Perguntou se a conexão com o HA2 já está implementada e se ofereceu para testar com esse modelo. Não informou versão do app nem do Android (pedidas na resposta de 22/12).
+- **Causa provável:** o HA2 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). Falta saber se ele expõe TNC KISS por Bluetooth (SPP ou LE) ou se usa protocolo próprio, que exigiria suporte específico.
+- **Resolver:** com os dados que o Gerardo mandar, verificar se o HA2 conecta como TNC KISS Bluetooth; se funcionar, incluir o modelo na lista de compatíveis (app e site); se usar protocolo próprio, avaliar suporte. Avaliar também citar na documentação o uso de HTs sem TNC (como o 3S) pelo modem de áudio AFSK 1200 com cabo/adaptador e PTT por VOX.
+
 ### Mensagens: campo de filtro não aceita digitação (16/12/2026)
 - **Relato:** Martin, OE5REO, v1.4, em Samsung Galaxy Tab S9 (Android 17, OneUI 9.0) e Fairphone 6 (Android 16, e/OS 4.5.1). Na tela Mensagens, ao tocar em "Filter callsign or text" não consegue digitar nada. Captura de tela enviada (aba Chats, 1 conversa).
   - Complemento (16/12/2026): Martin informou que, ao tocar no campo, o teclado aparece por menos de um segundo e fecha sozinho.
