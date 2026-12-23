@@ -217,6 +217,11 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 
 ## Pendentes
 
+### Anytone 890 confirmado em modo TNC: incluir na lista de rádios compatíveis e documentar as condições — 23/12/2026
+- **Relato:** Rege (Matthew Billings, KF7TBM), por e-mail em 22/12/2026. Confirmou que o app funciona com o Anytone 890, firmware 1.05, usando o modo TNC do rádio. Segundo ele, o rádio precisa estar com GPS travado (satellite lock) e o sufixo numérico do indicativo (SSID) tem de ser o mesmo no rádio e no app. Não informou versão do app, versão do Android nem o tipo de conexão (pedidos na resposta de 22/12, caso volte a escrever).
+- **Causa provável:** não é erro. O Anytone 890 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). As duas condições (GPS travado e mesmo SSID) parecem exigências do firmware do rádio para transmitir em modo TNC, mas isso não foi verificado; quem não souber delas pode achar que o app não funciona.
+- **Resolver:** incluir o Anytone 890 (FW 1.05, modo TNC) na lista de compatíveis do app e do site, citando o relato. Avaliar uma nota na ajuda/documentação sobre GPS travado e SSID igual no rádio e no app; se o Rege responder, confirmar o tipo de conexão e a versão do app antes de publicar.
+
 ### Instalação sem Google Play (celular sem serviços Google, e/OS) e texto do site sobre APK (15/12/2026)
 - **Relato:** Martin, OE5REO, testador do teste fechado. Instalou pelo Google Play no tablet e funciona bem com tracker LoRa por BLE. Perguntou se pode usar o app sem o Google Play, porque o celular dele usa e/OS (Android sem Google). Procurou em www.pt2vhf.com/aprs-android e não achou link direto para o APK, só o link do Google Play.
 - **Causa provável:** as versões Android passaram a ser distribuídas só pelo Google Play e a página esconde a seção de downloads; não há canal de instalação para aparelhos sem Google Play. Além disso, o site ainda cita o APK nos requisitos e recursos ("Instalação pelo APK do site...", "Aviso de nova versão e downloads pelo site oficial") e o updates.json ainda lista o APK 1.4, o que confunde.
