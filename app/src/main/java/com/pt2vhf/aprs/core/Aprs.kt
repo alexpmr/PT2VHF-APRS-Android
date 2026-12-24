@@ -75,9 +75,17 @@ fun effectiveAprsFilter(filter: String, lat: Double?, lon: Double?, ownCall: Str
     if (base.isNotBlank()) {
         val group = "g/$base/$base-*"
         if (group !in parts) parts += group
+        // Relato do PY2TED: as estações do próprio indicativo (repetidoras, iGate, fixa) aparecem mesmo sem
+        // posição no celular, quando o r/ não pode ser aplicado.
+        val own = "b/$base/$base-*"
+        if (own !in parts) parts += own
     }
     return parts.joinToString(" ")
 }
+
+/** Relato do PY2TED: o filtro pede raio (r/N), mas sem posição o app não consegue aplicá-lo. */
+fun radiusFilterInactive(filter: String, lat: Double?, lon: Double?): Boolean =
+    (lat == null || lon == null) && filter.split(Regex("\\s+")).any { Regex("^r/\\d+(?:\\.\\d+)?$").matches(it) }
 
 fun validHostPort(host: String, port: Int): Boolean =
     port in 1..65535 && Regex("^[A-Za-z0-9.-]{1,253}$").matches(host.trim()) && !host.startsWith(".")

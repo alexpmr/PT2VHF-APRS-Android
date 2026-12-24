@@ -2,7 +2,11 @@
 
 Itens registrados para as próximas versões. Não implementar até o pedido de versão nova.
 
-## Onde estamos (22/12/2026)
+## Onde estamos (24/12/2026)
+
+- **Próxima versão (24/12/2026, mantenedor: "implemente tudo pendente no backlog"; sem envio à Play):** #114 tracklog em
+  trechos, filtro com `b/` do próprio indicativo e aviso de "sem posição" no mapa (PY2TED), Anytone 890 e HTs sem TNC
+  no README (KF7TBM, PY2ZOT). Ficam: #58.1 busca por lugar (decisão), TOCALL (lojas), HA2 (teste do Gerardo).
 
 - **v1.6** (22/12/2026, versionCode 24, pedida pelo mantenedor: "Implemente tudo pendente da versão android e suba o
   aab"): filtro de Mensagens aceita digitação, apagar uma conversa/mensagem e Sair sem notificação sobrando (relatos
@@ -244,23 +248,27 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 - **Relato:** Rege (Matthew Billings, KF7TBM), por e-mail em 22/12/2026. Confirmou que o app funciona com o Anytone 890, firmware 1.05, usando o modo TNC do rádio. Segundo ele, o rádio precisa estar com GPS travado (satellite lock) e o sufixo numérico do indicativo (SSID) tem de ser o mesmo no rádio e no app. Não informou versão do app, versão do Android nem o tipo de conexão (pedidos na resposta de 22/12, caso volte a escrever).
 - **Causa provável:** não é erro. O Anytone 890 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). As duas condições (GPS travado e mesmo SSID) parecem exigências do firmware do rádio para transmitir em modo TNC, mas isso não foi verificado; quem não souber delas pode achar que o app não funciona.
 - **Resolver:** incluir o Anytone 890 (FW 1.05, modo TNC) na lista de compatíveis do app e do site, citando o relato. Avaliar uma nota na ajuda/documentação sobre GPS travado e SSID igual no rádio e no app; se o Rege responder, confirmar o tipo de conexão e a versão do app antes de publicar.
+- **Status (24/12/2026):** incluído no README (lista de TNC KISS por Bluetooth, com GPS travado e SSID igual), na próxima versão. Falta a lista do site (PR no PT2VHF-Site) e confirmar o tipo de conexão se o Rege responder.
 
 ### Instalação sem Google Play (celular sem serviços Google, e/OS) e texto do site sobre APK (15/12/2026)
 - **Decisão (19/12/2026, mantenedor):** "vai tudo para o Play"; sem APK novo. Falta só alinhar os textos do site.
 - **Relato:** Martin, OE5REO, testador do teste fechado. Instalou pelo Google Play no tablet e funciona bem com tracker LoRa por BLE. Perguntou se pode usar o app sem o Google Play, porque o celular dele usa e/OS (Android sem Google). Procurou em www.pt2vhf.com/aprs-android e não achou link direto para o APK, só o link do Google Play.
 - **Causa provável:** as versões Android passaram a ser distribuídas só pelo Google Play e a página esconde a seção de downloads; não há canal de instalação para aparelhos sem Google Play. Além disso, o site ainda cita o APK nos requisitos e recursos ("Instalação pelo APK do site...", "Aviso de nova versão e downloads pelo site oficial") e o updates.json ainda lista o APK 1.4, o que confunde.
 - **Resolver:** decidir se haverá APK para aparelhos sem Google Play (e por qual canal) ou se o app fica só na loja; alinhar os textos do site (products.js, locales e updates.json do aprs-android) com a decisão.
+- **Status (24/12/2026):** decidido "vai tudo para o Play" (22/12). Textos do site sobre APK: PR no PT2VHF-Site, sem publicar até o OK do mantenedor.
 - **Atualização (15/12/2026):** o mantenedor respondeu ao Martin, em alemão, que a 1.5 ainda não está no Play e ofereceu enviar o APK diretamente para o celular com e/OS.
 
 ### Conexão Bluetooth com o Retevis Ailunce HA2 (verificar/suportar) — 22/12/2026
 - **Relato:** Gerardo Aveldano (PY2ZOT, GG66ns), por e-mail em 20/12/2026. Quer usar o app com o Retevis Ailunce HA2 por Bluetooth e com o Retevis 3S por conexão física, com adaptador de impedâncias. Perguntou se a conexão com o HA2 já está implementada e se ofereceu para testar com esse modelo. Não informou versão do app nem do Android (pedidas na resposta de 22/12).
 - **Causa provável:** o HA2 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). Falta saber se ele expõe TNC KISS por Bluetooth (SPP ou LE) ou se usa protocolo próprio, que exigiria suporte específico.
 - **Resolver:** com os dados que o Gerardo mandar, verificar se o HA2 conecta como TNC KISS Bluetooth; se funcionar, incluir o modelo na lista de compatíveis (app e site); se usar protocolo próprio, avaliar suporte. Avaliar também citar na documentação o uso de HTs sem TNC (como o 3S) pelo modem de áudio AFSK 1200 com cabo/adaptador e PTT por VOX.
+- **Status (24/12/2026):** README cita os HTs sem TNC pelo modem AFSK com cabo/adaptador e PTT por VOX ou USB-serial. O HA2 continua aguardando os dados/teste do Gerardo.
 
 ### Mapa: estações e repetidoras do usuário não aparecem no celular, mas aparecem no desktop (22/12/2026)
 - **Relato:** Tiago (PY2TED), por e-mail em 22/12/2026. As estações dele (repetidoras e APRS) não aparecem no mapa do app Android; no APRS Client do PC aparecem sem mexer em filtro. Perguntou se é preciso configurar algum filtro. Não informou versão do app nem do Android, nem os indicativos (pedidos na resposta de 22/12).
 - **Causa provável (a confirmar com os dados dele):** o filtro padrão `r/4000` só vira filtro de raio quando o app tem posição (GPS ou fixa); sem posição, `effectiveAprsFilter` (`core/Aprs.kt`) remove o `r/` e sobra só o `g/` de mensagens, então o APRS-IS quase não entrega estações e a tela não avisa. Outras hipóteses: filtro APRS-IS alterado nas Configurações, limite "Mostrar estações ouvidas nas últimas" curto, estações agrupadas no círculo com contagem, ou estação que ainda não transmitiu desde que o app conectou.
 - **Resolver:** com os dados do Tiago, confirmar a causa. Avaliar aviso no Mapa e em Estações quando o app estiver sem posição e por isso sem filtro de raio, com atalho para ligar o GPS ou definir a posição fixa; avaliar incluir no filtro as estações do próprio indicativo (`b/INDICATIVO*`), para aparecerem mesmo sem posição.
+- **Status (24/12/2026):** na próxima versão, o filtro inclui `b/INDICATIVO/INDICATIVO-*` (estações do próprio indicativo sempre chegam) e o mapa avisa quando falta posição para o `r/`. Causa ainda a confirmar com o Tiago.
 
 ### Mensagens: campo de filtro não aceita digitação (16/12/2026)
 - **Status:** implementado na 1.6 (22/12/2026); aguarda confirmação do OE5REO em aparelho.
@@ -3958,3 +3966,5 @@ limite). Desenhar cada trecho como linha própria, sem ligar o fim de um ao come
 sair com um `<trkseg>` por trecho. Manter retenção, cor e estilo atuais.
 
 **Status (22/12/2026):** registrado; não implementar até pedido explícito.
+
+**Status (24/12/2026):** implementado para a próxima versão (pedido: "implemente tudo pendente no backlog"): `trackSegments` em `data/StationInsights.kt` (trecho novo após 30 min sem pontos ou salto acima de 1 km a mais de 300 km/h), uma linha por trecho no mapa e um `<trkseg>` por trecho no GPX; testes em `Features170Test`. **Não testado em aparelho.**

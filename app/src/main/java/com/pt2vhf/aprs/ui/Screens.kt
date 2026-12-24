@@ -322,9 +322,11 @@ fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged
                         })
                     }
             }
-            if (ownTrack.size > 1) {
+            // #114: one line per segment, never joining the end of one session to the start of the next.
+            if (ownTrack.size > 1) for (segment in com.pt2vhf.aprs.data.trackSegments(ownTrack)) {
+                if (segment.size < 2) continue
                 val trace = Polyline(map).apply {
-                    setPoints(ownTrack.map { GeoPoint(it.lat, it.lon) })
+                    setPoints(segment.map { GeoPoint(it.lat, it.lon) })
                     outlinePaint.color = trackArgb(trackStyle.first, trackStyle.third)
                     outlinePaint.strokeWidth = trackStyle.second * density / 2f
                     if (Settings.readOption(context, "track_style", "solid") == "dashed")
@@ -529,6 +531,12 @@ fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged
                 onValueChangeFinished = { Settings.saveOption(context, "map_brightness", brightness.toString()) },
                 valueRange = 50f..150f, steps = 19)
         }
+    }
+    // Relato do PY2TED: sem posição, o r/ do filtro não vale e quase nenhuma estação chega.
+    if (status.aprsIsConnected && com.pt2vhf.aprs.core.radiusFilterInactive(settings.filter, status.lat, status.lon)) {
+        Text(UiText.text(R.string.map_no_position_filter), fontSize = 12.sp, color = Pal.text,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 12.dp, bottom = 72.dp)
+                .background(Pal.bar, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
     }
     // #94: atribuição obrigatória de cada fonte de tiles.
     Text(mapType.attribution, fontSize = 9.sp, color = Color(0xFFE6EDF3),
@@ -908,12 +916,17 @@ private fun gpx(points: List<com.pt2vhf.aprs.data.TrackPoint>, call: String): St
     val sb = StringBuilder()
     sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
     sb.append("<gpx version=\"1.1\" creator=\"PT2VHF APRS Client for Android\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n")
-    sb.append("<trk><name>").append(call.ifBlank { "PT2VHF APRS" }).append("</name><trkseg>\n")
-    for (p in points) {
-        sb.append(String.format(java.util.Locale.ROOT, "<trkpt lat=\"%.6f\" lon=\"%.6f\"><time>%s</time></trkpt>\n",
-            p.lat, p.lon, iso.format(Date(p.recordedAt))))
+    sb.append("<trk><name>").append(call.ifBlank { "PT2VHF APRS" }).append("</name>\n")
+    // #114: one <trkseg> per segment of the tracklog.
+    for (segment in com.pt2vhf.aprs.data.trackSegments(points)) {
+        sb.append("<trkseg>\n")
+        for (p in segment) {
+            sb.append(String.format(java.util.Locale.ROOT, "<trkpt lat=\"%.6f\" lon=\"%.6f\"><time>%s</time></trkpt>\n",
+                p.lat, p.lon, iso.format(Date(p.recordedAt))))
+        }
+        sb.append("</trkseg>\n")
     }
-    sb.append("</trkseg></trk>\n</gpx>\n")
+    sb.append("</trk>\n</gpx>\n")
     return sb.toString()
 }
 

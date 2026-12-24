@@ -1,5 +1,18 @@
 # Changelog
 
+## Próxima versão — não enviada à Play
+
+- **Tracklog em trechos separados (#114):** o tracklog da minha estação deixa de ligar com uma reta o fim de um dia ao
+  começo do outro. Um trecho novo começa depois de mais de 30 minutos sem pontos ou quando o ponto seguinte está longe
+  demais para o tempo passado (mais de 1 km a mais de 300 km/h). Cada trecho é desenhado como linha própria e a
+  exportação GPX sai com um `<trkseg>` por trecho. Retenção, cor e estilo continuam iguais.
+- **Estações do próprio indicativo sempre chegam (relato do PY2TED):** o filtro do APRS-IS passa a incluir
+  `b/INDICATIVO/INDICATIVO-*`, então as suas repetidoras, iGates e estação fixa aparecem mesmo quando o celular ainda
+  não tem posição. Sem posição, o mapa mostra um aviso de que o filtro de raio (`r/`) não vale, com a orientação de
+  ligar o GPS ou definir a posição fixa (5 idiomas).
+- **Anytone 890 na lista de rádios compatíveis (relato do KF7TBM):** firmware 1.05 em modo TNC, com GPS travado e o
+  mesmo SSID no rádio e no app. README ganhou também a nota sobre HTs sem TNC pelo modem AFSK.
+
 ## 1.6.1 — Google Play (22/12/2026)
 
 Versão 1.6.1 (versionCode 25), pedida pelo mantenedor ("gere nova versão"). Substitui a 1.6 na revisão da Play.

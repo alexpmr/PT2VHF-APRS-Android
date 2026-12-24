@@ -19,7 +19,12 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
 - Mensagens: conversas, canal geral (CQ) e boletins; ACK, novas tentativas, "Desistir do ACK e reenviar" e
   notificações por tipo com som próprio (pessoais, boletins, CQ, ACK, digi e alertas).
 - Botão **Enviar beacon** e **modo tracker** (SmartBeaconing) com notificação fixa.
-- TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares) com monitor ao vivo.
+- TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200, Anytone 890 e similares) com monitor ao vivo.
+  - **Anytone 890** (firmware 1.05, relato do KF7TBM em 22/12/2026): funciona com o rádio em **modo TNC**. O rádio
+    precisa estar com o **GPS travado** (satélites fixados) e o **SSID** do indicativo tem de ser o **mesmo** no rádio
+    e no app.
+  - HTs sem TNC (por exemplo Retevis 3S) funcionam pelo **modem de áudio AFSK 1200** com cabo/adaptador de
+    impedância e PTT por VOX ou por adaptador USB-serial. O Retevis Ailunce HA2 ainda não foi testado.
 - TNC KISS por **Bluetooth LE** (serviço KISS BLE ou Nordic UART) e, no modo AFSK, **PTT por RTS/DTR ou CAT** por
   adaptador USB-serial. Rádios cujo Bluetooth é só de programação (TIDRADIO H3/H8/H9) funcionam pelo modem de
   áudio (AFSK) com cabo.
