@@ -5,6 +5,12 @@
 Versão 1.7.1 (versionCode 27), pedida pelo mantenedor ("versão android, compile e suba no play, atualize no site").
 Substitui a 1.7 na revisão da Play e traz tudo dela.
 
+- **Colaboradores no Sobre (pedido do mantenedor, 24/12/2026):** lista única com o app do PC: PP5AU, PY4EI, PU2MUS, PP5PK,
+  PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PY4XV, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED e PY2ZOT
+  (Android e iOS).
+- **Anytone 890 (KF7TBM):** README com as condições confirmadas: app em Bluetooth, rádio em "Bluetooth TNC mode",
+  APRS ligado e decodificando, GPS travado e mesmo SSID.
+
 - **Apagar seletivamente (#115, pedido do mantenedor em 24/12/2026):** em Configurações → Sistema → Dados locais, o
   botão **Apagar seletivamente…** abre uma lista para marcar o que apagar: estações por tipo (Móvel, Fixa, Clima,
   Digipeater, iGate…, com contagem; leva junto os enlaces RF e trilhas delas), tracklog, histórico de alcance RF,

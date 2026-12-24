@@ -914,7 +914,7 @@ internal enum class SettingsTab {
 }
 
 /** #79: radioamadores que ajudaram a melhorar o app (indicativos não se traduzem). Ampliar só aqui. */
-internal val CONTRIBUTORS = listOf("PU2PYC", "PP5AU", "PU2MUS", "PP5PK", "PY6TL", "PY4XV")
+internal val CONTRIBUTORS = listOf("PP5AU", "PY4EI", "PU2MUS", "PP5PK", "PT2YW", "PT2PAG", "PY2FDG", "HA7VDI", "EA3HRE", "KD4E", "PU2PYC", "PY6TL", "PY4XV", "PT2ATC", "PY2ARS", "OE5REO", "KF7TBM", "PY2TED", "PY2ZOT")
 
 private const val SSID_HELP_SEEN = "ssid_help_seen"
 

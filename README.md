@@ -20,9 +20,10 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
   notificações por tipo com som próprio (pessoais, boletins, CQ, ACK, digi e alertas).
 - Botão **Enviar beacon** e **modo tracker** (SmartBeaconing) com notificação fixa.
 - TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200, Anytone 890 e similares) com monitor ao vivo.
-  - **Anytone 890** (firmware 1.05, relato do KF7TBM em 22/12/2026): funciona com o rádio em **modo TNC**. O rádio
-    precisa estar com o **GPS travado** (satélites fixados) e o **SSID** do indicativo tem de ser o **mesmo** no rádio
-    e no app.
+  - **Anytone 890** (firmware 1.05, relato do KF7TBM em 22 e 23/12/2026, testado com o app 1.6.1): no app, conexão
+    **Bluetooth**; no rádio, **"Bluetooth TNC mode"**. O **APRS** precisa estar **ligado e decodificando** no rádio, o
+    **GPS travado** (satélites fixados) e o **SSID** do indicativo tem de ser o **mesmo** no rádio e no app. Ele fez
+    check-in no APRS Thursday por RF pelo app.
   - HTs sem TNC (por exemplo Retevis 3S) funcionam pelo **modem de áudio AFSK 1200** com cabo/adaptador de
     impedância e PTT por VOX ou por adaptador USB-serial. O Retevis Ailunce HA2 ainda não foi testado.
 - TNC KISS por **Bluetooth LE** (serviço KISS BLE ou Nordic UART) e, no modo AFSK, **PTT por RTS/DTR ou CAT** por
@@ -34,6 +35,7 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
 
 ## Novidades da 1.7.1
 
+- **Colaboradores** no Sobre: lista única com o app do PC (19 indicativos que mandaram sugestões e correções).
 - **Apagar seletivamente:** em Configurações → Sistema → Dados locais, marque o que apagar: estações por tipo, tracklog,
   histórico RF, mensagens, logs, objetos e rotas.
 
@@ -43,7 +45,7 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
   `<trkseg>` por trecho.
 - **Suas estações sempre aparecem:** o filtro do APRS-IS inclui as estações do seu indicativo, e o mapa avisa quando
   falta posição para o filtro de raio.
-- **Anytone 890** na lista de rádios (modo TNC, GPS travado, mesmo SSID).
+- **Anytone 890** na lista de rádios (Bluetooth TNC mode, APRS ligado, GPS travado, mesmo SSID).
 
 ## Novidades da 1.6.1
 
