@@ -240,12 +240,27 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 
 ## Pendentes
 
+### Anytone 890 confirmado em modo TNC: incluir na lista de rádios compatíveis e documentar as condições — 23/12/2026
+- **Relato:** Rege (Matthew Billings, KF7TBM), por e-mail em 22/12/2026. Confirmou que o app funciona com o Anytone 890, firmware 1.05, usando o modo TNC do rádio. Segundo ele, o rádio precisa estar com GPS travado (satellite lock) e o sufixo numérico do indicativo (SSID) tem de ser o mesmo no rádio e no app. Não informou versão do app, versão do Android nem o tipo de conexão (pedidos na resposta de 22/12, caso volte a escrever).
+- **Causa provável:** não é erro. O Anytone 890 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). As duas condições (GPS travado e mesmo SSID) parecem exigências do firmware do rádio para transmitir em modo TNC, mas isso não foi verificado; quem não souber delas pode achar que o app não funciona.
+- **Resolver:** incluir o Anytone 890 (FW 1.05, modo TNC) na lista de compatíveis do app e do site, citando o relato. Avaliar uma nota na ajuda/documentação sobre GPS travado e SSID igual no rádio e no app; se o Rege responder, confirmar o tipo de conexão e a versão do app antes de publicar.
+
 ### Instalação sem Google Play (celular sem serviços Google, e/OS) e texto do site sobre APK (15/12/2026)
 - **Decisão (19/12/2026, mantenedor):** "vai tudo para o Play"; sem APK novo. Falta só alinhar os textos do site.
 - **Relato:** Martin, OE5REO, testador do teste fechado. Instalou pelo Google Play no tablet e funciona bem com tracker LoRa por BLE. Perguntou se pode usar o app sem o Google Play, porque o celular dele usa e/OS (Android sem Google). Procurou em www.pt2vhf.com/aprs-android e não achou link direto para o APK, só o link do Google Play.
 - **Causa provável:** as versões Android passaram a ser distribuídas só pelo Google Play e a página esconde a seção de downloads; não há canal de instalação para aparelhos sem Google Play. Além disso, o site ainda cita o APK nos requisitos e recursos ("Instalação pelo APK do site...", "Aviso de nova versão e downloads pelo site oficial") e o updates.json ainda lista o APK 1.4, o que confunde.
 - **Resolver:** decidir se haverá APK para aparelhos sem Google Play (e por qual canal) ou se o app fica só na loja; alinhar os textos do site (products.js, locales e updates.json do aprs-android) com a decisão.
 - **Atualização (15/12/2026):** o mantenedor respondeu ao Martin, em alemão, que a 1.5 ainda não está no Play e ofereceu enviar o APK diretamente para o celular com e/OS.
+
+### Conexão Bluetooth com o Retevis Ailunce HA2 (verificar/suportar) — 22/12/2026
+- **Relato:** Gerardo Aveldano (PY2ZOT, GG66ns), por e-mail em 20/12/2026. Quer usar o app com o Retevis Ailunce HA2 por Bluetooth e com o Retevis 3S por conexão física, com adaptador de impedâncias. Perguntou se a conexão com o HA2 já está implementada e se ofereceu para testar com esse modelo. Não informou versão do app nem do Android (pedidas na resposta de 22/12).
+- **Causa provável:** o HA2 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). Falta saber se ele expõe TNC KISS por Bluetooth (SPP ou LE) ou se usa protocolo próprio, que exigiria suporte específico.
+- **Resolver:** com os dados que o Gerardo mandar, verificar se o HA2 conecta como TNC KISS Bluetooth; se funcionar, incluir o modelo na lista de compatíveis (app e site); se usar protocolo próprio, avaliar suporte. Avaliar também citar na documentação o uso de HTs sem TNC (como o 3S) pelo modem de áudio AFSK 1200 com cabo/adaptador e PTT por VOX.
+
+### Mapa: estações e repetidoras do usuário não aparecem no celular, mas aparecem no desktop (22/12/2026)
+- **Relato:** Tiago (PY2TED), por e-mail em 22/12/2026. As estações dele (repetidoras e APRS) não aparecem no mapa do app Android; no APRS Client do PC aparecem sem mexer em filtro. Perguntou se é preciso configurar algum filtro. Não informou versão do app nem do Android, nem os indicativos (pedidos na resposta de 22/12).
+- **Causa provável (a confirmar com os dados dele):** o filtro padrão `r/4000` só vira filtro de raio quando o app tem posição (GPS ou fixa); sem posição, `effectiveAprsFilter` (`core/Aprs.kt`) remove o `r/` e sobra só o `g/` de mensagens, então o APRS-IS quase não entrega estações e a tela não avisa. Outras hipóteses: filtro APRS-IS alterado nas Configurações, limite "Mostrar estações ouvidas nas últimas" curto, estações agrupadas no círculo com contagem, ou estação que ainda não transmitiu desde que o app conectou.
+- **Resolver:** com os dados do Tiago, confirmar a causa. Avaliar aviso no Mapa e em Estações quando o app estiver sem posição e por isso sem filtro de raio, com atalho para ligar o GPS ou definir a posição fixa; avaliar incluir no filtro as estações do próprio indicativo (`b/INDICATIVO*`), para aparecerem mesmo sem posição.
 
 ### Mensagens: campo de filtro não aceita digitação (16/12/2026)
 - **Status:** implementado na 1.6 (22/12/2026); aguarda confirmação do OE5REO em aparelho.
@@ -3928,3 +3943,18 @@ reconhece TIDRADIO/TD-H3/H3/H3 Plus/TD-H8/TD-H9 pelo nome anunciado e o app most
 para programação (não tem TNC). Ligue-o por cabo de áudio e use o modem de áudio (AFSK)" (5 idiomas), com testes em
 `BleProgrammingOnlyTest`. O H3 funciona pelo modem AFSK com cabo de áudio (Kenwood 2 pinos). **Sem teste com o rádio
 real**; se aparecer um H3 com serviço KISS BLE (UUIDs via nRF Connect), acrescentar o perfil em `BleKiss.PROFILES`.
+
+### 114. Tracklog: novo trecho ao ligar outro dia em outro lugar (22/12/2026)
+_Pedido do mantenedor: "tracklog, quando uso em um dia e ligo no outro em outro lugar, ele marca uma linha entre
+os 2 pontos. O certo é iniciar outro tracklog separado."_
+
+**Como está:** o tracklog da minha estação (`own_track`) é desenhado como uma única linha contínua; o último ponto
+de um dia é ligado ao primeiro ponto do dia seguinte, mesmo que o aparelho tenha sido ligado em outro lugar,
+criando uma reta falsa no mapa.
+
+**Resolver:** separar o tracklog em trechos (sessões). Começar um trecho novo quando o tracker é iniciado de novo /
+o app volta depois de desligado, ou quando há um intervalo grande sem pontos (tempo e/ou distância acima de um
+limite). Desenhar cada trecho como linha própria, sem ligar o fim de um ao começo do outro. A exportação GPX deve
+sair com um `<trkseg>` por trecho. Manter retenção, cor e estilo atuais.
+
+**Status (22/12/2026):** registrado; não implementar até pedido explícito.
