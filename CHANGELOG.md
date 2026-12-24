@@ -1,6 +1,9 @@
 # Changelog
 
-## Próxima versão — não enviada à Play
+## 1.7.1 — Google Play (24/12/2026)
+
+Versão 1.7.1 (versionCode 27), pedida pelo mantenedor ("versão android, compile e suba no play, atualize no site").
+Substitui a 1.7 na revisão da Play e traz tudo dela.
 
 - **Apagar seletivamente (#115, pedido do mantenedor em 24/12/2026):** em Configurações → Sistema → Dados locais, o
   botão **Apagar seletivamente…** abre uma lista para marcar o que apagar: estações por tipo (Móvel, Fixa, Clima,

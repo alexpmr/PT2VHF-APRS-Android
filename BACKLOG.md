@@ -3975,7 +3975,7 @@ _Pedido do mantenedor: "implemente algum recurso em configurações para apagar 
 **Como estava:** cada tipo de dado tinha a própria limpeza em telas diferentes (Estações, Rastreador, Rádio, Mensagens,
 Logs) e não havia como apagar só um tipo de estação (por exemplo, só os digipeaters).
 
-**Feito (próxima versão):** Configurações → Sistema → Dados locais → **Apagar seletivamente…**, com caixas para
+**Feito (1.7.1, 24/12/2026):** Configurações → Sistema → Dados locais → **Apagar seletivamente…**, com caixas para
 estações por tipo (com enlaces RF e trilhas), tracklog, histórico RF, mensagens, logs, meus objetos/itens e rotas GPX
 (`ui/SelectiveClear.kt`, `AprsRepository.deleteStations`, `StationStore.deleteStations`; teste em
 `Features170Test`). **Não testado em aparelho.**
