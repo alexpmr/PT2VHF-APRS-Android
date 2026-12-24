@@ -1,0 +1,120 @@
+name: AAB assinado para o Google Play
+# Copiado do play-bundle.yml do alexpmr/sdr-android e adaptado a este app (com.pt2vhf.aprs).
+# A chave usada aqui é a chave de upload; o Google assina o app instalado (Play App Signing).
+# Ver docs/play/envio-automatico.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      track:
+        description: Enviar ao Play (internal = teste interno, alpha = teste fechado)
+        type: choice
+        options: [nenhuma, internal, alpha]
+        default: internal
+
+permissions:
+  contents: read
+
+concurrency:
+  group: play-bundle
+
+jobs:
+  bundle:
+    outputs:
+      version: ${{ steps.name.outputs.version }}
+      code: ${{ steps.name.outputs.code }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Restaurar a chave de upload
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          for key in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            if [ -z "$(printenv "$key")" ]; then
+              echo "::error::Falta o segredo $key (ver docs/play/envio-automatico.md)."
+              exit 1
+            fi
+          done
+          store="$RUNNER_TEMP/upload.jks"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | LC_ALL=C tr -cd 'A-Za-z0-9+/=' | base64 -d > "$store"
+          chmod 600 "$store"
+          keytool -list -keystore "$store" -storepass:env ANDROID_KEYSTORE_PASSWORD -alias "$ANDROID_KEY_ALIAS" > /dev/null
+          echo "ANDROID_KEYSTORE_FILE=$store" >> "$GITHUB_ENV"
+      - name: Download and verify APRS symbol sprites
+        run: bash scripts/fetch-aprs-symbols.sh
+      - name: Testar, compilar e assinar
+        run: ./gradlew --no-daemon testDebugUnitTest bundleRelease -Pplay=true
+      - name: Conferir e nomear
+        id: name
+        run: |
+          set -euo pipefail
+          aab=app/build/outputs/bundle/release/app-release.aab
+          grep -q 'applicationId = "com.pt2vhf.aprs"' app/build.gradle.kts
+          grep -q 'targetSdk = 36' app/build.gradle.kts || { echo "::error::O build da Play precisa de targetSdk 36."; exit 1; }
+          # Sem -strict: certificado autoassinado (normal no Android) faria o jarsigner sair com código 4.
+          jarsigner -verify "$aab" | grep -x "jar verified."
+          keytool -printcert -jarfile "$aab" | grep -m1 SHA256
+          version=$(grep -oP 'val appVersionName = "\K[^"]+' app/build.gradle.kts)
+          code=$(grep -oP 'val appVersionCode = \K[0-9]+' app/build.gradle.kts)
+          mkdir dist
+          cp "$aab" "dist/PT2VHF_APRS_Client_Android_v${version}_GooglePlay.aab"
+          (cd dist && sha256sum ./*.aab > SHA256SUMS.txt)
+          rm -f "$ANDROID_KEYSTORE_FILE"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: google-play-aab
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+  upload:
+    name: Enviar ao Google Play
+    # O acesso é temporário, por OIDC: não existe chave da conta de serviço.
+    # O Google Cloud também recusa qualquer outro repositório ou branch que não seja a main.
+    if: inputs.track != 'nenhuma' && github.ref == 'refs/heads/main'
+    needs: bundle
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: google-play-aab
+          path: dist
+      - id: auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: projects/974895122799/locations/global/workloadIdentityPools/github/providers/pt2vhf-aprs-android
+          service_account: play-publisher@sdr-tool-play.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_lifetime: 900s
+          access_token_scopes: https://www.googleapis.com/auth/androidpublisher
+          create_credentials_file: false
+      - name: Lançar na faixa de teste
+        env:
+          PLAY_TOKEN: ${{ steps.auth.outputs.access_token }}
+          VERSION: ${{ needs.bundle.outputs.version }}
+          CODE: ${{ needs.bundle.outputs.code }}
+          TRACK: ${{ inputs.track }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          python3 scripts/play_upload.py "dist/PT2VHF_APRS_Client_Android_v${VERSION}_GooglePlay.aab" "$CODE" "$VERSION" "$TRACK" docs/play/novidades-pt-BR.txt

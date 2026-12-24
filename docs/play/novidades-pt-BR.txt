@@ -1,0 +1,1 @@
+Versão 1.7.1: apagar seletivamente em Configurações → Sistema → Dados locais (estações por tipo, tracklog, mensagens, logs, objetos e rotas). Lista de colaboradores unificada com o app do PC. Notas de uso do Anytone AT-D890UV em modo Bluetooth TNC.
