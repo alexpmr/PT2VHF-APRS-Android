@@ -3,7 +3,7 @@
 ## 1.7.1 — Google Play (24/12/2026)
 
 Versão 1.7.1 (versionCode 27), pedida pelo mantenedor ("versão android, compile e suba no play, atualize no site").
-Substitui a 1.7 na revisão da Play e traz tudo dela.
+Sai depois da 1.7, que a Google aprovou e publicou em 24/12/2026. Enviada à revisão da Play em 24/12/2026 (produção + Alpha; AAB sha256 30f47133…c65f).
 
 - **Colaboradores no Sobre (pedido do mantenedor, 24/12/2026):** lista única com o app do PC: PP5AU, PY4EI, PU2MUS, PP5PK,
   PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PY4XV, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED e PY2ZOT
