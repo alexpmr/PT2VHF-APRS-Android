@@ -89,6 +89,8 @@ dependencies {
     // app-update-ktx traz fragment 1.1 por transitividade; o lint (InvalidFragmentVersionForActivityResult) exige >= 1.3.
     implementation("androidx.fragment:fragment-ktx:1.8.5")
     testImplementation("junit:junit:4.13.2")
+    // #58.1: org.json real nos testes de unidade (o android.jar só tem stubs).
+    testImplementation("org.json:json:20240303")
     // #110: teste de interface da tela de apoio em emulador (CI), só no androidTest.
     androidTestImplementation(composeBom)
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")

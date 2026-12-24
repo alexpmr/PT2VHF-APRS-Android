@@ -7,6 +7,9 @@ Itens registrados para as próximas versões. Não implementar até o pedido de 
 - **v1.7** (24/12/2026, versionCode 26, mantenedor: "implemente tudo pendente no backlog" / "implemente, gere o aab e atualize o site"): #114 tracklog em
   trechos, filtro com `b/` do próprio indicativo e aviso de "sem posição" no mapa (PY2TED), Anytone 890 e HTs sem TNC
   no README (KF7TBM, PY2ZOT). Ficam: #58.1 busca por lugar (decisão), TOCALL (lojas), HA2 (teste do Gerardo).
+- **Próxima versão (24/12/2026, mantenedor escolheu "Implementar com OpenStreetMap"):** #58.1 busca por indicativo
+  ou lugar no mapa, em PR. Ficam: TOCALL (APVHF? ainda sem registro no aprs-deviceid), HA2 (teste do Gerardo),
+  re-assinar `support.json` antes de 02/03/2027.
 
 - **v1.6** (22/12/2026, versionCode 24, pedida pelo mantenedor: "Implemente tudo pendente da versão android e suba o
   aab"): filtro de Mensagens aceita digitação, apagar uma conversa/mensagem e Sair sem notificação sobrando (relatos
@@ -2109,7 +2112,7 @@ _Solicitado em 06/11/2026: "Backlog: formato das mensagens estilo whatsapp, com 
 - **Status:** registrado no backlog, **não implementado**. Nenhum APK novo gerado.
 
 ### 58. Estações, ficha da estação e comunidade inspiradas no app APRS World
-**Status 0.1.14:** abas Trilha e Mensagens da ficha (58.4), painel de filtros (58.3) e Comunidade (58.5) implementados; chips de tipo com contagem sobre o mapa (58.1) implementados na 1.6; busca por lugar (58.1) ainda não. Aguarda teste em aparelho.
+**Status 0.1.14:** abas Trilha e Mensagens da ficha (58.4), painel de filtros (58.3) e Comunidade (58.5) implementados; chips de tipo com contagem sobre o mapa (58.1) implementados na 1.6; busca por indicativo ou lugar (58.1, Nominatim do OpenStreetMap, decisão do mantenedor em 24/12/2026) implementada em PR para a próxima versão; antes de publicar, atualizar a Segurança dos dados na Play (texto em `docs/play/README.md`). Aguarda teste em aparelho.
 
 _Solicitado em 06/11/2026: "Backlog: Aproveite os recursos do aprs world para colocar neste aplicativo. Algumas telas de exemplo"_ —
 12 prints de referência em `docs/inspiracao/item58-*.png`:

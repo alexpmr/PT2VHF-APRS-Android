@@ -67,6 +67,9 @@ Essa escolha não pode ser desfeita depois do primeiro envio.
 - **Identificadores pessoais (indicativo de radioamador)**: compartilhado na rede APRS-IS e, se a opção
   "Aparecer na lista de estações" estiver ligada, enviado ao site pt2vhf.com (só o indicativo, sem SSID nem posição).
 - **Mensagens**: as mensagens APRS são públicas por natureza (rádio/APRS-IS); ficam guardadas só no aparelho.
+- **Atividade no app → Histórico de pesquisa no app** (#58.1, desde a busca por lugar): coletado, **não**
+  compartilhado (envio iniciado pelo usuário, que vê o aviso no painel), opcional, finalidade: funcionalidade do app.
+  Só o texto digitado em "Buscar lugar" vai ao Nominatim do OpenStreetMap; não fica guardado no app nem no site.
 - **Áudio**: o áudio do modo AFSK é processado no aparelho e não é gravado nem enviado.
 - **Relatórios de erro**: só se o usuário tocar em "Enviar log", pelo app de e-mail/compartilhamento dele.
 - Dados criptografados em trânsito: **não** (respondido assim na Play): o site usa HTTPS, mas a APRS-IS e o rádio são abertos por definição.

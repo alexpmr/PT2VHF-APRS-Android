@@ -163,6 +163,56 @@ private fun LayerToggle(label: String, checked: Boolean, onChange: (Boolean) -> 
     }, onClick = { onChange(!checked) })
 }
 
+/**
+ * #58.1: busca "indicativo ou lugar". Indicativo: só nas estações guardadas no aparelho. Lugar: Nominatim do
+ * OpenStreetMap, só depois do toque em "Buscar lugar" (o texto sai do aparelho nesse momento, e o painel avisa).
+ */
+@Composable
+private fun MapSearchPanel(
+    stations: Collection<com.pt2vhf.aprs.data.Station>,
+    modifier: Modifier,
+    onPick: (lat: Double, lon: Double, zoom: Double) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    var query by rememberSaveable { mutableStateOf("") }
+    var places by remember { mutableStateOf<List<com.pt2vhf.aprs.data.PlaceSearch.Place>>(emptyList()) }
+    var busy by remember { mutableStateOf(false) }
+    var info by remember { mutableStateOf<String?>(null) }
+    val matches = remember(query, stations) { com.pt2vhf.aprs.data.PlaceSearch.matchStations(query, stations) }
+    Column(modifier.fillMaxWidth().background(Pal.bar, RoundedCornerShape(12.dp)).padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        CompactSearchField(query, { query = it.take(com.pt2vhf.aprs.data.PlaceSearch.MAX_QUERY); places = emptyList(); info = null },
+            UiText.text(R.string.map_search_hint), Modifier.fillMaxWidth())
+        matches.forEach { st ->
+            Text("📡 " + st.call, fontSize = 14.sp, color = Pal.text, maxLines = 1,
+                modifier = Modifier.fillMaxWidth().clickable { onPick(st.lat, st.lon, 13.0) }.padding(vertical = 6.dp))
+        }
+        TextButton(enabled = !busy && com.pt2vhf.aprs.data.PlaceSearch.canSearch(query), onClick = {
+            busy = true
+            info = null
+            val lang = java.util.Locale.getDefault().language
+            scope.launch {
+                val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    com.pt2vhf.aprs.data.PlaceSearch.search(query, lang)
+                }
+                busy = false
+                when (result) {
+                    is com.pt2vhf.aprs.data.PlaceSearch.Result.Found -> places = result.places
+                    com.pt2vhf.aprs.data.PlaceSearch.Result.Empty -> { places = emptyList(); info = UiText.text(R.string.map_search_none) }
+                    com.pt2vhf.aprs.data.PlaceSearch.Result.TooSoon -> info = UiText.text(R.string.map_search_wait)
+                    com.pt2vhf.aprs.data.PlaceSearch.Result.Failure -> { places = emptyList(); info = UiText.text(R.string.map_search_failed) }
+                }
+            }
+        }) { Text(if (busy) UiText.text(R.string.map_search_busy) else "⌕ " + UiText.text(R.string.map_search_place)) }
+        places.forEach { p ->
+            Text("📍 " + p.name, fontSize = 13.sp, color = Pal.text, maxLines = 2,
+                modifier = Modifier.fillMaxWidth().clickable { onPick(p.lat, p.lon, 12.0) }.padding(vertical = 6.dp))
+        }
+        info?.let { Text(it, fontSize = 12.sp, color = Pal.text) }
+        Text(UiText.text(R.string.map_search_privacy), fontSize = 10.sp, color = Pal.text)
+    }
+}
+
 /** #58.1: chip de tipo sobre o mapa (fundo escuro próprio, legível em qualquer tipo de mapa). */
 @Composable
 private fun MapTypeChip(label: String, selected: Boolean, onClick: () -> Unit) {
@@ -214,6 +264,7 @@ fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged
     }
     var brightnessOpen by remember { mutableStateOf(false) }
     var layersOpen by remember { mutableStateOf(false) }
+    var searchOpen by remember { mutableStateOf(false) }
     // #94: tipo de mapa (Padrão, Escuro, Cinza, Topográfico, Automático), lembrado entre aberturas.
     remember { MapTypePrefs.read(context) }
     val chosenMapType by MapTypePrefs.current.collectAsState()
@@ -444,6 +495,11 @@ fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged
         },
     )
     Row(Modifier.align(Alignment.TopEnd).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        TextButton(modifier = Modifier.background(if (searchOpen) Pal.accent else Pal.bar, RoundedCornerShape(10.dp))
+            .semantics { contentDescription = UiText.text(R.string.map_search) },
+            onClick = { searchOpen = !searchOpen; brightnessOpen = false }) {
+            Text("⌕", color = if (searchOpen) Pal.ground else Color.Unspecified)
+        }
         Box {
             TextButton(modifier = Modifier.background(Pal.bar, RoundedCornerShape(10.dp)),
                 onClick = { layersOpen = true }) { Text("▤ " + UiText.text(R.string.map_layers)) }
@@ -517,6 +573,26 @@ fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged
                 MapTypeChip(UiText.role(role) + " " + n, role in mapRoles) { pick(role) }
             }
         }
+    }
+    if (searchOpen) {
+        MapSearchPanel(
+            stations = allStations.values,
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 96.dp, start = 12.dp, end = 12.dp),
+            onPick = { lat, lon, zoom ->
+                val map = mapRef[0]
+                if (map != null) {
+                    AprsRepository.followStation(null)
+                    followMe = false
+                    centered = true
+                    map.controller.setZoom(zoom)
+                    map.controller.setCenter(GeoPoint(lat, lon))
+                    Settings.saveOption(context, "map_view_lat", lat.toString())
+                    Settings.saveOption(context, "map_view_lon", lon.toString())
+                    Settings.saveOption(context, "map_view_zoom", zoom.toString())
+                }
+                searchOpen = false
+            },
+        )
     }
     if (brightnessOpen) {
         Column(Modifier.align(Alignment.TopCenter).padding(top = 96.dp, start = 12.dp, end = 12.dp)
