@@ -38,6 +38,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.Button
@@ -162,6 +163,16 @@ private fun LayerToggle(label: String, checked: Boolean, onChange: (Boolean) -> 
     }, onClick = { onChange(!checked) })
 }
 
+/** #58.1: chip de tipo sobre o mapa (fundo escuro próprio, legível em qualquer tipo de mapa). */
+@Composable
+private fun MapTypeChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Text(label, fontSize = 12.sp, maxLines = 1,
+        color = if (selected) Pal.ground else Pal.text,
+        modifier = Modifier.background(if (selected) Pal.accent else Pal.bar, RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick).semantics { this.selected = selected }
+            .padding(horizontal = 10.dp, vertical = 6.dp))
+}
+
 @Composable
 fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged: (Settings) -> Unit = {}) {
     val allStations by AprsRepository.stations.collectAsState()
@@ -222,7 +233,14 @@ fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged
     var clock by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { delay(30_000); clock = System.currentTimeMillis() } }
     val maxAgeMs = settings.stationMaxAgeHours * 3_600_000L
-    val stations = if (maxAgeMs > 0) allStations.filterValues { clock - it.lastHeard <= maxAgeMs } else allStations
+    val recentStations = if (maxAgeMs > 0) allStations.filterValues { clock - it.lastHeard <= maxAgeMs } else allStations
+    // #58.1: chips de tipo com contagem; usam o mesmo filtro de tipo da aba Estações (mapa e lista juntos).
+    var mapRoles by remember {
+        mutableStateOf(Settings.readOption(context, "station_roles_v2", "").split("|").filter { it.isNotBlank() }.toSet())
+    }
+    val roleCounts = remember(recentStations) { com.pt2vhf.aprs.data.stationRoleCounts(recentStations.values) }
+    val stations = if (mapRoles.isEmpty()) recentStations
+        else recentStations.filterValues { it.role in mapRoles || it.call == followedCall }
     val trackStyle = remember(ownTrack.size) {
         Triple(Settings.readOption(context, "track_color", "blue"),
             Settings.readOption(context, "track_width", "6").toFloatOrNull() ?: 6f,
@@ -304,9 +322,11 @@ fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged
                         })
                     }
             }
-            if (ownTrack.size > 1) {
+            // #114: one line per segment, never joining the end of one session to the start of the next.
+            if (ownTrack.size > 1) for (segment in com.pt2vhf.aprs.data.trackSegments(ownTrack)) {
+                if (segment.size < 2) continue
                 val trace = Polyline(map).apply {
-                    setPoints(ownTrack.map { GeoPoint(it.lat, it.lon) })
+                    setPoints(segment.map { GeoPoint(it.lat, it.lon) })
                     outlinePaint.color = trackArgb(trackStyle.first, trackStyle.third)
                     outlinePaint.strokeWidth = trackStyle.second * density / 2f
                     if (Settings.readOption(context, "track_style", "solid") == "dashed")
@@ -484,8 +504,22 @@ fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged
             },
         ) { Text("◎ " + UiText.text(R.string.me), color = if (followMe) Pal.ground else Color.Unspecified) }
     }
+    if (roleCounts.isNotEmpty()) {
+        Row(Modifier.align(Alignment.TopStart).padding(top = 52.dp).fillMaxWidth()
+            .horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            fun pick(role: String?) {
+                mapRoles = com.pt2vhf.aprs.data.toggleMapRole(mapRoles, role)
+                Settings.saveOption(context, "station_roles_v2", mapRoles.sorted().joinToString("|"))
+            }
+            MapTypeChip(UiText.text(R.string.filter_all) + " " + recentStations.size, mapRoles.isEmpty()) { pick(null) }
+            roleCounts.forEach { (role, n) ->
+                MapTypeChip(UiText.role(role) + " " + n, role in mapRoles) { pick(role) }
+            }
+        }
+    }
     if (brightnessOpen) {
-        Column(Modifier.align(Alignment.TopCenter).padding(top = 56.dp, start = 12.dp, end = 12.dp)
+        Column(Modifier.align(Alignment.TopCenter).padding(top = 96.dp, start = 12.dp, end = 12.dp)
             .fillMaxWidth().background(Pal.bar, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("☀ " + UiText.text(R.string.map_brightness) + " $brightness%", modifier = Modifier.weight(1f))
@@ -498,13 +532,19 @@ fun MapScreen(settings: Settings, onStation: (String) -> Unit, onSettingsChanged
                 valueRange = 50f..150f, steps = 19)
         }
     }
+    // Relato do PY2TED: sem posição, o r/ do filtro não vale e quase nenhuma estação chega.
+    if (status.aprsIsConnected && com.pt2vhf.aprs.core.radiusFilterInactive(settings.filter, status.lat, status.lon)) {
+        Text(UiText.text(R.string.map_no_position_filter), fontSize = 12.sp, color = Pal.text,
+            modifier = Modifier.align(Alignment.BottomCenter).padding(start = 12.dp, end = 12.dp, bottom = 72.dp)
+                .background(Pal.bar, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 6.dp))
+    }
     // #94: atribuição obrigatória de cada fonte de tiles.
     Text(mapType.attribution, fontSize = 9.sp, color = Color(0xFFE6EDF3),
         modifier = Modifier.align(Alignment.BottomEnd).padding(2.dp)
             .background(Color(0x99000000), RoundedCornerShape(4.dp)).padding(horizontal = 4.dp, vertical = 1.dp))
     val visibleRoutes = routes.filter { it.visible && it.points.size > 1 }
     if (visibleRoutes.isNotEmpty() && status.lat != null && status.lon != null) {
-        Column(Modifier.align(Alignment.TopStart).padding(top = 56.dp, start = 8.dp)
+        Column(Modifier.align(Alignment.TopStart).padding(top = 96.dp, start = 8.dp)
             .background(Pal.bar, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 6.dp)) {
             visibleRoutes.take(3).forEach { r ->
                 com.pt2vhf.aprs.core.routeRemainingKm(r.points, status.lat!!, status.lon!!)?.let { (km, off) ->
@@ -876,12 +916,17 @@ private fun gpx(points: List<com.pt2vhf.aprs.data.TrackPoint>, call: String): St
     val sb = StringBuilder()
     sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
     sb.append("<gpx version=\"1.1\" creator=\"PT2VHF APRS Client for Android\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n")
-    sb.append("<trk><name>").append(call.ifBlank { "PT2VHF APRS" }).append("</name><trkseg>\n")
-    for (p in points) {
-        sb.append(String.format(java.util.Locale.ROOT, "<trkpt lat=\"%.6f\" lon=\"%.6f\"><time>%s</time></trkpt>\n",
-            p.lat, p.lon, iso.format(Date(p.recordedAt))))
+    sb.append("<trk><name>").append(call.ifBlank { "PT2VHF APRS" }).append("</name>\n")
+    // #114: one <trkseg> per segment of the tracklog.
+    for (segment in com.pt2vhf.aprs.data.trackSegments(points)) {
+        sb.append("<trkseg>\n")
+        for (p in segment) {
+            sb.append(String.format(java.util.Locale.ROOT, "<trkpt lat=\"%.6f\" lon=\"%.6f\"><time>%s</time></trkpt>\n",
+                p.lat, p.lon, iso.format(Date(p.recordedAt))))
+        }
+        sb.append("</trkseg>\n")
     }
-    sb.append("</trkseg></trk>\n</gpx>\n")
+    sb.append("</trk>\n</gpx>\n")
     return sb.toString()
 }
 

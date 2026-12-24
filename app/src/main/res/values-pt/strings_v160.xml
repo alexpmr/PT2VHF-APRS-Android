@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos da versão 1.6 (relatos do OE5REO e nome curto no ícone). -->
+<resources>
+    <string name="msg_delete_one">Apagar esta mensagem</string>
+    <string name="msg_delete_conversation">Apagar conversa</string>
+    <string name="msg_delete_confirm_one">Apagar a mensagem \"%1$s\"? Não dá para desfazer.</string>
+    <string name="msg_delete_confirm_conversation">Apagar a conversa com %1$s (%2$d mensagens)? Não dá para desfazer.</string>
+    <string name="play_update_ready_title">Atualização baixada</string>
+    <string name="play_update_ready_body">A nova versão do Google Play está pronta. Reiniciar o app para instalar?</string>
+    <string name="play_update_restart">Reiniciar agora</string>
+    <string name="play_update_later">Depois</string>
+</resources>

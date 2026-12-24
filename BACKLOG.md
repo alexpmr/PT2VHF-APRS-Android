@@ -2,7 +2,34 @@
 
 Itens registrados para as próximas versões. Não implementar até o pedido de versão nova.
 
-## Onde estamos (18/11/2026)
+## Onde estamos (24/12/2026)
+
+- **v1.7** (24/12/2026, versionCode 26, mantenedor: "implemente tudo pendente no backlog" / "implemente, gere o aab e atualize o site"): #114 tracklog em
+  trechos, filtro com `b/` do próprio indicativo e aviso de "sem posição" no mapa (PY2TED), Anytone 890 e HTs sem TNC
+  no README (KF7TBM, PY2ZOT). Ficam: #58.1 busca por lugar (decisão), TOCALL (lojas), HA2 (teste do Gerardo).
+
+- **v1.6** (22/12/2026, versionCode 24, pedida pelo mantenedor: "Implemente tudo pendente da versão android e suba o
+  aab"): filtro de Mensagens aceita digitação, apagar uma conversa/mensagem e Sair sem notificação sobrando (relatos
+  do OE5REO), nome curto "APRS" embaixo do ícone, #58.1 chips de tipo com contagem no mapa e R8 no build da Play.
+  Só Google Play. **Não testado em aparelho.** Ficam pendentes: busca por lugar do #58.1 (geocodificação manda o
+  texto digitado a um serviço externo; precisa de decisão e de revisar a Segurança dos dados da Play) e o TOCALL
+  APVHFA/APVHFI (só quando nas lojas).
+- **v1.6.1** (22/12/2026, versionCode 25, mantenedor: "habilite o auto update" / "gere nova versão e suba no site,
+  sem precisar divulgar"): atualização automática pela Google Play ao abrir o app (In-App Updates, fluxo flexível).
+  Substitui a 1.6 na revisão da Play. **Não testado em aparelho.**
+- **Situação na Play (22/12/2026):** 1.4.2 pública desde 19/12; 1.5 enviada à revisão em 19/12.
+- **v1.5** (14/12/2026; versionCode 23 desde 18/12, pedida pelo mantenedor: "implemente estes 3 itens e gere nova versão"):
+  #109 LoRa/posição comprimida, #110 Apoie o projeto (escondida na Play), #113 TIDRADIO H3 (BLE só de programação:
+  aviso claro e modem AFSK), sem Android Auto (removido como na 1.4.2). Só pela Google Play (AAB do CI); envio à
+  Play Console só depois que o Google aprovar a 1.4.2 (decisão do mantenedor).
+- **v1.4.2** (18/12/2026, versionCode 22): Android Auto removido (o Google recusou a 1.4.1 pela categoria POI),
+  enviada à revisão da Google Play.
+- **v1.4.1** (12/12/2026, versionCode 21): correção do Android Auto, recusada pelo Google.
+
+
+- **Candidata 1.5 (03/12/2026, versionCode 21 proposto, não confirmado; NÃO publicada):** APK de teste pedido pelo
+  mantenedor ("gere um apk para mim, com o backlog implementado") com #109 (PR #33), #110 (PR #34) e a preparação
+  da Google Play (PR #31). Sem Play, site ou OTA até ordem do mantenedor (teste fechado em contagem até ~05/12).
 
 - **v1.4** (18/11/2026, versionCode 20, autorizada pelo mantenedor: "Gere novo apk e suba no site"): #101 correção do
   ACK, #102/#103 tracker, #104 Você segue a minha estação, #105 desistir do ACK e reenviar, #106 aba Notificações
@@ -221,24 +248,30 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 - **Relato:** Rege (Matthew Billings, KF7TBM), por e-mail em 22/12/2026. Confirmou que o app funciona com o Anytone 890, firmware 1.05, usando o modo TNC do rádio. Segundo ele, o rádio precisa estar com GPS travado (satellite lock) e o sufixo numérico do indicativo (SSID) tem de ser o mesmo no rádio e no app. Não informou versão do app, versão do Android nem o tipo de conexão (pedidos na resposta de 22/12, caso volte a escrever).
 - **Causa provável:** não é erro. O Anytone 890 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). As duas condições (GPS travado e mesmo SSID) parecem exigências do firmware do rádio para transmitir em modo TNC, mas isso não foi verificado; quem não souber delas pode achar que o app não funciona.
 - **Resolver:** incluir o Anytone 890 (FW 1.05, modo TNC) na lista de compatíveis do app e do site, citando o relato. Avaliar uma nota na ajuda/documentação sobre GPS travado e SSID igual no rádio e no app; se o Rege responder, confirmar o tipo de conexão e a versão do app antes de publicar.
+- **Status (24/12/2026):** incluído no README (lista de TNC KISS por Bluetooth, com GPS travado e SSID igual), na 1.7. Falta a lista do site (PR no PT2VHF-Site) e confirmar o tipo de conexão se o Rege responder.
 
 ### Instalação sem Google Play (celular sem serviços Google, e/OS) e texto do site sobre APK (15/12/2026)
+- **Decisão (19/12/2026, mantenedor):** "vai tudo para o Play"; sem APK novo. Falta só alinhar os textos do site.
 - **Relato:** Martin, OE5REO, testador do teste fechado. Instalou pelo Google Play no tablet e funciona bem com tracker LoRa por BLE. Perguntou se pode usar o app sem o Google Play, porque o celular dele usa e/OS (Android sem Google). Procurou em www.pt2vhf.com/aprs-android e não achou link direto para o APK, só o link do Google Play.
 - **Causa provável:** as versões Android passaram a ser distribuídas só pelo Google Play e a página esconde a seção de downloads; não há canal de instalação para aparelhos sem Google Play. Além disso, o site ainda cita o APK nos requisitos e recursos ("Instalação pelo APK do site...", "Aviso de nova versão e downloads pelo site oficial") e o updates.json ainda lista o APK 1.4, o que confunde.
 - **Resolver:** decidir se haverá APK para aparelhos sem Google Play (e por qual canal) ou se o app fica só na loja; alinhar os textos do site (products.js, locales e updates.json do aprs-android) com a decisão.
+- **Status (24/12/2026):** decidido "vai tudo para o Play" (22/12). Textos do site sobre APK: PR no PT2VHF-Site, sem publicar até o OK do mantenedor.
 - **Atualização (15/12/2026):** o mantenedor respondeu ao Martin, em alemão, que a 1.5 ainda não está no Play e ofereceu enviar o APK diretamente para o celular com e/OS.
 
 ### Conexão Bluetooth com o Retevis Ailunce HA2 (verificar/suportar) — 22/12/2026
 - **Relato:** Gerardo Aveldano (PY2ZOT, GG66ns), por e-mail em 20/12/2026. Quer usar o app com o Retevis Ailunce HA2 por Bluetooth e com o Retevis 3S por conexão física, com adaptador de impedâncias. Perguntou se a conexão com o HA2 já está implementada e se ofereceu para testar com esse modelo. Não informou versão do app nem do Android (pedidas na resposta de 22/12).
 - **Causa provável:** o HA2 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). Falta saber se ele expõe TNC KISS por Bluetooth (SPP ou LE) ou se usa protocolo próprio, que exigiria suporte específico.
 - **Resolver:** com os dados que o Gerardo mandar, verificar se o HA2 conecta como TNC KISS Bluetooth; se funcionar, incluir o modelo na lista de compatíveis (app e site); se usar protocolo próprio, avaliar suporte. Avaliar também citar na documentação o uso de HTs sem TNC (como o 3S) pelo modem de áudio AFSK 1200 com cabo/adaptador e PTT por VOX.
+- **Status (24/12/2026):** README cita os HTs sem TNC pelo modem AFSK com cabo/adaptador e PTT por VOX ou USB-serial. O HA2 continua aguardando os dados/teste do Gerardo.
 
 ### Mapa: estações e repetidoras do usuário não aparecem no celular, mas aparecem no desktop (22/12/2026)
 - **Relato:** Tiago (PY2TED), por e-mail em 22/12/2026. As estações dele (repetidoras e APRS) não aparecem no mapa do app Android; no APRS Client do PC aparecem sem mexer em filtro. Perguntou se é preciso configurar algum filtro. Não informou versão do app nem do Android, nem os indicativos (pedidos na resposta de 22/12).
 - **Causa provável (a confirmar com os dados dele):** o filtro padrão `r/4000` só vira filtro de raio quando o app tem posição (GPS ou fixa); sem posição, `effectiveAprsFilter` (`core/Aprs.kt`) remove o `r/` e sobra só o `g/` de mensagens, então o APRS-IS quase não entrega estações e a tela não avisa. Outras hipóteses: filtro APRS-IS alterado nas Configurações, limite "Mostrar estações ouvidas nas últimas" curto, estações agrupadas no círculo com contagem, ou estação que ainda não transmitiu desde que o app conectou.
 - **Resolver:** com os dados do Tiago, confirmar a causa. Avaliar aviso no Mapa e em Estações quando o app estiver sem posição e por isso sem filtro de raio, com atalho para ligar o GPS ou definir a posição fixa; avaliar incluir no filtro as estações do próprio indicativo (`b/INDICATIVO*`), para aparecerem mesmo sem posição.
+- **Status (24/12/2026):** na 1.7, o filtro inclui `b/INDICATIVO/INDICATIVO-*` (estações do próprio indicativo sempre chegam) e o mapa avisa quando falta posição para o `r/`. Causa ainda a confirmar com o Tiago.
 
 ### Mensagens: campo de filtro não aceita digitação (16/12/2026)
+- **Status:** implementado na 1.6 (22/12/2026); aguarda confirmação do OE5REO em aparelho.
 - **Relato:** Martin, OE5REO, v1.4, em Samsung Galaxy Tab S9 (Android 17, OneUI 9.0) e Fairphone 6 (Android 16, e/OS 4.5.1). Na tela Mensagens, ao tocar em "Filter callsign or text" não consegue digitar nada. Captura de tela enviada (aba Chats, 1 conversa).
   - Complemento (16/12/2026): Martin informou que, ao tocar no campo, o teclado aparece por menos de um segundo e fecha sozinho.
   - Complemento 2 (16/12/2026): Martin confirmou que acontece nas 4 abas de Mensagens (Chats, General, Bulletins, Community), nos dois aparelhos (Samsung Galaxy Tab S9, Android 17, OneUI 9.0; Fairphone 6, Android 16, e/OS 4.5.1), na V1.4.
@@ -246,11 +279,13 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 - **Resolver:** fazer o campo receber foco, manter o foco e o teclado aberto ao ser tocado; filtrar por indicativo ou texto nas abas Chats, General, Bulletins e Community; testar nas 4 abas, em tablet (paisagem) e celular.
 
 ### Mensagens: apagar uma única conversa ou mensagem (16/12/2026)
+- **Status:** implementado na 1.6 (22/12/2026); aguarda confirmação do OE5REO em aparelho.
 - **Relato:** Martin, OE5REO, v1.4. A lixeira da tela Mensagens só apaga todas as conversas; pede opção de apagar uma conversa só.
 - **Causa provável:** só existe a ação "apagar tudo" na barra; não há ação por item.
 - **Resolver:** avaliar apagar por conversa (e por mensagem), por exemplo manter pressionado ou deslizar, com confirmação; manter o "apagar tudo".
 
 ### Sair: notificação "APRS-IS disconnected" continua na barra depois do Exit (16/12/2026)
+- **Status:** implementado na 1.6 (22/12/2026); aguarda confirmação do OE5REO em aparelho.
 - **Relato:** Martin, OE5REO, v1.4, nos dois aparelhos acima. Depois de confirmar "Exit" no diálogo "Exit PT2VHF APRS Client? Close the app and stop its connections?", fica na barra de status a notificação "OE5REO-11 · APRS-IS disconnected" (16:03 na captura); ele precisa fechá-la à mão para sair por completo.
   - Complemento (16/12/2026): Martin confirmou que, depois de dispensada, a notificação não volta. Ou seja, o app encerra de fato; sobra só a última notificação de estado. Isso reforça a causa provável abaixo.
 - **Causa provável:** ao sair, a desconexão do APRS-IS publica a notificação de estado depois que as notificações foram canceladas, ou o serviço em primeiro plano não remove a própria notificação ao parar (notificação "disconnected" publicada depois do cancelamento, sem serviço ativo para removê-la).
@@ -2074,7 +2109,7 @@ _Solicitado em 06/11/2026: "Backlog: formato das mensagens estilo whatsapp, com 
 - **Status:** registrado no backlog, **não implementado**. Nenhum APK novo gerado.
 
 ### 58. Estações, ficha da estação e comunidade inspiradas no app APRS World
-**Status 0.1.14:** abas Trilha e Mensagens da ficha (58.4), painel de filtros (58.3) e Comunidade (58.5) implementados; chips de tipo com contagem sobre o mapa e busca por lugar (58.1) ainda não. Aguarda teste em aparelho.
+**Status 0.1.14:** abas Trilha e Mensagens da ficha (58.4), painel de filtros (58.3) e Comunidade (58.5) implementados; chips de tipo com contagem sobre o mapa (58.1) implementados na 1.6; busca por lugar (58.1) ainda não. Aguarda teste em aparelho.
 
 _Solicitado em 06/11/2026: "Backlog: Aproveite os recursos do aprs world para colocar neste aplicativo. Algumas telas de exemplo"_ —
 12 prints de referência em `docs/inspiracao/item58-*.png`:
@@ -3828,7 +3863,11 @@ pacotes não comprimidos e Mic-E continuam iguais; testes unitários cobrindo o 
 
 **Relacionados:** #89 (Mic-E e dados do pacote).
 
-**Status (24/11/2026):** registrado; correção em PR, sem versão nova (aguardar autorização).
+**Status (24/11/2026):** implementado em PR (`parseCompressedPosition` em `core/Aprs.kt`, testes em
+`CompressedPositionTest`); sem versão nova até autorização. Precisa de confirmação de PY4XV com o rádio LoRa.
+
+**Status (14/12/2026):** incluído na **v1.5** (versionCode 23), pedida pelo mantenedor. Aguarda teste com estação
+LoRa real.
 
 
 ### 110. Tela "Apoie o projeto" (PT2VHF Support): contribuição voluntária por Pix, Buy Me a Coffee e GitHub Sponsors
@@ -3878,6 +3917,9 @@ Pendência só do mantenedor: ler o QR Code no app do banco e conferir o nome do
 **Status (02/12/2026):** registrado; implementação em PR em rascunho, sem versão nova (proposta: 1.5, aguardar
 autorização; nada no Google Play).
 
+**Status (14/12/2026):** incluído na **v1.5** (versionCode 23). Decisão do mantenedor: **escondida no build da Google
+Play** (`-Pplay=true` → `SUPPORT_SCREEN=false`). Não testado em aparelho físico.
+
 ### 111 e 112. Removidos (14/12/2026)
 _Itens de satélites (filtro por tipo de operação e satélites habilitados por padrão) registrados aqui por engano em
 12/12/2026; o mantenedor esclareceu que não são deste app. Números não reutilizados._
@@ -3902,6 +3944,14 @@ lista de rádios que funcionam (README, site `/android`, como no #78) com a form
 
 **Status (12/12/2026):** registrado; não implementar até pedido explícito.
 
+**Status (14/12/2026):** investigado e incluído na **v1.5**. Pelas fichas técnicas e análises públicas, o Bluetooth
+4.2 do H3 serve **só para programação** (app Odmaster/web do fabricante; no H3 Plus também fone e PTT sem fio): o
+rádio **não tem TNC KISS nem APRS**, então não há como conectar como TNC por BLE. Feito: `BleKiss.programmingOnly`
+reconhece TIDRADIO/TD-H3/H3/H3 Plus/TD-H8/TD-H9 pelo nome anunciado e o app mostra "O Bluetooth deste rádio é só
+para programação (não tem TNC). Ligue-o por cabo de áudio e use o modem de áudio (AFSK)" (5 idiomas), com testes em
+`BleProgrammingOnlyTest`. O H3 funciona pelo modem AFSK com cabo de áudio (Kenwood 2 pinos). **Sem teste com o rádio
+real**; se aparecer um H3 com serviço KISS BLE (UUIDs via nRF Connect), acrescentar o perfil em `BleKiss.PROFILES`.
+
 ### 114. Tracklog: novo trecho ao ligar outro dia em outro lugar (22/12/2026)
 _Pedido do mantenedor: "tracklog, quando uso em um dia e ligo no outro em outro lugar, ele marca uma linha entre
 os 2 pontos. O certo é iniciar outro tracklog separado."_
@@ -3916,3 +3966,17 @@ limite). Desenhar cada trecho como linha própria, sem ligar o fim de um ao come
 sair com um `<trkseg>` por trecho. Manter retenção, cor e estilo atuais.
 
 **Status (22/12/2026):** registrado; não implementar até pedido explícito.
+
+**Status (24/12/2026):** implementado na 1.7 (pedido: "implemente tudo pendente no backlog"): `trackSegments` em `data/StationInsights.kt` (trecho novo após 30 min sem pontos ou salto acima de 1 km a mais de 300 km/h), uma linha por trecho no mapa e um `<trkseg>` por trecho no GPX; testes em `Features170Test`. **Não testado em aparelho.**
+
+### 115. Apagar dados seletivamente em Configurações (24/12/2026)
+_Pedido do mantenedor: "implemente algum recurso em configurações para apagar seletivamente os objetos."_
+
+**Como estava:** cada tipo de dado tinha a própria limpeza em telas diferentes (Estações, Rastreador, Rádio, Mensagens,
+Logs) e não havia como apagar só um tipo de estação (por exemplo, só os digipeaters).
+
+**Feito (1.7.1, 24/12/2026):** Configurações → Sistema → Dados locais → **Apagar seletivamente…**, com caixas para
+estações por tipo (com enlaces RF e trilhas), tracklog, histórico RF, mensagens, logs, meus objetos/itens e rotas GPX
+(`ui/SelectiveClear.kt`, `AprsRepository.deleteStations`, `StationStore.deleteStations`; teste em
+`Features170Test`). **Não testado em aparelho.**
+

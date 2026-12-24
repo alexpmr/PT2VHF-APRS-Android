@@ -1,7 +1,120 @@
 # Changelog
 
-## Próxima versão — não lançada
+## 1.7.1 — Google Play (24/12/2026)
 
+Versão 1.7.1 (versionCode 27), pedida pelo mantenedor ("versão android, compile e suba no play, atualize no site").
+Sai depois da 1.7, que a Google aprovou e publicou em 24/12/2026. Enviada à revisão da Play em 24/12/2026 (produção + Alpha; AAB sha256 30f47133…c65f).
+
+- **Colaboradores no Sobre (pedido do mantenedor, 24/12/2026):** lista única com o app do PC: PP5AU, PY4EI, PU2MUS, PP5PK,
+  PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PY4XV, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED e PY2ZOT
+  (Android e iOS).
+- **Anytone 890 (KF7TBM):** README com as condições confirmadas: app em Bluetooth, rádio em "Bluetooth TNC mode",
+  APRS ligado e decodificando, GPS travado e mesmo SSID.
+
+- **Apagar seletivamente (#115, pedido do mantenedor em 24/12/2026):** em Configurações → Sistema → Dados locais, o
+  botão **Apagar seletivamente…** abre uma lista para marcar o que apagar: estações por tipo (Móvel, Fixa, Clima,
+  Digipeater, iGate…, com contagem; leva junto os enlaces RF e trilhas delas), tracklog, histórico de alcance RF,
+  mensagens (cancelando as que aguardam ACK), logs de pacotes, meus objetos/itens e rotas GPX. Configurações,
+  favoritos e indicativo ficam. Os objetos saem só do aparelho, sem "kill" na rede. 5 idiomas. **Não testado em
+  aparelho.**
+
+## 1.7 — Google Play (24/12/2026)
+
+Versão 1.7 (versionCode 26), pedida pelo mantenedor ("implemente tudo pendente no backlog" / "implemente, gere o aab
+e atualize o site").
+
+- **Tracklog em trechos separados (#114):** o tracklog da minha estação deixa de ligar com uma reta o fim de um dia ao
+  começo do outro. Um trecho novo começa depois de mais de 30 minutos sem pontos ou quando o ponto seguinte está longe
+  demais para o tempo passado (mais de 1 km a mais de 300 km/h). Cada trecho é desenhado como linha própria e a
+  exportação GPX sai com um `<trkseg>` por trecho. Retenção, cor e estilo continuam iguais.
+- **Estações do próprio indicativo sempre chegam (relato do PY2TED):** o filtro do APRS-IS passa a incluir
+  `b/INDICATIVO/INDICATIVO-*`, então as suas repetidoras, iGates e estação fixa aparecem mesmo quando o celular ainda
+  não tem posição. Sem posição, o mapa mostra um aviso de que o filtro de raio (`r/`) não vale, com a orientação de
+  ligar o GPS ou definir a posição fixa (5 idiomas).
+- **Anytone 890 na lista de rádios compatíveis (relato do KF7TBM):** firmware 1.05 em modo TNC, com GPS travado e o
+  mesmo SSID no rádio e no app. README ganhou também a nota sobre HTs sem TNC pelo modem AFSK.
+
+## 1.6.1 — Google Play (22/12/2026)
+
+Versão 1.6.1 (versionCode 25), pedida pelo mantenedor ("gere nova versão"). Substitui a 1.6 na revisão da Play.
+Traz tudo da 1.6 mais:
+
+- **Aviso de versão nova da Google Play ao abrir (pedido do mantenedor, 22/12/2026):** no build da Play, a cada
+  abertura o app consulta a loja (Play In-App Updates). Se houver versão nova, a Play mostra o aviso de atualizar;
+  o download corre em segundo plano e, ao terminar, o app pergunta "Reiniciar agora / Depois". O APK do site
+  continua com o aviso próprio (#39). Só funciona com o app instalado pela Play; **não testado em aparelho**.
+
+## 1.6 — Google Play (22/12/2026)
+
+Versão 1.6 (versionCode 24), pedida pelo mantenedor ("Implemente tudo pendente da versão android e suba o aab").
+Distribuição só pela Google Play (AAB assinado gerado pelo CI). Instala por cima da 1.5/1.4.x sem perder dados.
+
+- **Mensagens: filtro aceita digitação (relato de OE5REO):** a linha do filtro sumia quando o teclado abria; o campo
+  saía da tela, perdia o foco e o teclado fechava em menos de um segundo, nas quatro abas. A linha agora fica sempre
+  visível.
+- **Mensagens: apagar uma conversa ou uma mensagem (OE5REO):** manter pressionada uma conversa na lista (ou uma linha
+  no modo Lista) oferece **Apagar conversa**; no balão, o menu ganha **Apagar esta mensagem** (conversas, CQ e
+  boletins). Sempre com confirmação; mensagem ainda aguardando ACK para as tentativas antes de sumir. A lixeira de
+  "apagar tudo" continua.
+- **Sair sem notificação sobrando (OE5REO):** ao sair, o "APRS-IS disconnected" gerado pela própria desconexão
+  republicava a notificação de estado depois que o serviço já tinha parado. O serviço agora não publica mais nada a
+  partir do encerramento e remove a própria notificação.
+- **Nome curto embaixo do ícone:** a tela inicial mostra **APRS**; o nome completo PT2VHF APRS Client continua na loja,
+  nas configurações do Android e nas notificações.
+- **Mapa: chips de tipo com contagem (#58.1):** sobre o mapa, "Todos N" e um chip por tipo presente (Móvel, Fixa, Clima,
+  Digipeater, iGate…), com rolagem para o lado. Tocar filtra o mapa e usa o mesmo filtro de tipo da aba Estações
+  (mapa e lista juntos); tocar de novo volta a Todos. A estação seguida continua no mapa com qualquer filtro.
+  A busca por lugar (geocodificação) do #58.1 ficou para depois.
+- **R8 no build da Google Play:** código e recursos encolhidos e otimizados (regras em `app/proguard-rules.pro` para
+  osmdroid, Tink e ZXing; o AAB leva o mapping para os relatórios de falha). O APK do site continua sem R8. Novo job
+  "R8 smoke test" no CI instala esse build num emulador, abre o app e passa o monkey pelas telas.
+- **Não testado em aparelho físico.** Os três relatos do OE5REO precisam de confirmação dele.
+
+## 1.5 — Google Play (enviada à revisão em 19/12/2026)
+
+Versão 1.5 (versionCode 23), pedida pelo mantenedor ("implemente estes 3 itens e gere nova versão"). Distribuição só
+pela Google Play (AAB assinado gerado pelo CI); **ainda não enviada à Play Console**, porque a 1.4.2 está em revisão
+no Google. Instala por cima da 1.4/1.4.1/1.4.2 (mesma assinatura) sem perder dados.
+
+- **TIDRADIO H3 por BLE (#113):** o Bluetooth do H3 (e da linha TD-H8/H9) é só para programação pelo app do
+  fabricante: o rádio não tem TNC KISS nem APRS. Ao tentar conectar um desses pelo BLE, o app agora diz isso e
+  indica o modem de áudio (AFSK) com cabo, em vez de "Aparelho sem serviço KISS BLE". O reconhecimento é pelo nome
+  anunciado (TD-H3, H3, H3 Plus, TIDRADIO…). **Não testado com o rádio real**; se um H3 anunciar outro nome ou um
+  serviço KISS, basta incluir no `BleKiss`.
+- **Android Auto removido** (como na 1.4.2, ver abaixo): o app não aparece mais no painel do carro; o modo carro dentro
+  do app continua.
+- **Estações LoRa APRS no mapa (#109, relato de PY4XV):** posições comprimidas (Base91, comuns em trackers e iGates
+  LoRa) passam a ser decodificadas; essas estações deixam de aparecer só no Log e vão para o mapa e Estações, com
+  rumo/velocidade ou altitude quando vierem no pacote. **Não testado com estação LoRa real.**
+- **Apoie o projeto (#110, PT2VHF Support):** botão **♥** no topo e na aba Sobre abre a tela de contribuição
+  voluntária por Pix (QR Code e Pix Copia e Cola gerados no aparelho), Buy Me a Coffee e GitHub Sponsors. Só aparecem
+  os meios de uma configuração assinada (Ed25519) publicada em www.pt2vhf.com; qualquer falha mostra
+  "Contribuições temporariamente indisponíveis" e o resto do app segue igual. O app continua 100% gratuito, sem
+  publicidade e sem diferença entre quem contribui e quem não contribui. **Escondida no build do Google Play**
+  (decisão do mantenedor em 14/12/2026); fica no código para o APK do site. Mesmo contrato do PT2VHF Mesh Analyzer v0.7.0 (`docs/support/README.md`). **Não testado em
+  aparelho físico; a leitura do QR Code no app do banco fica com o mantenedor.**
+- **Preparação para a Google Play (já usada nos builds 1.4, 1.4.1 e 1.4.2 da Play):** nome do app passa a ser **PT2VHF APRS
+  Client** em todos os idiomas (Android e iOS).
+- `targetSdk`/`compileSdk` 36 (Android 16), exigência da Google Play; Android Gradle Plugin 8.9.1.
+- Build da Google Play (`./gradlew bundleRelease -Pplay=true`): sem aviso de nova versão do site, porque a Play
+  proíbe atualização fora da loja. O APK do site continua igual. O CI gera o `.aab` assinado (artefato
+  `google-play-aab`). Guia, política de privacidade e ficha da loja em `docs/play/`.
+
+## 1.4.2 — Google Play (18/12/2026)
+
+Versão 1.4.2 (versionCode 22), para reenviar à Google Play.
+
+- **Android Auto removido:** o Google recusou a 1.4.1 porque o app se declarava no Android Auto na categoria de
+  pontos de interesse (estacionamento/recarga), e um cliente APRS não se encaixa em nenhuma categoria permitida.
+  O app deixa de aparecer no painel do carro. O **modo carro** dentro do próprio app continua igual.
+
+## 1.4.1 — Google Play (12/12/2026)
+
+Versão 1.4.1 (versionCode 21), autorizada pelo mantenedor para reenviar à Google Play.
+
+- **Android Auto não fecha mais ao abrir:** a tela do carro tinha dois botões com texto na barra de ações, e o
+  modelo de lista do Android Auto aceita só um; o app fechava ao abrir no carro e o Google recusou a produção da 1.4
+  ("Auto App Quality: App crashes"). "Última mensagem" agora é uma linha clicável no topo da lista.
 - **Colaboradores:** PY4XV entra como apoiador na aba Sobre (Android e iOS); no iOS PY6TL também passa a aparecer.
 
 ## 1.4 — Publicada (18/11/2026; teste em aparelho pendente)

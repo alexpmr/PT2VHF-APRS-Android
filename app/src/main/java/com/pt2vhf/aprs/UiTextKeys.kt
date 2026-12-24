@@ -72,6 +72,7 @@ object UiTextKeys {
         raw == T.ERR_CONNECT_FAILED -> TextRes(R.string.connection_failed)
         raw == T.ERR_BLE_CLOSED -> TextRes(R.string.err_ble_closed)
         raw == T.ERR_BLE_NO_KISS -> TextRes(R.string.err_ble_no_kiss)
+        raw == T.ERR_BLE_PROGRAMMING_ONLY -> TextRes(R.string.err_ble_programming_only)
         raw == T.ERR_PTT_FAILED -> TextRes(R.string.err_ptt_failed)
         raw.startsWith(T.ERR_WRITE_PREFIX) -> TextRes(R.string.err_aprs_write, listOf(raw.removePrefix(T.ERR_WRITE_PREFIX)))
         raw == AudioTnc.ERR_PERMISSION -> TextRes(R.string.err_mic_permission)

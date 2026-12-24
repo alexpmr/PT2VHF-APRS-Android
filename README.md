@@ -6,7 +6,10 @@ ou pelo próprio áudio do celular (modem AFSK 1200).
 
 **Download oficial:** https://www.pt2vhf.com/android
 
-## Recursos da versão 1.4
+**Google Play:** https://play.google.com/store/apps/details?id=com.pt2vhf.aprs (desde a 1.4.2). O build da loja é gerado com `./gradlew bundleRelease -Pplay=true` (sem o aviso de
+atualização do site); guia, política de privacidade e ficha da loja em [docs/play](docs/play/README.md).
+
+## Recursos da versão 1.7.1
 
 - APRS-IS com servidor à escolha (padrão `soam.aprs2.net:14580`, lista de servidores ou "Outro…"),
   passcode calculado automaticamente a partir do indicativo e filtro editável (padrão `r/4000`).
@@ -16,11 +19,57 @@ ou pelo próprio áudio do celular (modem AFSK 1200).
 - Mensagens: conversas, canal geral (CQ) e boletins; ACK, novas tentativas, "Desistir do ACK e reenviar" e
   notificações por tipo com som próprio (pessoais, boletins, CQ, ACK, digi e alertas).
 - Botão **Enviar beacon** e **modo tracker** (SmartBeaconing) com notificação fixa.
-- TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares) com monitor ao vivo.
+- TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200, Anytone 890 e similares) com monitor ao vivo.
+  - **Anytone 890** (firmware 1.05, relato do KF7TBM em 22 e 23/12/2026, testado com o app 1.6.1): no app, conexão
+    **Bluetooth**; no rádio, **"Bluetooth TNC mode"**. O **APRS** precisa estar **ligado e decodificando** no rádio, o
+    **GPS travado** (satélites fixados) e o **SSID** do indicativo tem de ser o **mesmo** no rádio e no app. Ele fez
+    check-in no APRS Thursday por RF pelo app.
+  - HTs sem TNC (por exemplo Retevis 3S) funcionam pelo **modem de áudio AFSK 1200** com cabo/adaptador de
+    impedância e PTT por VOX ou por adaptador USB-serial. O Retevis Ailunce HA2 ainda não foi testado.
 - TNC KISS por **Bluetooth LE** (serviço KISS BLE ou Nordic UART) e, no modo AFSK, **PTT por RTS/DTR ou CAT** por
-  adaptador USB-serial.
+  adaptador USB-serial. Rádios cujo Bluetooth é só de programação (TIDRADIO H3/H8/H9) funcionam pelo modem de
+  áudio (AFSK) com cabo.
 - **iGate** (RF ↔ APRS-IS) e **digipeater inteligente** no próprio celular, ligados pelo TNC (padrão desligado).
 - Aviso de nova versão pelo site www.pt2vhf.com (o aviso de "Downloads no site oficial" na abertura saiu na 0.1.8).
+- Na versão da Google Play, atualização automática ao abrir o app (Play In-App Updates).
+
+## Novidades da 1.7.1
+
+- **Colaboradores** no Sobre: lista única com o app do PC (19 indicativos que mandaram sugestões e correções).
+- **Apagar seletivamente:** em Configurações → Sistema → Dados locais, marque o que apagar: estações por tipo, tracklog,
+  histórico RF, mensagens, logs, objetos e rotas.
+
+## Novidades da 1.7
+
+- **Tracklog em trechos:** o fim de um dia não é mais ligado por uma reta ao começo do outro; o GPX sai com um
+  `<trkseg>` por trecho.
+- **Suas estações sempre aparecem:** o filtro do APRS-IS inclui as estações do seu indicativo, e o mapa avisa quando
+  falta posição para o filtro de raio.
+- **Anytone 890** na lista de rádios (Bluetooth TNC mode, APRS ligado, GPS travado, mesmo SSID).
+
+## Novidades da 1.6.1
+
+- **Atualização automática pela Google Play:** ao abrir, o app verifica se há versão nova na loja, baixa em segundo
+  plano e pergunta "Reiniciar agora / Depois" quando termina.
+
+## Novidades da 1.6
+
+- **Mensagens:** o campo de filtro aceita digitação de novo (o teclado abria e fechava sozinho), e dá para apagar
+  **uma conversa** (manter pressionada na lista) ou **uma mensagem** (manter pressionado o balão), com confirmação.
+- **Sair** não deixa mais a notificação "APRS-IS disconnected" na barra.
+- Nome curto **APRS** embaixo do ícone na tela inicial.
+- **Chips de tipo com contagem** sobre o mapa (Todos, Móvel, Fixa, Clima, Digipeater, iGate…): tocar filtra o mapa e a
+  aba Estações juntos (#58.1).
+- Build da Google Play otimizado com **R8** (app menor), com teste de fumaça em emulador no CI.
+
+## Novidades da 1.5
+
+- Estações **LoRa APRS** (posição comprimida) aparecem no mapa e em Estações (#109).
+- Tela **Apoie o projeto** (♥), só no APK do site; o build do Google Play não tem a tela (#110).
+- **TIDRADIO H3** (#113): o Bluetooth do H3 é só para programação (não tem TNC KISS nem APRS). Ao tentar
+  conectar pelo BLE, o app explica isso e indica o modem de áudio (AFSK) com cabo, em vez de "sem serviço KISS".
+- **Android Auto removido** (como na 1.4.2): o Google não aceita cliente APRS no painel do carro; o modo carro
+  dentro do app continua.
 
 ## Novidades da 1.4
 
@@ -77,8 +126,7 @@ CC BY-SA 2.0).
 - Janela **"Qual SSID usar?"** com as recomendações de WB4APR (ⓘ ao lado do campo SSID).
 - Nova aba **Sobre** com versão, site e colaboradores (PU2PYC, PP5AU, PU2MUS).
 - Mensagens saem **sem acentos** por padrão (opção em Configurações → Mensagens).
-- **Android Auto**: estações próximas, Beacon agora e última mensagem no painel do carro (modo desenvolvedor do
-  Android Auto para APK fora da Play Store).
+- ~~Android Auto~~: removido na 1.4.2 (o Google não aceita cliente APRS em nenhuma categoria de app de carro).
 - Indicativo informado na consulta de versão nova (lista de estações no site; pode desligar).
 - ICOM ID-5200 na lista de rádios que funcionam.
 
@@ -132,6 +180,13 @@ Primeira versão pública depois da 0.1.9 (reúne as candidatas QA 0.1.10 a 0.1.
 - Tracklog com cor, espessura, opacidade, retenção e exportação GPX.
 - Beacon com ambiguidade de posição, frequência de voz, altitude e corner pegging editável; seletor visual
   de símbolo; alertas de estações favoritas; API opcional para outros apps ([API.md](API.md)).
+
+## Apoie o projeto (1.5, #110)
+
+O app é e continuará 100% gratuito, sem publicidade e sem funções restritas. No APK do site, o botão **♥** (topo e
+aba Sobre) abre a tela de contribuição voluntária por Pix, Buy Me a Coffee e GitHub Sponsors. Os meios vêm de uma
+configuração assinada publicada em www.pt2vhf.com e só são consultados quando a tela é aberta. O build do Google
+Play não tem a tela. Detalhes de segurança em [`docs/support/README.md`](docs/support/README.md).
 
 ## Desenvolvimento
 

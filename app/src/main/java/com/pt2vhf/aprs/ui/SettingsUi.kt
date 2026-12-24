@@ -287,6 +287,7 @@ fun SettingsDialog(current: Settings, onDismiss: () -> Unit, onSave: (Settings) 
     var tab by remember { mutableStateOf(if (current.configured) SettingsTabMemory.last else SettingsTab.STATION) }
     var confirmEmptyFilter by remember { mutableStateOf(false) }
     var clearTarget by remember { mutableStateOf<Int?>(null) }
+    var selectiveClearOpen by remember { mutableStateOf(false) }
     var clearBusy by remember { mutableStateOf(false) }
     var clearResult by remember { mutableStateOf<String?>(null) }
     val clearScope = rememberCoroutineScope()
@@ -729,7 +730,7 @@ fun SettingsDialog(current: Settings, onDismiss: () -> Unit, onSave: (Settings) 
 
                 SettingsTab.SYSTEM -> {
                 SectionTitle(UiText.text(R.string.notifications_section))
-                CheckRow(UiText.text(R.string.update_notify), updateNotify) { updateNotify = it }
+                if (BuildConfig.SELF_UPDATE) CheckRow(UiText.text(R.string.update_notify), updateNotify) { updateNotify = it }
                 CheckRow(UiText.text(R.string.share_callsign), shareCallsign) { shareCallsign = it }
                 Text(UiText.text(R.string.share_callsign_hint), color = Pal.muted, fontSize = 12.sp)
 
@@ -752,6 +753,12 @@ fun SettingsDialog(current: Settings, onDismiss: () -> Unit, onSave: (Settings) 
                     enabled = !clearBusy, modifier = Modifier.fillMaxWidth()) {
                     Text(UiText.text(R.string.clear_all_stations), color = Pal.orange)
                 }
+                OutlinedButton(onClick = { selectiveClearOpen = true; clearResult = null },
+                    enabled = !clearBusy, modifier = Modifier.fillMaxWidth()) {
+                    Text(UiText.text(R.string.selective_clear_button), color = Pal.orange)
+                }
+                if (selectiveClearOpen) SelectiveClearDialog(onDismiss = { selectiveClearOpen = false },
+                    onResult = { clearResult = it })
                 clearResult?.let { Text(it, color = Pal.muted, fontSize = 13.sp) }
 
                 // ----- Backup (#50) -----
@@ -780,6 +787,12 @@ fun SettingsDialog(current: Settings, onDismiss: () -> Unit, onSave: (Settings) 
                 Text(UpdateCheck.SITE.removePrefix("https://").removePrefix("www."), color = Pal.accent, fontWeight = FontWeight.Bold,
                     textDecoration = TextDecoration.Underline,
                     modifier = Modifier.clickable { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(UpdateCheck.SITE))) })
+                // #110: acesso redundante à tela "Apoie o projeto" (ausente no build do Google Play).
+                if (SupportModule.enabled) {
+                    var showSupport by remember { mutableStateOf(false) }
+                    SupportButton(onClick = { showSupport = true })
+                    if (showSupport) SupportDialog(onDismiss = { showSupport = false })
+                }
                 SectionTitle(UiText.text(R.string.about_contributors))
                 Text(UiText.text(R.string.about_contributors_thanks), color = Pal.muted, fontSize = 12.sp)
                 CONTRIBUTORS.forEach { Text("• $it", fontSize = 15.sp, fontWeight = FontWeight.Bold) }
@@ -901,7 +914,7 @@ internal enum class SettingsTab {
 }
 
 /** #79: radioamadores que ajudaram a melhorar o app (indicativos não se traduzem). Ampliar só aqui. */
-internal val CONTRIBUTORS = listOf("PU2PYC", "PP5AU", "PU2MUS", "PP5PK", "PY6TL", "PY4XV")
+internal val CONTRIBUTORS = listOf("PP5AU", "PY4EI", "PU2MUS", "PP5PK", "PT2YW", "PT2PAG", "PY2FDG", "HA7VDI", "EA3HRE", "KD4E", "PU2PYC", "PY6TL", "PY4XV", "PT2ATC", "PY2ARS", "OE5REO", "KF7TBM", "PY2TED", "PY2ZOT")
 
 private const val SSID_HELP_SEEN = "ssid_help_seen"
 
