@@ -1,6 +1,9 @@
 # Changelog
 
-## Próxima versão — não enviada à Play
+## 1.7 — Google Play (24/12/2026)
+
+Versão 1.7 (versionCode 26), pedida pelo mantenedor ("implemente tudo pendente no backlog" / "implemente, gere o aab
+e atualize o site").
 
 - **Tracklog em trechos separados (#114):** o tracklog da minha estação deixa de ligar com uma reta o fim de um dia ao
   começo do outro. Um trecho novo começa depois de mais de 30 minutos sem pontos ou quando o ponto seguinte está longe
