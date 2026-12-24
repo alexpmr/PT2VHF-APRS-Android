@@ -428,7 +428,7 @@ private fun canResend(m: ChatMessage) = m.outgoing && m.msgId != null &&
     (m.status.startsWith(InternalText.MSG_NO_ACK_PREFIX) || m.status == InternalText.MSG_REJECTED || m.status == InternalText.MSG_NO_CONNECTION || m.status == InternalText.MSG_CANCELLED ||
         m.status == INTERRUPTED_STATUS)
 
-private fun canCancel(m: ChatMessage) = m.outgoing && (m.status.startsWith("Aguardando") || m.status == InternalText.MSG_SENDING)
+internal fun canCancel(m: ChatMessage) = m.outgoing && (m.status.startsWith("Aguardando") || m.status == InternalText.MSG_SENDING)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

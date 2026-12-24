@@ -1,5 +1,14 @@
 # Changelog
 
+## Próxima versão — não enviada à Play
+
+- **Apagar seletivamente (#115, pedido do mantenedor em 24/12/2026):** em Configurações → Sistema → Dados locais, o
+  botão **Apagar seletivamente…** abre uma lista para marcar o que apagar: estações por tipo (Móvel, Fixa, Clima,
+  Digipeater, iGate…, com contagem; leva junto os enlaces RF e trilhas delas), tracklog, histórico de alcance RF,
+  mensagens (cancelando as que aguardam ACK), logs de pacotes, meus objetos/itens e rotas GPX. Configurações,
+  favoritos e indicativo ficam. Os objetos saem só do aparelho, sem "kill" na rede. 5 idiomas. **Não testado em
+  aparelho.**
+
 ## 1.7 — Google Play (24/12/2026)
 
 Versão 1.7 (versionCode 26), pedida pelo mantenedor ("implemente tudo pendente no backlog" / "implemente, gere o aab

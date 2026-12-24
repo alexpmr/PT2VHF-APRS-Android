@@ -46,4 +46,12 @@ class Features170Test {
         assertFalse(radiusFilterInactive("m/200 b/PT2*", null, null))
         assertFalse(radiusFilterInactive("r/-15.0/-47.0/100", null, null))
     }
+
+    @Test fun selectiveClearPicksOnlyMarkedTypes() {
+        fun st(call: String, symbol: Char) = Station(call, -15.0, -47.0, '/', symbol, "", 1L, Medium.INTERNET, "", null, null)
+        val all = listOf(st("CAR-9", '>'), st("WX-1", '_'), st("DIGI-1", '#'), st("CAR-7", '>'))
+        val mobile = all.first().role
+        assertEquals(setOf("CAR-9", "CAR-7"), callsWithRoles(all, setOf(mobile)))
+        assertEquals(emptySet<String>(), callsWithRoles(all, emptySet()))
+    }
 }

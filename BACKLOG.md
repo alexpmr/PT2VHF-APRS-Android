@@ -3968,3 +3968,15 @@ sair com um `<trkseg>` por trecho. Manter retenção, cor e estilo atuais.
 **Status (22/12/2026):** registrado; não implementar até pedido explícito.
 
 **Status (24/12/2026):** implementado na 1.7 (pedido: "implemente tudo pendente no backlog"): `trackSegments` em `data/StationInsights.kt` (trecho novo após 30 min sem pontos ou salto acima de 1 km a mais de 300 km/h), uma linha por trecho no mapa e um `<trkseg>` por trecho no GPX; testes em `Features170Test`. **Não testado em aparelho.**
+
+### 115. Apagar dados seletivamente em Configurações (24/12/2026)
+_Pedido do mantenedor: "implemente algum recurso em configurações para apagar seletivamente os objetos."_
+
+**Como estava:** cada tipo de dado tinha a própria limpeza em telas diferentes (Estações, Rastreador, Rádio, Mensagens,
+Logs) e não havia como apagar só um tipo de estação (por exemplo, só os digipeaters).
+
+**Feito (próxima versão):** Configurações → Sistema → Dados locais → **Apagar seletivamente…**, com caixas para
+estações por tipo (com enlaces RF e trilhas), tracklog, histórico RF, mensagens, logs, meus objetos/itens e rotas GPX
+(`ui/SelectiveClear.kt`, `AprsRepository.deleteStations`, `StationStore.deleteStations`; teste em
+`Features170Test`). **Não testado em aparelho.**
+

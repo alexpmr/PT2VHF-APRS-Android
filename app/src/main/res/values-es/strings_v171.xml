@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Apagar seletivo em Configurações → Sistema → Dados locais (pedido do mantenedor, 24/12/2026). -->
+<resources>
+    <string name="selective_clear_button">Borrar selectivamente…</string>
+    <string name="selective_clear_title">Elige qué borrar</string>
+    <string name="selective_clear_stations">Estaciones por tipo (con sus enlaces RF y trazas):</string>
+    <string name="selective_clear_none">No hay estaciones guardadas.</string>
+    <string name="selective_clear_other">Otros datos:</string>
+    <string name="selective_clear_track">Tracklog (%1$d puntos)</string>
+    <string name="selective_clear_rf">Historial de alcance RF (%1$d)</string>
+    <string name="selective_clear_messages">Mensajes (%1$d)</string>
+    <string name="selective_clear_logs">Registros de paquetes (%1$d)</string>
+    <string name="selective_clear_objects">Mis objetos e ítems (%1$d)</string>
+    <string name="selective_clear_routes">Rutas GPX (%1$d)</string>
+    <string name="selective_clear_note">Los objetos se quitan solo de este móvil; no se envía nada a la red. Se conservan la configuración, los favoritos y el indicativo. No se puede deshacer.</string>
+    <string name="selective_clear_confirm">Borrar seleccionados</string>
+</resources>

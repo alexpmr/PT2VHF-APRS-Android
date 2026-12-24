@@ -149,3 +149,7 @@ fun stationRoleCounts(stations: Collection<Station>): List<Pair<String, Int>> =
 /** #58.1: tocar no chip do tipo ativo volta a "Todos"; tocar em outro tipo filtra só por ele. */
 fun toggleMapRole(current: Set<String>, tapped: String?): Set<String> =
     if (tapped == null || current == setOf(tapped)) emptySet() else setOf(tapped)
+
+/** Apagar seletivo: indicativos das estações cujos tipos foram marcados. */
+fun callsWithRoles(stations: Collection<Station>, roles: Set<String>): Set<String> =
+    if (roles.isEmpty()) emptySet() else stations.filter { it.role in roles }.mapTo(HashSet()) { it.call }

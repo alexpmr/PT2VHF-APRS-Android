@@ -182,6 +182,22 @@ internal class StationStore(context: Context) : SQLiteOpenHelper(context, "stati
         } finally { db.endTransaction() }
     }
 
+    /** Apagar seletivo: remove só as estações indicadas e os enlaces RF em que elas aparecem. */
+    fun deleteStations(calls: Collection<String>) {
+        if (calls.isEmpty()) return
+        val db = writableDatabase
+        db.beginTransaction()
+        try {
+            for (chunk in calls.chunked(400)) {
+                val marks = chunk.joinToString(",") { "?" }
+                val args = chunk.toTypedArray()
+                db.delete("stations", "call IN ($marks)", args)
+                db.delete("rf_links", "source IN ($marks) OR destination IN ($marks)", args + args)
+            }
+            db.setTransactionSuccessful()
+        } finally { db.endTransaction() }
+    }
+
     fun clearTrack() { writableDatabase.delete("own_track", null, null) }
 
     fun saveRfEvent(e: RfEvent) {

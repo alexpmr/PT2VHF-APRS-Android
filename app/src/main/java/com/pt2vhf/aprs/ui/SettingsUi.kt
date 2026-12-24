@@ -287,6 +287,7 @@ fun SettingsDialog(current: Settings, onDismiss: () -> Unit, onSave: (Settings) 
     var tab by remember { mutableStateOf(if (current.configured) SettingsTabMemory.last else SettingsTab.STATION) }
     var confirmEmptyFilter by remember { mutableStateOf(false) }
     var clearTarget by remember { mutableStateOf<Int?>(null) }
+    var selectiveClearOpen by remember { mutableStateOf(false) }
     var clearBusy by remember { mutableStateOf(false) }
     var clearResult by remember { mutableStateOf<String?>(null) }
     val clearScope = rememberCoroutineScope()
@@ -752,6 +753,12 @@ fun SettingsDialog(current: Settings, onDismiss: () -> Unit, onSave: (Settings) 
                     enabled = !clearBusy, modifier = Modifier.fillMaxWidth()) {
                     Text(UiText.text(R.string.clear_all_stations), color = Pal.orange)
                 }
+                OutlinedButton(onClick = { selectiveClearOpen = true; clearResult = null },
+                    enabled = !clearBusy, modifier = Modifier.fillMaxWidth()) {
+                    Text(UiText.text(R.string.selective_clear_button), color = Pal.orange)
+                }
+                if (selectiveClearOpen) SelectiveClearDialog(onDismiss = { selectiveClearOpen = false },
+                    onResult = { clearResult = it })
                 clearResult?.let { Text(it, color = Pal.muted, fontSize = 13.sp) }
 
                 // ----- Backup (#50) -----
