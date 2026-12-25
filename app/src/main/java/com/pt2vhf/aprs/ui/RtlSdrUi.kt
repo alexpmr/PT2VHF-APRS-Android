@@ -50,7 +50,7 @@ internal fun RtlSdrCard(settings: Settings, onChange: (Settings) -> Unit) {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
     val status by AprsRepository.status.collectAsState()
-    val country = remember(status.rtlCountry, status.lat, status.lon) { rtlSdrCountry(context, status) }
+    val country = remember(status.lat, status.lon) { rtlSdrCountry(context, status) }
     val autoKhz = AprsRegionFrequency.forCountry(country)
     val effectiveKhz = if (settings.rtlFreqKhz > 0) settings.rtlFreqKhz else autoKhz
     var freqText by remember(settings.rtlFreqKhz) {

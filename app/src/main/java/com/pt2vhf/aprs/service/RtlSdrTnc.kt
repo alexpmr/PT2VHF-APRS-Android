@@ -143,25 +143,15 @@ class RtlSdrTnc(
 
 /**
  * #116: país onde o usuário ESTÁ (não o do indicativo nem o do chip): primeiro a rede celular em uso, que acompanha
- * o roaming; depois o país da posição atual (Geocoder, guardado em [com.pt2vhf.aprs.data.LinkStatus.rtlCountry]
- * pelo serviço); por fim uma aproximação offline pela latitude/longitude.
+ * o roaming; sem rede, uma aproximação pela posição (latitude/longitude), calculada no aparelho, sem internet.
  */
 fun rtlSdrCountry(context: android.content.Context, status: com.pt2vhf.aprs.data.LinkStatus): String? {
     val tm = runCatching { context.getSystemService(android.telephony.TelephonyManager::class.java) }.getOrNull()
     return com.pt2vhf.aprs.core.AprsRegionFrequency.pickCountry(
         runCatching { tm?.networkCountryIso }.getOrNull(),
-        status.rtlCountry,
         com.pt2vhf.aprs.core.AprsRegionFrequency.countryAt(status.lat, status.lon),
     )
 }
-
-/** País da posição pelo Geocoder do aparelho (pode usar a rede; chamar fora da thread principal). */
-@Suppress("DEPRECATION")
-fun geocodeCountry(context: android.content.Context, lat: Double, lon: Double): String? = runCatching {
-    if (!android.location.Geocoder.isPresent()) return null
-    android.location.Geocoder(context, java.util.Locale.ROOT).getFromLocation(lat, lon, 1)
-        ?.firstOrNull()?.countryCode?.uppercase()?.takeIf { it.length == 2 }
-}.getOrNull()
 
 /** Frequência efetiva em kHz: a fixada pelo usuário ou a padrão do país onde ele está. */
 fun rtlSdrFrequencyKhz(context: android.content.Context, s: com.pt2vhf.aprs.data.Settings,

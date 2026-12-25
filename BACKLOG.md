@@ -253,7 +253,7 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
   cada lugar onde o usuário estiver usando, permitindo alterar para a qual for necessária." Depois: "a frequência
   deverá ser correspondente ao país onde ela está e não ao indicativo dela." (rede celular → posição; sem
   indicativo, chip ou idioma)
-- **Implementado em PR draft, sem versão** (ver CHANGELOG "Em desenvolvimento"). Falta teste com dongle real
+- **Na versão 1.8** (vc29, enviada à Play em 25/12/2026, "siga para play"). Falta teste com dongle real
   (R820T/R828D), no celular pelo app "SDR driver" e num `rtl_tcp` na rede. A frequência da Coreia do Sul (144,620)
   está a confirmar.
 

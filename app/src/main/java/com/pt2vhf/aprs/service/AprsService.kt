@@ -163,28 +163,14 @@ class AprsService : Service(), LocationListener {
     private var rtlCurrent: RtlSdrConfig? = null
     private var rtlRegionCheckedAt = 0L
 
-    /**
-     * #116: na frequência automática, descobre o país da posição atual (Geocoder, fora da thread principal) e
-     * ressintoniza se o usuário mudou de país. No máximo a cada 10 min, ou logo que surge a primeira posição.
-     */
-    private fun checkRtlRegion(force: Boolean = false) {
+    /** #116: na frequência automática, ressintoniza se o usuário mudou de país (checa no máximo a cada 10 min). */
+    private fun checkRtlRegion() {
         if (!rtlStarted || settings.tncType != "rtlsdr" || settings.rtlFreqKhz > 0) return
         val now = System.currentTimeMillis()
-        val st = AprsRepository.status.value
-        if (!force && now - rtlRegionCheckedAt < 600_000L && st.rtlCountry.isNotEmpty()) return
-        val lat = st.lat ?: return
-        val lon = st.lon ?: return
-        if (!force && st.rtlCountry.isEmpty() && now - rtlRegionCheckedAt < 60_000L) return
+        if (now - rtlRegionCheckedAt < 600_000L) return
         rtlRegionCheckedAt = now
-        Thread({
-            val country = geocodeCountry(this, lat, lon)
-            if (country != null) AprsRepository.updateStatus { it.copy(rtlCountry = country) }
-            handler.post {
-                if (!rtlStarted || settings.tncType != "rtlsdr") return@post
-                val cfg = rtlConfig(settings)
-                if (cfg != rtlCurrent) { if (rtlTnc.retune(cfg)) rtlCurrent = cfg else connectTnc() }
-            }
-        }, "rtl-region").apply { isDaemon = true; start() }
+        val cfg = rtlConfig(settings)
+        if (cfg != rtlCurrent) { if (rtlTnc.retune(cfg)) rtlCurrent = cfg else connectTnc() }
     }
     // #92 TNC KISS por Bluetooth LE
     private val bleTnc by lazy { BleTnc(this, onFrame = tncFrame, onState = tncState) }
@@ -523,10 +509,7 @@ class AprsService : Service(), LocationListener {
             "usb" -> { usbStarted = true; usbTnc.connect(settings.usbBaud) }
             "rtlsdr" -> {
                 val cfg = rtlConfig(settings)
-                if (cfg.host.isNotBlank()) {
-                    rtlStarted = true; rtlCurrent = cfg; rtlTnc.connect(cfg)
-                    if (AprsRepository.status.value.rtlCountry.isEmpty()) checkRtlRegion(force = true)
-                }
+                if (cfg.host.isNotBlank()) { rtlStarted = true; rtlCurrent = cfg; rtlTnc.connect(cfg) }
             }
             "ble" -> if (settings.bleAddress.isNotEmpty() &&
                 (Build.VERSION.SDK_INT < 31 || granted(Manifest.permission.BLUETOOTH_CONNECT))) {

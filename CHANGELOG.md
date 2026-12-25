@@ -1,6 +1,9 @@
 # Changelog
 
-## Em desenvolvimento (sem versão)
+## 1.8 — Google Play (25/12/2026)
+
+Versão 1.8 (versionCode 29), pedida pelo mantenedor ("siga para play", 25/12/2026). Sai por cima da 1.7.2, que
+estava em revisão, e leva junto a busca por lugar (#58.1).
 
 - **Escuta APRS com RTL-SDR (#116, pedido do mantenedor em 25/12/2026):** novo tipo de TNC "RTL-SDR" na tela
   Rádio, só recepção. O celular recebe as amostras I/Q de 8 bits e faz sozinho a demodulação FM e AFSK 1200 (filtros
@@ -8,7 +11,7 @@
   próprio celular por USB-OTG, aberto pelo app gratuito "SDR driver" (`marto.rtl_tcp_andro`, intent `iqsrc://`), ou
   servidor `rtl_tcp` na rede (Raspberry Pi perto da antena, por exemplo). **Frequência automática pelo país onde o
   usuário está, nunca pelo indicativo** (decisão do mantenedor): primeiro a rede celular em uso (acompanha o
-  roaming), depois o país da posição do GPS pelo Geocoder e, sem internet, uma aproximação pela latitude/longitude: 145,570 Brasil; 144,390 Américas do
+  roaming), depois o país da posição do GPS, calculado no próprio aparelho pela latitude/longitude (nada sai do celular): 145,570 Brasil; 144,390 Américas do
   Norte/Central e boa parte da Ásia; 144,930 Argentina/Uruguai; 144,800 Europa/África/Rússia; 145,175 Austrália;
   144,575 Nova Zelândia; 144,660 Japão; 144,640 China/Taiwan/Hong Kong; 145,525 Tailândia. Ressintoniza sozinho ao
   mudar de país. O usuário pode fixar qualquer frequência (chips ou campo livre), além de ganho e correção em ppm.
