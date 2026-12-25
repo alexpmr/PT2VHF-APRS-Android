@@ -142,20 +142,29 @@ class RtlSdrTnc(
 }
 
 /**
- * #116: país onde o usuário está, para a frequência APRS automática. Ordem: rede celular (acompanha o
- * roaming), chip, indicativo e, por último, o país do idioma do aparelho. Tudo local, sem internet.
+ * #116: país onde o usuário ESTÁ (não o do indicativo nem o do chip): primeiro a rede celular em uso, que acompanha
+ * o roaming; depois o país da posição atual (Geocoder, guardado em [com.pt2vhf.aprs.data.LinkStatus.rtlCountry]
+ * pelo serviço); por fim uma aproximação offline pela latitude/longitude.
  */
-fun rtlSdrCountry(context: android.content.Context, callsign: String): String? {
+fun rtlSdrCountry(context: android.content.Context, status: com.pt2vhf.aprs.data.LinkStatus): String? {
     val tm = runCatching { context.getSystemService(android.telephony.TelephonyManager::class.java) }.getOrNull()
     return com.pt2vhf.aprs.core.AprsRegionFrequency.pickCountry(
         runCatching { tm?.networkCountryIso }.getOrNull(),
-        runCatching { tm?.simCountryIso }.getOrNull(),
-        com.pt2vhf.aprs.core.callsignCountry(callsign),
-        java.util.Locale.getDefault().country,
+        status.rtlCountry,
+        com.pt2vhf.aprs.core.AprsRegionFrequency.countryAt(status.lat, status.lon),
     )
 }
 
-/** Frequência efetiva em kHz: a digitada pelo usuário ou a padrão do país. */
-fun rtlSdrFrequencyKhz(context: android.content.Context, s: com.pt2vhf.aprs.data.Settings): Int =
+/** País da posição pelo Geocoder do aparelho (pode usar a rede; chamar fora da thread principal). */
+@Suppress("DEPRECATION")
+fun geocodeCountry(context: android.content.Context, lat: Double, lon: Double): String? = runCatching {
+    if (!android.location.Geocoder.isPresent()) return null
+    android.location.Geocoder(context, java.util.Locale.ROOT).getFromLocation(lat, lon, 1)
+        ?.firstOrNull()?.countryCode?.uppercase()?.takeIf { it.length == 2 }
+}.getOrNull()
+
+/** Frequência efetiva em kHz: a fixada pelo usuário ou a padrão do país onde ele está. */
+fun rtlSdrFrequencyKhz(context: android.content.Context, s: com.pt2vhf.aprs.data.Settings,
+                       status: com.pt2vhf.aprs.data.LinkStatus): Int =
     if (s.rtlFreqKhz > 0) s.rtlFreqKhz
-    else com.pt2vhf.aprs.core.AprsRegionFrequency.forCountry(rtlSdrCountry(context, s.callsign))
+    else com.pt2vhf.aprs.core.AprsRegionFrequency.forCountry(rtlSdrCountry(context, status))

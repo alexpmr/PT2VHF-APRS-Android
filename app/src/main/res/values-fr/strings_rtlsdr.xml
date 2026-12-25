@@ -29,5 +29,5 @@
     <string name="rtl_apply">Appliquer</string>
     <string name="rtl_start">Démarrer RTL-SDR</string>
     <string name="rtl_reopen_driver">Rouvrir le pilote</string>
-    <string name="rtl_rx_only_note">Réception seule : balises, messages et ACK continuent de partir par Internet (APRS-IS). La fréquence suit le pays du réseau mobile ; sans réseau, elle utilise le pays de l\'indicatif puis la langue du téléphone.</string>
+    <string name="rtl_rx_only_note">Réception seule : balises, messages et ACK continuent de partir par Internet (APRS-IS). La fréquence automatique suit le pays où vous êtes maintenant : d\'abord le réseau mobile utilisé, puis la position GPS. Le pays de l\'indicatif n\'est pas utilisé.</string>
 </resources>

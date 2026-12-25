@@ -98,6 +98,8 @@ data class LinkStatus(
     /** #44: nível RMS da entrada de áudio (0..1) e transmissão AFSK em andamento. */
     val audioLevel: Double = 0.0,
     val audioTransmitting: Boolean = false,
+    /** #116: país da posição atual (Geocoder), para a frequência automática do RTL-SDR; "" = desconhecido. */
+    val rtlCountry: String = "",
     /** #93: adaptador de PTT (RTS/DTR/CAT) aberto, nome e último erro. */
     val pttReady: Boolean = false,
     val pttName: String = "",

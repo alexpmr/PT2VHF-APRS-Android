@@ -205,7 +205,28 @@ object AprsRegionFrequency {
     /** Frequência padrão (kHz) para o código ISO do país; Europa, África, Oriente Médio e Rússia: 144,800. */
     fun forCountry(iso: String?): Int = iso?.trim()?.uppercase()?.takeIf { it.length == 2 }?.let { byCountry[it] } ?: DEFAULT_KHZ
 
-    /** Primeiro país conhecido da lista (rede celular, SIM, indicativo, idioma do aparelho). */
+    /**
+     * País aproximado pela posição, sem internet (caixas grosseiras, só para quando não há rede celular nem
+     * Geocoder). Fica do lado da frequência: zonas de fronteira podem cair no vizinho. null = desconhecido.
+     */
+    fun countryAt(lat: Double?, lon: Double?): String? {
+        if (lat == null || lon == null || lat !in -90.0..90.0 || lon !in -180.0..180.0) return null
+        fun box(la1: Double, la2: Double, lo1: Double, lo2: Double) = lat in la1..la2 && lon in lo1..lo2
+        return when {
+            box(-48.0, -34.0, 165.0, 179.9) -> "NZ"
+            box(-44.0, -10.0, 112.0, 154.0) -> "AU"
+            box(24.0, 46.0, 128.0, 146.0) -> "JP"
+            box(-35.0, -30.0, -58.2, -53.0) -> "UY"
+            box(-56.0, -21.8, -73.5, -53.6) && !(lat > -27.0 && lon > -58.0) && lon > -69.5 -> "AR"
+            box(-34.0, 5.3, -74.0, -34.7) && !(lon < -57.5 && lat < -19.5) -> "BR"
+            box(-56.0, 13.0, -82.0, -34.0) -> "CL" // resto da América do Sul: 144,390
+            box(7.0, 84.0, -170.0, -50.0) -> "US"
+            box(-35.0, 72.0, -25.0, 60.0) -> "DE" // Europa, África e Oriente Médio: 144,800
+            else -> null
+        }
+    }
+
+    /** Primeiro país conhecido da lista (rede celular, posição). */
     fun pickCountry(vararg candidates: String?): String? =
         candidates.firstNotNullOfOrNull { c -> c?.trim()?.uppercase()?.takeIf { it.length == 2 && it.all(Char::isLetter) } }
 

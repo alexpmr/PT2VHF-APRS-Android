@@ -7,7 +7,8 @@
   e decimação 960 k → 192 k → 48 k, discriminador de fase, depois o mesmo modem AFSK do #44). Duas fontes: dongle no
   próprio celular por USB-OTG, aberto pelo app gratuito "SDR driver" (`marto.rtl_tcp_andro`, intent `iqsrc://`), ou
   servidor `rtl_tcp` na rede (Raspberry Pi perto da antena, por exemplo). **Frequência automática pelo país onde o
-  usuário está** (rede celular, depois chip, indicativo e idioma do aparelho): 145,570 Brasil; 144,390 Américas do
+  usuário está, nunca pelo indicativo** (decisão do mantenedor): primeiro a rede celular em uso (acompanha o
+  roaming), depois o país da posição do GPS pelo Geocoder e, sem internet, uma aproximação pela latitude/longitude: 145,570 Brasil; 144,390 Américas do
   Norte/Central e boa parte da Ásia; 144,930 Argentina/Uruguai; 144,800 Europa/África/Rússia; 145,175 Austrália;
   144,575 Nova Zelândia; 144,660 Japão; 144,640 China/Taiwan/Hong Kong; 145,525 Tailândia. Ressintoniza sozinho ao
   mudar de país. O usuário pode fixar qualquer frequência (chips ou campo livre), além de ganho e correção em ppm.

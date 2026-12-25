@@ -29,5 +29,5 @@
     <string name="rtl_apply">Apply</string>
     <string name="rtl_start">Start RTL-SDR</string>
     <string name="rtl_reopen_driver">Reopen driver</string>
-    <string name="rtl_rx_only_note">Receive only: beacons, messages and ACKs keep going over the Internet (APRS-IS). The frequency follows the country of the mobile network; outside the coverage it uses the callsign country and then the phone language.</string>
+    <string name="rtl_rx_only_note">Receive only: beacons, messages and ACKs keep going over the Internet (APRS-IS). The automatic frequency follows the country where you are now: first the mobile network in use, then your GPS position. The callsign country is not used.</string>
 </resources>

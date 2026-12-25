@@ -123,6 +123,26 @@ class SdrTest {
     }
 
     @Test
+    fun countryFromPositionWithoutInternet() {
+        assertEquals("BR", AprsRegionFrequency.countryAt(-15.8, -47.9))  // Brasília
+        assertEquals("BR", AprsRegionFrequency.countryAt(-23.55, -46.63)) // São Paulo
+        assertEquals("BR", AprsRegionFrequency.countryAt(-3.1, -60.0))   // Manaus
+        assertEquals("BR", AprsRegionFrequency.countryAt(-30.03, -51.2)) // Porto Alegre
+        assertEquals("AR", AprsRegionFrequency.countryAt(-34.6, -58.4))  // Buenos Aires
+        assertEquals("UY", AprsRegionFrequency.countryAt(-34.9, -56.2))  // Montevidéu
+        assertEquals("CL", AprsRegionFrequency.countryAt(-33.45, -70.65)) // Santiago
+        assertEquals("US", AprsRegionFrequency.countryAt(40.7, -74.0))
+        assertEquals("DE", AprsRegionFrequency.countryAt(48.2, 16.4))    // Viena: 144,800
+        assertEquals("AU", AprsRegionFrequency.countryAt(-33.9, 151.2))
+        assertEquals("NZ", AprsRegionFrequency.countryAt(-41.3, 174.8))
+        assertEquals("JP", AprsRegionFrequency.countryAt(35.7, 139.7))
+        assertNull(AprsRegionFrequency.countryAt(null, null))
+        // Rede celular vem antes da posição; o indicativo não entra.
+        assertEquals("PT", AprsRegionFrequency.pickCountry("pt", "BR"))
+        assertEquals(144_800, AprsRegionFrequency.forCountry(AprsRegionFrequency.pickCountry("", null, "DE")))
+    }
+
+    @Test
     fun parsesFrequencyText() {
         assertEquals(145_570, AprsRegionFrequency.parseKhz("145.570"))
         assertEquals(144_390, AprsRegionFrequency.parseKhz("144,39"))

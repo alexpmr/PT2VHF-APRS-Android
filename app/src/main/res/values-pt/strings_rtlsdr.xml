@@ -29,5 +29,5 @@
     <string name="rtl_apply">Aplicar</string>
     <string name="rtl_start">Iniciar RTL-SDR</string>
     <string name="rtl_reopen_driver">Reabrir driver</string>
-    <string name="rtl_rx_only_note">Só recepção: beacons, mensagens e ACKs continuam saindo pela Internet (APRS-IS). A frequência segue o país da rede celular; sem rede, usa o país do indicativo e depois o idioma do aparelho.</string>
+    <string name="rtl_rx_only_note">Só recepção: beacons, mensagens e ACKs continuam saindo pela Internet (APRS-IS). A frequência automática segue o país onde você está agora: primeiro a rede celular em uso, depois a posição do GPS. O país do indicativo não é usado.</string>
 </resources>
