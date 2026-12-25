@@ -257,6 +257,14 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
   (R820T/R828D), no celular pelo app "SDR driver" e num `rtl_tcp` na rede. A frequência da Coreia do Sul (144,620)
   está a confirmar.
 
+
+### #117 Data do build ao lado da versão — 25/12/2026
+
+- Pedido do mantenedor: "em todas as versões, adicione a data da versão entre parênteses, fonte menor, do dia em
+  que foi gerada esta versão."
+- Android: `BuildConfig.BUILD_DATE` (dia do build, horário de Brasília) em Sobre e em "Versão instalada", formato
+  curto do idioma. iOS: chave `PT2VHFBuildDate` gravada no Info.plist pelo build, em Ajustes → Sobre.
+- Implementado no PR #40 depois da 1.8 (entra na próxima versão; a 1.8 enviada à Play não tem).
 ### Anytone 890 confirmado em modo TNC: incluir na lista de rádios compatíveis e documentar as condições — 23/12/2026
 - **Relato:** Rege (Matthew Billings, KF7TBM), por e-mail em 22/12/2026. Confirmou que o app funciona com o Anytone 890, firmware 1.05, usando o modo TNC do rádio. Segundo ele, o rádio precisa estar com GPS travado (satellite lock) e o sufixo numérico do indicativo (SSID) tem de ser o mesmo no rádio e no app. Não informou versão do app, versão do Android nem o tipo de conexão (pedidos na resposta de 22/12, caso volte a escrever).
 - **Causa provável:** não é erro. O Anytone 890 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). As duas condições (GPS travado e mesmo SSID) parecem exigências do firmware do rádio para transmitir em modo TNC, mas isso não foi verificado; quem não souber delas pode achar que o app não funciona.
