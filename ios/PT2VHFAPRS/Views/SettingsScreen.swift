@@ -106,7 +106,9 @@ struct SettingsForm: View {
             }
 
             Section("Sobre") {
-                LabeledContent("Versão", value: AppModel.version)
+                LabeledContent("Versão") {
+                    Text(AppModel.version) + Text(AppModel.buildDate.isEmpty ? "" : " (\(AppModel.buildDate))").font(.caption)
+                }
                 Link("www.PT2VHF.com", destination: URL(string: "https://www.pt2vhf.com/aprs-android")!)
                 LabeledContent("Colaboradores", value: "PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PY4XV, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED, PY2ZOT")
                 Text("Gratuito, sem anúncios. Mesmo protocolo e TOCALL (APZVHF) do app Android.")

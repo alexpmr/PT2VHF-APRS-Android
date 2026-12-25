@@ -42,6 +42,20 @@ final class AppModel: ObservableObject {
     private let defaults = UserDefaults.standard
 
     static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+    /// Dia em que a versão foi gerada (chave gravada no build), no formato curto do idioma; vazio se ausente.
+    static let buildDate: String = {
+        guard let iso = Bundle.main.infoDictionary?["PT2VHFBuildDate"] as? String else { return "" }
+        let parser = DateFormatter()
+        parser.locale = Locale(identifier: "en_US_POSIX")
+        parser.timeZone = TimeZone(identifier: "UTC")
+        parser.dateFormat = "yyyy-MM-dd"
+        guard let date = parser.date(from: iso) else { return "" }
+        let out = DateFormatter()
+        out.timeZone = TimeZone(identifier: "UTC")
+        out.dateStyle = .short
+        out.timeStyle = .none
+        return out.string(from: date)
+    }()
 
     init() {
         let d = UserDefaults.standard

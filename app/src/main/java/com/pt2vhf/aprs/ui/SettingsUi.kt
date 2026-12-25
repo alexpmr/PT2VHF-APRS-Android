@@ -780,7 +780,7 @@ fun SettingsDialog(current: Settings, onDismiss: () -> Unit, onSave: (Settings) 
                 // ----- Sobre (#79; antes no fim da aba Sistema, #38) -----
                 SectionTitle(UiText.text(R.string.about_section))
                 Text(UiText.text(R.string.app_name), fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                Text(UiText.text(R.string.about_version, BuildConfig.VERSION_NAME), fontSize = 14.sp)
+                VersionText(UiText.text(R.string.about_version, BuildConfig.VERSION_NAME), fontSize = 14.sp)
                 UpdateStatusSection()
                 OutlinedButton(onClick = { sendLog(context, build(force = true) ?: current) }) { Text(UiText.text(R.string.send_log)) }
                 Text(UiText.text(R.string.about_site), color = Pal.muted, fontSize = 12.sp)

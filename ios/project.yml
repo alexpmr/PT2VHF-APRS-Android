@@ -22,6 +22,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.pt2vhf.aprs
         PRODUCT_NAME: PT2VHFAPRS
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
@@ -33,6 +34,14 @@ targets:
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "A posição é usada para mostrar estações próximas e enviar o seu beacon APRS."
         INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription: "Com o rastreador ligado, a posição continua sendo enviada em segundo plano."
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: "O Bluetooth conecta o app ao TNC KISS (BLE) do seu rádio."
+    postBuildScripts:
+      - name: Data do build
+        basedOnDependencyAnalysis: false
+        script: |
+          # Dia em que esta versão foi gerada (horário de Brasília), mostrado ao lado da versão no app.
+          PLIST="${TARGET_BUILD_DIR}/${INFOPLIST_PATH}"
+          DATA=$(TZ=America/Sao_Paulo date +%Y-%m-%d)
+          /usr/libexec/PlistBuddy -c "Set :PT2VHFBuildDate $DATA" "$PLIST" 2>/dev/null || /usr/libexec/PlistBuddy -c "Add :PT2VHFBuildDate string $DATA" "$PLIST"
     info:
       path: PT2VHFAPRS/Info.plist
       properties:

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #116 escuta APRS com RTL-SDR -->
+<resources>
+    <string name="err_rtl_driver">El driver del RTL-SDR no está en ejecución. Toque Iniciar RTL-SDR.</string>
+    <string name="err_rtl_not_rtl_tcp">El servidor no respondió como rtl_tcp.</string>
+    <string name="err_rtl_closed">Conexión con el RTL-SDR cerrada.</string>
+    <string name="rtl_driver_failed">El driver SDR no pudo abrir el dongle. Revise el cable USB-OTG y permita el acceso.</string>
+    <string name="rtl_driver_missing">Driver SDR no instalado. Instale la app gratuita \"SDR driver\" para usar el dongle en el teléfono.</string>
+    <string name="rtl_card">RTL-SDR (solo recepción)</string>
+    <string name="rtl_hint">Escuche la red APRS con un dongle RTL-SDR. El propio teléfono demodula FM y AFSK 1200, sin radio ni TNC. Los paquetes van al mapa, al registro y, si está activo, al iGate RF→Internet.</string>
+    <string name="rtl_listening">Escuchando en %1$s MHz</string>
+    <string name="rtl_source">Fuente de la señal</string>
+    <string name="rtl_source_driver">Dongle en este teléfono (USB-OTG)</string>
+    <string name="rtl_source_network">Servidor rtl_tcp en la red</string>
+    <string name="rtl_network_hint">Dirección y puerto de un servidor rtl_tcp (por ejemplo una Raspberry Pi con el dongle cerca de la antena).</string>
+    <string name="rtl_driver_hint">Conecte el dongle con un adaptador USB-OTG. La app gratuita \"SDR driver\" abre el dongle y entrega las muestras a esta app.</string>
+    <string name="rtl_install_driver">Instalar \"SDR driver\"</string>
+    <string name="rtl_frequency">Frecuencia</string>
+    <string name="rtl_freq_manual">Frecuencia fija: %1$s MHz</string>
+    <string name="rtl_freq_auto">Automática: %1$s MHz, estándar de %2$s</string>
+    <string name="rtl_country_unknown">su país</string>
+    <string name="rtl_freq_auto_chip">Automática</string>
+    <string name="rtl_freq_custom">Otra frecuencia (MHz)</string>
+    <string name="rtl_freq_custom_hint">Vacío = automática por país. Ej.: 144.930</string>
+    <string name="rtl_gain_auto">Ganancia: automática</string>
+    <string name="rtl_gain_db">Ganancia: %1$s dB</string>
+    <string name="rtl_ppm">Corrección de frecuencia (ppm)</string>
+    <string name="rtl_ppm_hint">Error del cristal del dongle; suele estar entre -60 y 60. 0 si no lo sabe.</string>
+    <string name="rtl_apply">Aplicar</string>
+    <string name="rtl_start">Iniciar RTL-SDR</string>
+    <string name="rtl_reopen_driver">Reabrir driver</string>
+    <string name="rtl_rx_only_note">Solo recepción: balizas, mensajes y ACK siguen saliendo por Internet (APRS-IS). La frecuencia automática sigue el país donde usted está ahora: primero la red móvil en uso, luego la posición del GPS. No se usa el país del indicativo.</string>
+</resources>

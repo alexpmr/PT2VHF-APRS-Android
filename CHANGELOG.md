@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.8.1 — Google Play (25/12/2026)
+
+Versão 1.8.1 (versionCode 30), pedida pelo mantenedor ("gera nova versão android", 25/12/2026). Sai por cima da
+1.8, que estava em revisão, e leva junto o RTL-SDR (#116) e a busca por lugar (#58.1).
+
+- **Data da versão ao lado do número (#117, pedido do mantenedor em 25/12/2026):** em Sobre e em "Versão
+  instalada" aparece, entre parênteses e em fonte menor, o dia em que a versão foi gerada (horário de Brasília), no
+  formato curto do idioma, por exemplo "Versão 1.8.1 (25/12/2026)". No iOS, em Ajustes → Sobre.
+
+## 1.8 — Google Play (25/12/2026)
+
+Versão 1.8 (versionCode 29), pedida pelo mantenedor ("siga para play", 25/12/2026). Sai por cima da 1.7.2, que
+estava em revisão, e leva junto a busca por lugar (#58.1).
+
+- **Escuta APRS com RTL-SDR (#116, pedido do mantenedor em 25/12/2026):** novo tipo de TNC "RTL-SDR" na tela
+  Rádio, só recepção. O celular recebe as amostras I/Q de 8 bits e faz sozinho a demodulação FM e AFSK 1200 (filtros
+  e decimação 960 k → 192 k → 48 k, discriminador de fase, depois o mesmo modem AFSK do #44). Duas fontes: dongle no
+  próprio celular por USB-OTG, aberto pelo app gratuito "SDR driver" (`marto.rtl_tcp_andro`, intent `iqsrc://`), ou
+  servidor `rtl_tcp` na rede (Raspberry Pi perto da antena, por exemplo). **Frequência automática pelo país onde o
+  usuário está, nunca pelo indicativo** (decisão do mantenedor): primeiro a rede celular em uso (acompanha o
+  roaming), depois o país da posição do GPS, calculado no próprio aparelho pela latitude/longitude (nada sai do celular): 145,570 Brasil; 144,390 Américas do
+  Norte/Central e boa parte da Ásia; 144,930 Argentina/Uruguai; 144,800 Europa/África/Rússia; 145,175 Austrália;
+  144,575 Nova Zelândia; 144,660 Japão; 144,640 China/Taiwan/Hong Kong; 145,525 Tailândia. Ressintoniza sozinho ao
+  mudar de país. O usuário pode fixar qualquer frequência (chips ou campo livre), além de ganho e correção em ppm.
+  Pacotes entram no mapa, log e iGate RF→Internet; beacons e mensagens seguem pela Internet. 5 idiomas.
+  **Não testado com dongle real** (só testes de unidade com I/Q sintético, ruído, erro de cristal e canal vizinho).
+
 ## 1.7.2 — Google Play (25/12/2026)
 
 Versão 1.7.2 (versionCode 28), pedida pelo mantenedor ("então envie!", 25/12/2026). Sai por cima da 1.7.1.

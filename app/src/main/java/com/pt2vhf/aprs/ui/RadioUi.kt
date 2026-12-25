@@ -120,6 +120,7 @@ fun RadioScreen(settings: Settings, onSettingsChanged: (Settings) -> Unit) {
                 "tcp" -> "KISS TCP"
                 "audio" -> UiText.text(R.string.tnc_audio)
                 "usb" -> UiText.text(R.string.tnc_usb)
+                "rtlsdr" -> "RTL-SDR"
                 "ble" -> "KISS " + UiText.text(R.string.tnc_ble)
                 else -> "KISS Bluetooth"
             }
@@ -134,6 +135,7 @@ fun RadioScreen(settings: Settings, onSettingsChanged: (Settings) -> Unit) {
                     if (settings.tncType != "audio") { saveTnc("audio"); if (!micGranted) micLauncher.launch(Manifest.permission.RECORD_AUDIO) }
                 }
                 OutlinedChoice(UiText.text(R.string.tnc_usb), settings.tncType == "usb") { if (settings.tncType != "usb") saveTnc("usb") }
+                OutlinedChoice("RTL-SDR", settings.tncType == "rtlsdr") { if (settings.tncType != "rtlsdr") saveTnc("rtlsdr") }
             }
             if (status.tncConnected) OutlinedButton(onClick = { AprsService.send(context, AprsService.ACTION_BT_DISCONNECT) }) {
                 Text(UiText.text(R.string.disconnect))
@@ -144,6 +146,7 @@ fun RadioScreen(settings: Settings, onSettingsChanged: (Settings) -> Unit) {
             PttCard(settings, ::change)
         }
         else if (settings.tncType == "usb") UsbTncCard(settings, ::change)
+        else if (settings.tncType == "rtlsdr") RtlSdrCard(settings, ::change)
         else if (settings.tncType == "ble") BleTncCard(settings)
         else if (settings.tncType == "tcp") SectionCard("KISS TCP") {
             Text(UiText.text(R.string.kiss_tcp_hint), color = Pal.muted, fontSize = 12.sp)

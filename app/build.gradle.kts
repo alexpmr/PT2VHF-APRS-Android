@@ -1,3 +1,6 @@
+import java.time.LocalDate
+import java.time.ZoneId
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -6,8 +9,10 @@ plugins {
 
 // Versão única do app; o site (updates.json) e o aviso de atualização usam este valor.
 // Release solicitada pelo mantenedor. versionCode > v0.1.0 para atualização sem perda de dados.
-val appVersionName = "1.7.2"
-val appVersionCode = 28
+val appVersionName = "1.8.1"
+val appVersionCode = 30
+// Dia em que esta versão foi gerada (horário de Brasília), mostrado ao lado da versão no app.
+val appBuildDate: String = LocalDate.now(ZoneId.of("America/Sao_Paulo")).toString()
 
 // Canal Google Play: `./gradlew bundleRelease -Pplay=true`. A Play proíbe que o app se atualize fora da loja,
 // então nesse build o aviso de nova versão do site (#39) fica desligado. Sem a propriedade = APK do site.
@@ -27,6 +32,7 @@ android {
         targetSdk = 36  // exigência da Google Play desde 31/08/2026
         versionCode = appVersionCode
         versionName = appVersionName
+        buildConfigField("String", "BUILD_DATE", "\"$appBuildDate\"")
         buildConfigField("boolean", "SELF_UPDATE", (!playBuild).toString())
         buildConfigField("boolean", "SUPPORT_SCREEN", (!playBuild).toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
