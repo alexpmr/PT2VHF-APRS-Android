@@ -6,8 +6,8 @@ plugins {
 
 // Versão única do app; o site (updates.json) e o aviso de atualização usam este valor.
 // Release solicitada pelo mantenedor. versionCode > v0.1.0 para atualização sem perda de dados.
-val appVersionName = "1.7.1"
-val appVersionCode = 27
+val appVersionName = "1.7.2"
+val appVersionCode = 28
 
 // Canal Google Play: `./gradlew bundleRelease -Pplay=true`. A Play proíbe que o app se atualize fora da loja,
 // então nesse build o aviso de nova versão do site (#39) fica desligado. Sem a propriedade = APK do site.

@@ -1,6 +1,8 @@
 # Changelog
 
-## Próxima versão (não lançada)
+## 1.7.2 — Google Play (25/12/2026)
+
+Versão 1.7.2 (versionCode 28), pedida pelo mantenedor ("então envie!", 25/12/2026). Sai por cima da 1.7.1.
 
 - **Busca por indicativo ou lugar no mapa (#58.1, decisão do mantenedor em 24/12/2026):** botão ⌕ no topo do mapa
   abre um painel com um campo só. O indicativo é procurado nas estações já guardadas no aparelho (prefixo, sem

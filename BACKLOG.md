@@ -7,8 +7,8 @@ Itens registrados para as próximas versões. Não implementar até o pedido de 
 - **v1.7** (24/12/2026, versionCode 26, mantenedor: "implemente tudo pendente no backlog" / "implemente, gere o aab e atualize o site"): #114 tracklog em
   trechos, filtro com `b/` do próprio indicativo e aviso de "sem posição" no mapa (PY2TED), Anytone 890 e HTs sem TNC
   no README (KF7TBM, PY2ZOT). Ficam: #58.1 busca por lugar (decisão), TOCALL (lojas), HA2 (teste do Gerardo).
-- **Próxima versão (24/12/2026, mantenedor escolheu "Implementar com OpenStreetMap"):** #58.1 busca por indicativo
-  ou lugar no mapa, em PR. Ficam: TOCALL (APVHF? ainda sem registro no aprs-deviceid), HA2 (teste do Gerardo),
+- **v1.7.2** (25/12/2026, versionCode 28, mantenedor: "então envie!"): #58.1 busca por indicativo ou lugar no mapa
+  (Nominatim do OpenStreetMap). **Não testado em aparelho.** Ficam: TOCALL (APVHF? ainda sem registro no aprs-deviceid), HA2 (teste do Gerardo),
   re-assinar `support.json` antes de 02/03/2027.
 
 - **v1.6** (22/12/2026, versionCode 24, pedida pelo mantenedor: "Implemente tudo pendente da versão android e suba o
