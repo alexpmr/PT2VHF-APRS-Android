@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.pt2vhf.aprs.data.INTERRUPTED_STATUS
 import com.pt2vhf.aprs.data.InternalText as T
 import com.pt2vhf.aprs.service.AudioTnc
+import com.pt2vhf.aprs.service.RtlSdrTnc
 import com.pt2vhf.aprs.service.UsbSerialTnc as UsbTnc
 
 /** Recurso de texto + argumentos, resolvido por [UiText]. */
@@ -82,6 +83,9 @@ object UiTextKeys {
         raw == UsbTnc.ERR_UNSUPPORTED -> TextRes(R.string.err_usb_unsupported)
         raw == UsbTnc.ERR_OPEN -> TextRes(R.string.err_usb_open)
         raw == UsbTnc.ERR_DETACHED -> TextRes(R.string.err_usb_detached)
+        raw == RtlSdrTnc.ERR_DRIVER -> TextRes(R.string.err_rtl_driver)
+        raw == RtlSdrTnc.ERR_NOT_RTL_TCP -> TextRes(R.string.err_rtl_not_rtl_tcp)
+        raw == RtlSdrTnc.ERR_CLOSED -> TextRes(R.string.err_rtl_closed)
         else -> null
     }
 }

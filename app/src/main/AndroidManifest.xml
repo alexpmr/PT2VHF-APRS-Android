@@ -33,6 +33,15 @@
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
 
+    <!-- #116: achar o app "SDR driver" (RTL-SDR por USB-OTG) e o intent iqsrc:// que ele atende -->
+    <queries>
+        <package android:name="marto.rtl_tcp_andro" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="iqsrc" />
+        </intent>
+    </queries>
+
     <application
         android:name=".Pt2vhfApplication"
         android:localeConfig="@xml/locales_config"

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #116 escuta APRS com RTL-SDR -->
+<resources>
+    <string name="err_rtl_driver">Il driver RTL-SDR non è in esecuzione. Tocca Avvia RTL-SDR.</string>
+    <string name="err_rtl_not_rtl_tcp">Il server non ha risposto come rtl_tcp.</string>
+    <string name="err_rtl_closed">Connessione RTL-SDR chiusa.</string>
+    <string name="rtl_driver_failed">Il driver SDR non è riuscito ad aprire la chiavetta. Controlla il cavo USB-OTG e consenti l\'accesso.</string>
+    <string name="rtl_driver_missing">Driver SDR non installato. Installa l\'app gratuita \"SDR driver\" per usare la chiavetta sul telefono.</string>
+    <string name="rtl_card">RTL-SDR (solo ricezione)</string>
+    <string name="rtl_hint">Ascolta la rete APRS con una chiavetta RTL-SDR. Il telefono demodula da solo FM e AFSK 1200, senza radio né TNC. I pacchetti vanno sulla mappa, nel registro e, se attivo, all\'iGate RF→Internet.</string>
+    <string name="rtl_listening">In ascolto su %1$s MHz</string>
+    <string name="rtl_source">Sorgente del segnale</string>
+    <string name="rtl_source_driver">Chiavetta su questo telefono (USB-OTG)</string>
+    <string name="rtl_source_network">Server rtl_tcp in rete</string>
+    <string name="rtl_network_hint">Indirizzo e porta di un server rtl_tcp (ad esempio un Raspberry Pi con la chiavetta vicino all\'antenna).</string>
+    <string name="rtl_driver_hint">Collega la chiavetta con un adattatore USB-OTG. L\'app gratuita \"SDR driver\" apre la chiavetta e passa i campioni a questa app.</string>
+    <string name="rtl_install_driver">Installa \"SDR driver\"</string>
+    <string name="rtl_frequency">Frequenza</string>
+    <string name="rtl_freq_manual">Frequenza fissa: %1$s MHz</string>
+    <string name="rtl_freq_auto">Automatica: %1$s MHz, standard per %2$s</string>
+    <string name="rtl_country_unknown">il tuo paese</string>
+    <string name="rtl_freq_auto_chip">Automatica</string>
+    <string name="rtl_freq_custom">Altra frequenza (MHz)</string>
+    <string name="rtl_freq_custom_hint">Vuoto = automatica in base al paese. Es.: 144.800</string>
+    <string name="rtl_gain_auto">Guadagno: automatico</string>
+    <string name="rtl_gain_db">Guadagno: %1$s dB</string>
+    <string name="rtl_ppm">Correzione di frequenza (ppm)</string>
+    <string name="rtl_ppm_hint">Errore del quarzo della chiavetta; di solito tra -60 e 60. 0 se non lo sai.</string>
+    <string name="rtl_apply">Applica</string>
+    <string name="rtl_start">Avvia RTL-SDR</string>
+    <string name="rtl_reopen_driver">Riapri driver</string>
+    <string name="rtl_rx_only_note">Solo ricezione: beacon, messaggi e ACK continuano a uscire via Internet (APRS-IS). La frequenza segue il paese della rete mobile; senza rete usa il paese del nominativo e poi la lingua del telefono.</string>
+</resources>

@@ -247,6 +247,14 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 
 ## Pendentes
 
+### #116 Escutar a rede APRS com RTL-SDR, na frequência padrão do lugar — 25/12/2026
+
+- Pedido do mantenedor: "implemente conexão com rtl sdr para poder escutar a rede aprs. use as frequências padrão de
+  cada lugar onde o usuário estiver usando, permitindo alterar para a qual for necessária."
+- **Implementado em PR draft, sem versão** (ver CHANGELOG "Em desenvolvimento"). Falta teste com dongle real
+  (R820T/R828D), no celular pelo app "SDR driver" e num `rtl_tcp` na rede. A frequência da Coreia do Sul (144,620)
+  está a confirmar.
+
 ### Anytone 890 confirmado em modo TNC: incluir na lista de rádios compatíveis e documentar as condições — 23/12/2026
 - **Relato:** Rege (Matthew Billings, KF7TBM), por e-mail em 22/12/2026. Confirmou que o app funciona com o Anytone 890, firmware 1.05, usando o modo TNC do rádio. Segundo ele, o rádio precisa estar com GPS travado (satellite lock) e o sufixo numérico do indicativo (SSID) tem de ser o mesmo no rádio e no app. Não informou versão do app, versão do Android nem o tipo de conexão (pedidos na resposta de 22/12, caso volte a escrever).
 - **Causa provável:** não é erro. O Anytone 890 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). As duas condições (GPS travado e mesmo SSID) parecem exigências do firmware do rádio para transmitir em modo TNC, mas isso não foi verificado; quem não souber delas pode achar que o app não funciona.

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #116 escuta APRS com RTL-SDR -->
+<resources>
+    <string name="err_rtl_driver">Le pilote RTL-SDR ne tourne pas. Touchez Démarrer RTL-SDR.</string>
+    <string name="err_rtl_not_rtl_tcp">Le serveur n\'a pas répondu comme rtl_tcp.</string>
+    <string name="err_rtl_closed">Connexion RTL-SDR fermée.</string>
+    <string name="rtl_driver_failed">Le pilote SDR n\'a pas pu ouvrir la clé. Vérifiez le câble USB-OTG et autorisez l\'accès.</string>
+    <string name="rtl_driver_missing">Pilote SDR non installé. Installez l\'app gratuite \"SDR driver\" pour utiliser la clé sur le téléphone.</string>
+    <string name="rtl_card">RTL-SDR (réception seule)</string>
+    <string name="rtl_hint">Écoutez le réseau APRS avec une clé RTL-SDR. Le téléphone démodule lui-même la FM et l\'AFSK 1200, sans radio ni TNC. Les paquets vont sur la carte, dans le journal et, si activé, vers l\'iGate RF→Internet.</string>
+    <string name="rtl_listening">Écoute sur %1$s MHz</string>
+    <string name="rtl_source">Source du signal</string>
+    <string name="rtl_source_driver">Clé sur ce téléphone (USB-OTG)</string>
+    <string name="rtl_source_network">Serveur rtl_tcp sur le réseau</string>
+    <string name="rtl_network_hint">Adresse et port d\'un serveur rtl_tcp (par exemple un Raspberry Pi avec la clé près de l\'antenne).</string>
+    <string name="rtl_driver_hint">Branchez la clé avec un adaptateur USB-OTG. L\'app gratuite \"SDR driver\" ouvre la clé et transmet les échantillons à cette app.</string>
+    <string name="rtl_install_driver">Installer \"SDR driver\"</string>
+    <string name="rtl_frequency">Fréquence</string>
+    <string name="rtl_freq_manual">Fréquence fixe : %1$s MHz</string>
+    <string name="rtl_freq_auto">Automatique : %1$s MHz, standard pour %2$s</string>
+    <string name="rtl_country_unknown">votre pays</string>
+    <string name="rtl_freq_auto_chip">Automatique</string>
+    <string name="rtl_freq_custom">Autre fréquence (MHz)</string>
+    <string name="rtl_freq_custom_hint">Vide = automatique selon le pays. Ex. : 144.800</string>
+    <string name="rtl_gain_auto">Gain : automatique</string>
+    <string name="rtl_gain_db">Gain : %1$s dB</string>
+    <string name="rtl_ppm">Correction de fréquence (ppm)</string>
+    <string name="rtl_ppm_hint">Erreur du quartz de la clé ; en général entre -60 et 60. 0 si vous ne savez pas.</string>
+    <string name="rtl_apply">Appliquer</string>
+    <string name="rtl_start">Démarrer RTL-SDR</string>
+    <string name="rtl_reopen_driver">Rouvrir le pilote</string>
+    <string name="rtl_rx_only_note">Réception seule : balises, messages et ACK continuent de partir par Internet (APRS-IS). La fréquence suit le pays du réseau mobile ; sans réseau, elle utilise le pays de l\'indicatif puis la langue du téléphone.</string>
+</resources>

@@ -153,6 +153,25 @@ class AprsService : Service(), LocationListener {
         })
     }
     private val usbTnc by lazy { UsbSerialTnc(this, onFrame = tncFrame, onState = tncState) }
+    // #116 escuta por RTL-SDR (só recepção, não entra no envio por RF)
+    private val rtlTnc by lazy {
+        RtlSdrTnc(onFrame = tncFrame, onState = tncState, onLevel = { level ->
+            AprsRepository.updateStatus { it.copy(audioLevel = level, audioTransmitting = false) }
+        })
+    }
+    private var rtlStarted = false
+    private var rtlCurrent: RtlSdrConfig? = null
+    private var rtlRegionCheckedAt = 0L
+
+    /** #116: na frequência automática, ressintoniza se o usuário mudou de país (checa a cada 10 min). */
+    private fun checkRtlRegion() {
+        if (!rtlStarted || settings.tncType != "rtlsdr" || settings.rtlFreqKhz > 0) return
+        val now = System.currentTimeMillis()
+        if (now - rtlRegionCheckedAt < 600_000L) return
+        rtlRegionCheckedAt = now
+        val cfg = rtlConfig(settings)
+        if (cfg != rtlCurrent) { if (rtlTnc.retune(cfg)) rtlCurrent = cfg else connectTnc() }
+    }
     // #92 TNC KISS por Bluetooth LE
     private val bleTnc by lazy { BleTnc(this, onFrame = tncFrame, onState = tncState) }
     // #93 PTT do modem AFSK por RTS/DTR ou CAT, numa porta USB-serial própria (não lê KISS)
@@ -178,6 +197,10 @@ class AprsService : Service(), LocationListener {
         tcpTnc.connected -> tcpTnc.send(line)
         else -> tnc.send(line)
     }
+    private fun rtlConfig(s: Settings) = RtlSdrConfig(
+        host = if (s.rtlSource == "network") s.rtlHost.trim() else RtlSdrTnc.DRIVER_HOST,
+        port = if (s.rtlSource == "network") s.rtlPort else RtlSdrTnc.DRIVER_PORT,
+        frequencyHz = rtlSdrFrequencyKhz(this, s) * 1000L, gainTenthsDb = s.rtlGain, ppm = s.rtlPpm)
     private fun audioConfig(s: Settings) = AudioConfig(s.audioInput, s.audioOutput, s.audioVolume, s.audioTxDelayMs,
         s.audioVoxLeadMs, s.audioHighQuality, s.pttMode, s.pttBaud, s.catProtocol, s.civAddress)
     private fun disconnectAllTnc() {
@@ -187,6 +210,7 @@ class AprsService : Service(), LocationListener {
         if (usbStarted) { usbTnc.disconnect(); usbStarted = false }
         if (bleStarted) { bleTnc.disconnect(); bleStarted = false }
         if (pttStarted) { pttPort.disconnect(); pttStarted = false }
+        if (rtlStarted) { rtlTnc.disconnect(); rtlStarted = false }
         AprsRepository.updateStatus { it.copy(tncConnected = false, tncName = "", audioLevel = 0.0, audioTransmitting = false,
             pttReady = false, pttName = "", pttError = "") }
     }
@@ -238,17 +262,25 @@ class AprsService : Service(), LocationListener {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_RELOAD -> {
-                val previousTnc = listOf(settings.tncType, settings.tncHost, settings.tncPort, audioConfig(settings), settings.usbBaud)
+                val previousTnc = listOf(settings.tncType, settings.tncHost, settings.tncPort, audioConfig(settings), settings.usbBaud,
+                    rtlConfig(settings))
                 val previousLocation = listOf(settings.positionSource, settings.manualLat, settings.manualLon,
                     settings.gpsPrecision, settings.useNetworkLocation, settings.batterySaver, settings.batteryAutoPercent)
                 settings = Settings.load(this)
                 AprsRepository.retentionPolicy = settings.retention
                 // Audio needs the microphone foreground-service type; refresh types while the UI is visible.
                 startForegroundCompat()
-                if (previousTnc != listOf(settings.tncType, settings.tncHost, settings.tncPort, audioConfig(settings), settings.usbBaud) &&
+                val rtlNow = rtlConfig(settings)
+                val rtlOld = previousTnc.last() as RtlSdrConfig
+                if (settings.tncType == "rtlsdr" && previousTnc[0] == "rtlsdr" && rtlStarted &&
+                    rtlNow.host == rtlOld.host && rtlNow.port == rtlOld.port && rtlNow != rtlOld && rtlTnc.retune(rtlNow))
+                    rtlCurrent = rtlNow
+                else if (previousTnc != listOf(settings.tncType, settings.tncHost, settings.tncPort, audioConfig(settings), settings.usbBaud,
+                        rtlNow) &&
                     !Settings.flag(this, "tnc_manual_pause")) connectTnc()
                 else if (!tncConnected() && !Settings.flag(this, "tnc_manual_pause") &&
-                    (settings.tncType == "audio" || settings.tncType == "usb" || settings.tncType == "ble")) connectTnc()
+                    (settings.tncType == "audio" || settings.tncType == "usb" || settings.tncType == "ble" ||
+                        (settings.tncType == "rtlsdr" && !rtlStarted))) connectTnc()
                 if (previousLocation != listOf(settings.positionSource, settings.manualLat, settings.manualLon,
                         settings.gpsPrecision, settings.useNetworkLocation, settings.batterySaver, settings.batteryAutoPercent)) {
                     applyManualPosition()
@@ -398,6 +430,7 @@ class AprsService : Service(), LocationListener {
         if (usbStarted) usbTnc.release()
         if (bleStarted) bleTnc.disconnect()
         if (pttStarted) pttPort.release()
+        if (rtlStarted) rtlTnc.disconnect()
         screenReceiver?.let { runCatching { unregisterReceiver(it) } }
         running = false
         runCatching { (getSystemService(LOCATION_SERVICE) as LocationManager).removeUpdates(this) }
@@ -474,6 +507,10 @@ class AprsService : Service(), LocationListener {
                 audioTnc.start(cfg)
             }
             "usb" -> { usbStarted = true; usbTnc.connect(settings.usbBaud) }
+            "rtlsdr" -> {
+                val cfg = rtlConfig(settings)
+                if (cfg.host.isNotBlank()) { rtlStarted = true; rtlCurrent = cfg; rtlTnc.connect(cfg) }
+            }
             "ble" -> if (settings.bleAddress.isNotEmpty() &&
                 (Build.VERSION.SDK_INT < 31 || granted(Manifest.permission.BLUETOOTH_CONNECT))) {
                 bleStarted = true
@@ -592,6 +629,7 @@ class AprsService : Service(), LocationListener {
     }
 
     override fun onLocationChanged(location: Location) {
+        checkRtlRegion()
         if (settings.manualPosition) return
         val previous = lastLocation
         if (previous != null && previous.provider == LocationManager.GPS_PROVIDER &&
@@ -1019,7 +1057,7 @@ class AprsService : Service(), LocationListener {
         val load = engine?.channelLoad(now)
         AprsRepository.updateStatus { s ->
             s.copy(
-                igateActive = igateAllowed() && tncConnected(),
+                igateActive = igateAllowed() && (tncConnected() || (rtlStarted && rtlTnc.connected)),
                 igateLocalStations = localHeard.count(now),
                 digiActive = digiAllowed(),
                 digiRepeated = stats.filterKeys { it.repeated }.values.sum(),

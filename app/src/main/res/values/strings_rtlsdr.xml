@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #116 escuta APRS com RTL-SDR -->
+<resources>
+    <string name="err_rtl_driver">The RTL-SDR driver is not running. Tap Start RTL-SDR.</string>
+    <string name="err_rtl_not_rtl_tcp">The server did not answer as rtl_tcp.</string>
+    <string name="err_rtl_closed">RTL-SDR connection closed.</string>
+    <string name="rtl_driver_failed">The SDR driver could not open the dongle. Check the USB-OTG cable and allow access.</string>
+    <string name="rtl_driver_missing">SDR driver not installed. Install the free \"SDR driver\" app to use the dongle on the phone.</string>
+    <string name="rtl_card">RTL-SDR (receive only)</string>
+    <string name="rtl_hint">Listen to the APRS network with an RTL-SDR dongle. The phone demodulates FM and AFSK 1200 by itself, with no radio or TNC. Packets go to the map, the log and, if enabled, to the RF→Internet iGate.</string>
+    <string name="rtl_listening">Listening on %1$s MHz</string>
+    <string name="rtl_source">Signal source</string>
+    <string name="rtl_source_driver">Dongle on this phone (USB-OTG)</string>
+    <string name="rtl_source_network">rtl_tcp server on the network</string>
+    <string name="rtl_network_hint">Address and port of an rtl_tcp server (for example a Raspberry Pi with the dongle near the antenna).</string>
+    <string name="rtl_driver_hint">Plug the dongle in with a USB-OTG adapter. The free \"SDR driver\" app opens it and hands the samples to this app.</string>
+    <string name="rtl_install_driver">Install \"SDR driver\"</string>
+    <string name="rtl_frequency">Frequency</string>
+    <string name="rtl_freq_manual">Fixed frequency: %1$s MHz</string>
+    <string name="rtl_freq_auto">Automatic: %1$s MHz, standard for %2$s</string>
+    <string name="rtl_country_unknown">your country</string>
+    <string name="rtl_freq_auto_chip">Automatic</string>
+    <string name="rtl_freq_custom">Other frequency (MHz)</string>
+    <string name="rtl_freq_custom_hint">Empty = automatic by country. E.g. 144.390</string>
+    <string name="rtl_gain_auto">Gain: automatic</string>
+    <string name="rtl_gain_db">Gain: %1$s dB</string>
+    <string name="rtl_ppm">Frequency correction (ppm)</string>
+    <string name="rtl_ppm_hint">Crystal error of the dongle; usually between -60 and 60. 0 if unsure.</string>
+    <string name="rtl_apply">Apply</string>
+    <string name="rtl_start">Start RTL-SDR</string>
+    <string name="rtl_reopen_driver">Reopen driver</string>
+    <string name="rtl_rx_only_note">Receive only: beacons, messages and ACKs keep going over the Internet (APRS-IS). The frequency follows the country of the mobile network; outside the coverage it uses the callsign country and then the phone language.</string>
+</resources>
