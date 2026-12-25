@@ -60,6 +60,8 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
 - Nome curto **APRS** embaixo do ícone na tela inicial.
 - **Chips de tipo com contagem** sobre o mapa (Todos, Móvel, Fixa, Clima, Digipeater, iGate…): tocar filtra o mapa e a
   aba Estações juntos (#58.1).
+- **Busca no mapa** (⌕, #58.1, na 1.7.2): indicativo procurado só nas estações do aparelho; lugar pelo
+  Nominatim do OpenStreetMap, só ao tocar em "Buscar lugar". Tocar no resultado centraliza o mapa.
 - Build da Google Play otimizado com **R8** (app menor), com teste de fumaça em emulador no CI.
 
 ## Novidades da 1.5

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #58.1: busca por indicativo ou lugar no mapa (decisão do mantenedor, 24/12/2026). -->
+<resources>
+    <string name="map_search">Search callsign or place</string>
+    <string name="map_search_hint">Callsign or place</string>
+    <string name="map_search_place">Search place</string>
+    <string name="map_search_busy">Searching…</string>
+    <string name="map_search_none">No place found.</string>
+    <string name="map_search_wait">Wait a second and try again.</string>
+    <string name="map_search_failed">Search failed. Check the internet connection.</string>
+    <string name="map_search_privacy">Callsigns are searched only on this phone. \"Search place\" sends only the typed text to OpenStreetMap Nominatim. Data © OpenStreetMap contributors.</string>
+</resources>

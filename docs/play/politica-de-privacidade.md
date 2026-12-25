@@ -1,6 +1,6 @@
 # Política de privacidade – PT2VHF APRS Client
 
-Última atualização: 18/11/2026
+Última atualização: 24/12/2026
 
 O PT2VHF APRS Client é um cliente APRS para radioamadores licenciados, desenvolvido por Alex Rodrigues (PT2VHF).
 O app não tem anúncios, não usa SDKs de análise ou rastreamento e não vende dados.
@@ -13,6 +13,9 @@ O app não tem anúncios, não usa SDKs de análise ou rastreamento e não vende
 - **Site pt2vhf.com:** o app consulta o site para a lista de estações. Se a opção "Aparecer na lista de estações"
   estiver ligada, envia só o seu indicativo (sem SSID e sem posição). Você pode desligar a opção a qualquer momento.
 - **Mapas:** os mapas são baixados de provedores de mapas (como OpenStreetMap), que recebem o endereço IP e a área vista.
+- **Busca por lugar no mapa:** só quando você toca em "Buscar lugar", o texto digitado é enviado ao Nominatim do
+  OpenStreetMap (nominatim.openstreetmap.org), que recebe o texto e o endereço IP. Nada mais vai junto (nem indicativo,
+  nem posição). A busca por indicativo é feita só no aparelho.
 
 **O que fica só no aparelho**
 
@@ -36,7 +39,7 @@ Só são enviados se você tocar em "Enviar log", pelo app de e-mail ou comparti
 
 # Privacy policy – PT2VHF APRS Client
 
-Last updated: 2026-11-18
+Last updated: 2026-12-24
 
 PT2VHF APRS Client is an APRS client for licensed radio amateurs, developed by Alex Rodrigues (PT2VHF).
 The app has no ads, no analytics or tracking SDKs, and does not sell data.
@@ -50,6 +53,9 @@ The app has no ads, no analytics or tracking SDKs, and does not sell data.
   only your callsign (no SSID, no position). You can turn the option off at any time.
 - **Maps:** map tiles are downloaded from map providers (such as OpenStreetMap), which receive your IP address and
   the area viewed.
+- **Place search on the map:** only when you tap "Search place", the typed text is sent to OpenStreetMap Nominatim
+  (nominatim.openstreetmap.org), which receives the text and your IP address. Nothing else is sent (no callsign, no
+  position). Callsign search runs only on the device.
 
 **What stays on the device**
 

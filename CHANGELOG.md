@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.2 — Google Play (25/12/2026)
+
+Versão 1.7.2 (versionCode 28), pedida pelo mantenedor ("então envie!", 25/12/2026). Sai por cima da 1.7.1.
+
+- **Busca por indicativo ou lugar no mapa (#58.1, decisão do mantenedor em 24/12/2026):** botão ⌕ no topo do mapa
+  abre um painel com um campo só. O indicativo é procurado nas estações já guardadas no aparelho (prefixo, sem
+  diferença de maiúsculas; nada sai do celular). "Buscar lugar" envia só o texto digitado ao Nominatim do
+  OpenStreetMap (até 5 resultados, no idioma do aparelho, no máximo 1 pedido por segundo, sem busca automática ao
+  digitar). Tocar num resultado centraliza o mapa e para de seguir estação. Política de privacidade e respostas da
+  Segurança dos dados atualizadas em `docs/play/`. 5 idiomas. **Não testado em aparelho.**
+
 ## 1.7.1 — Google Play (24/12/2026)
 
 Versão 1.7.1 (versionCode 27), pedida pelo mantenedor ("versão android, compile e suba no play, atualize no site").
