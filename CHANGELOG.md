@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.1 — Google Play (25/12/2026)
+
+Versão 1.8.1 (versionCode 30), pedida pelo mantenedor ("gera nova versão android", 25/12/2026). Sai por cima da
+1.8, que estava em revisão, e leva junto o RTL-SDR (#116) e a busca por lugar (#58.1).
+
+- **Data da versão ao lado do número (#117, pedido do mantenedor em 25/12/2026):** em Sobre e em "Versão
+  instalada" aparece, entre parênteses e em fonte menor, o dia em que a versão foi gerada (horário de Brasília), no
+  formato curto do idioma, por exemplo "Versão 1.8.1 (25/12/2026)". No iOS, em Ajustes → Sobre.
+
 ## 1.8 — Google Play (25/12/2026)
 
 Versão 1.8 (versionCode 29), pedida pelo mantenedor ("siga para play", 25/12/2026). Sai por cima da 1.7.2, que
