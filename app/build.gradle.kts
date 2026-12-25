@@ -1,3 +1,6 @@
+import java.time.LocalDate
+import java.time.ZoneId
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -9,7 +12,7 @@ plugins {
 val appVersionName = "1.8"
 val appVersionCode = 29
 // Dia em que esta versão foi gerada (horário de Brasília), mostrado ao lado da versão no app.
-val appBuildDate: String = java.time.LocalDate.now(java.time.ZoneId.of("America/Sao_Paulo")).toString()
+val appBuildDate: String = LocalDate.now(ZoneId.of("America/Sao_Paulo")).toString()
 
 // Canal Google Play: `./gradlew bundleRelease -Pplay=true`. A Play proíbe que o app se atualize fora da loja,
 // então nesse build o aviso de nova versão do site (#39) fica desligado. Sem a propriedade = APK do site.
