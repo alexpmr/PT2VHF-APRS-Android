@@ -217,6 +217,11 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 
 ## Pendentes
 
+### 118. Splash: mostrar a versão com a data entre parênteses — 26/12/2026
+- **Pedido:** mantenedor (Alex), 26/12/2026: "splash no android, mostrar versão com a data entre parênteses".
+- **Resolver:** na tela de abertura (splash) do app, mostrar a versão instalada com a data da versão entre parênteses, por exemplo "Versão 1.8.1 (25/12/2026)", no mesmo formato já usado no Sobre e em "Versão instalada" (#117, `BuildConfig.BUILD_DATE`, data em fonte menor ao lado do número).
+- **Status:** registrado, não implementado.
+
 ### Anytone 890 confirmado em modo TNC: incluir na lista de rádios compatíveis e documentar as condições — 23/12/2026
 - **Relato:** Rege (Matthew Billings, KF7TBM), por e-mail em 22/12/2026. Confirmou que o app funciona com o Anytone 890, firmware 1.05, usando o modo TNC do rádio. Segundo ele, o rádio precisa estar com GPS travado (satellite lock) e o sufixo numérico do indicativo (SSID) tem de ser o mesmo no rádio e no app. Não informou versão do app, versão do Android nem o tipo de conexão (pedidos na resposta de 22/12, caso volte a escrever).
 - **Causa provável:** não é erro. O Anytone 890 não está na lista de rádios confirmados (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200). As duas condições (GPS travado e mesmo SSID) parecem exigências do firmware do rádio para transmitir em modo TNC, mas isso não foi verificado; quem não souber delas pode achar que o app não funciona.
