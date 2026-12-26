@@ -476,5 +476,10 @@ private fun LaunchBanner(onDone: () -> Unit) {
             contentScale = androidx.compose.ui.layout.ContentScale.Fit,
             modifier = Modifier.fillMaxSize().systemBarsPadding(),
         )
+        // #118: versão com a data entre parênteses, no mesmo formato do Sobre (#117).
+        Box(Modifier.align(Alignment.BottomCenter).systemBarsPadding().padding(bottom = 24.dp)) {
+            VersionText(UiText.text(R.string.about_version, BuildConfig.VERSION_NAME), fontSize = 14.sp,
+                color = Color(0xCCFFFFFF))
+        }
     }
 }
