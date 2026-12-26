@@ -31,7 +31,7 @@ atualização do site); guia, política de privacidade e ficha da loja em [docs/
   áudio (AFSK) com cabo.
 - **Escuta por RTL-SDR** (só recepção): dongle no celular por USB-OTG (app gratuito "SDR driver") ou servidor
   `rtl_tcp` na rede; frequência APRS padrão do país onde você está, pela rede celular ou pelo GPS (145,570 no Brasil), com troca manual.
-- **Data da versão** ao lado do número em Sobre, entre parênteses (dia em que a versão foi gerada).
+- **Data da versão** ao lado do número em Sobre e na tela de abertura, entre parênteses (dia em que a versão foi gerada).
 - **iGate** (RF ↔ APRS-IS) e **digipeater inteligente** no próprio celular, ligados pelo TNC (padrão desligado).
 - Aviso de nova versão pelo site www.pt2vhf.com (o aviso de "Downloads no site oficial" na abertura saiu na 0.1.8).
 - Na versão da Google Play, atualização automática ao abrir o app (Play In-App Updates).
