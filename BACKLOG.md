@@ -247,6 +247,15 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 
 ## Pendentes
 
+### #119 Chip "TNC" do topo abre as opções, com o RTL-SDR em destaque — 27/12/2026
+
+- Pedido do mantenedor: "ao clicar em tnc, abre as opçoes sobre os rádios e interfaces que atuam como tnc" e depois
+  "Deixe a opção com SDR mais clara ao conectar, ao clicar em tnc. Se tiver sdr ligado, ao clicar em tnc, já conecte."
+- Tocar no chip "TNC" (desconectado): com um dongle RTL2832U no USB-OTG, abre o "SDR driver" e já começa a escutar;
+  sem dongle, abre "Conectar TNC" com o RTL-SDR em primeiro e em destaque, depois Bluetooth, BLE, KISS TCP, Áudio e
+  USB (cada um leva à tela Rádio) e "Reconectar o TNC atual". Conectado, o toque continua pausando. 5 idiomas.
+- Implementado no PR #40, sem versão. **Não testado com dongle real.**
+
 ### #116 Escutar a rede APRS com RTL-SDR, na frequência padrão do lugar — 25/12/2026
 
 - Pedido do mantenedor: "implemente conexão com rtl sdr para poder escutar a rede aprs. use as frequências padrão de

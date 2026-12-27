@@ -30,4 +30,11 @@
     <string name="rtl_start">Start RTL-SDR</string>
     <string name="rtl_reopen_driver">Reopen driver</string>
     <string name="rtl_rx_only_note">Receive only: beacons, messages and ACKs keep going over the Internet (APRS-IS). The automatic frequency follows the country where you are now: first the mobile network in use, then your GPS position. The callsign country is not used.</string>
+    <string name="tnc_pick_title">Connect TNC</string>
+    <string name="tnc_pick_rtl">📡 RTL-SDR: listen to APRS</string>
+    <string name="tnc_pick_rtl_connect">📡 Connect RTL-SDR now</string>
+    <string name="tnc_pick_rtl_plugged">RTL-SDR dongle detected on USB: tap to start listening right away.</string>
+    <string name="tnc_pick_rtl_unplugged">Plug the RTL-SDR dongle in with a USB-OTG adapter, then tap again. The free \"SDR driver\" app opens it.</string>
+    <string name="tnc_pick_others">Radios and other TNCs</string>
+    <string name="tnc_pick_reconnect">Reconnect current TNC</string>
 </resources>

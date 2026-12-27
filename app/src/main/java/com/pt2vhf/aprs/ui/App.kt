@@ -165,10 +165,39 @@ fun App(onExit: () -> Unit) {
         onDispose { view.keepScreenOn = false }
     }
 
+    // #119: chip "TNC" do topo. Com dongle RTL-SDR no USB-OTG, conecta direto; senão mostra as opções.
+    var tncPicker by rememberSaveable { mutableStateOf(false) }
+    val startRtlSdr = rememberRtlSdrStarter { msg -> android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_LONG).show() }
+    fun useTnc(type: String): Settings {
+        val updated = if (type == "rtlsdr") settings.copy(tncType = type, rtlSource = "driver") else settings.copy(tncType = type)
+        if (updated != settings) {
+            Settings.save(context, updated)
+            settings = updated
+            AprsService.send(context, AprsService.ACTION_RELOAD)
+        }
+        return updated
+    }
+    fun connectRtlSdr() { tncPicker = false; startRtlSdr(useTnc("rtlsdr")) }
+    fun onTncChip() {
+        if (rtlSdrPlugged(context)) connectRtlSdr() else tncPicker = true
+    }
     MaterialTheme(colorScheme = scheme) {
+        if (tncPicker) TncPickerDialog(
+            settings = settings,
+            sdrPlugged = rtlSdrPlugged(context),
+            onRtlSdr = {
+                if (rtlSdrPlugged(context)) connectRtlSdr()
+                else { useTnc("rtlsdr"); tncPicker = false; tab = Tab.RADIO }
+            },
+            onType = { type -> useTnc(type); tncPicker = false; tab = Tab.RADIO },
+            onReconnect = if (settings.tncType != "rtlsdr" && (settings.tncType != "bt" || settings.btAddress.isNotBlank())) {
+                { tncPicker = false; AprsService.send(context, AprsService.ACTION_BT_RESUME) }
+            } else null,
+            onDismiss = { tncPicker = false },
+        )
         Scaffold(
             containerColor = Pal.ground,
-            topBar = { if (!keyboardVisible) TopBar(settings, onSettings = { showSettings = true }, onRadio = { tab = Tab.RADIO },
+            topBar = { if (!keyboardVisible) TopBar(settings, onSettings = { showSettings = true }, onTnc = { onTncChip() },
                 updateAvailable = updateState.available != null, onUpdate = { forceUpdateDialog = true },
                 onSupport = { showSupport = true }) },
             bottomBar = {
@@ -309,7 +338,7 @@ fun App(onExit: () -> Unit) {
 }
 
 @Composable
-private fun TopBar(settings: Settings, onSettings: () -> Unit, onRadio: () -> Unit, updateAvailable: Boolean, onUpdate: () -> Unit,
+private fun TopBar(settings: Settings, onSettings: () -> Unit, onTnc: () -> Unit, updateAvailable: Boolean, onUpdate: () -> Unit,
                    onSupport: () -> Unit) {
     val context = LocalContext.current
     val status by AprsRepository.status.collectAsState()
@@ -396,12 +425,9 @@ private fun TopBar(settings: Settings, onSettings: () -> Unit, onRadio: () -> Un
                 AprsService.send(context, if (status.aprsIsConnected)
                     AprsService.ACTION_APRS_DISCONNECT else AprsService.ACTION_APRS_CONNECT)
             })
+            // #119: conectado pausa; com dongle RTL-SDR no USB já conecta; senão abre a escolha do TNC.
             Chip(tncChipLabel(status), status.tncConnected, onClick = {
-                when {
-                    status.tncConnected -> AprsService.send(context, AprsService.ACTION_BT_PAUSE)
-                    settings.tncType != "bt" || settings.btAddress.isNotBlank() -> AprsService.send(context, AprsService.ACTION_BT_RESUME)
-                    else -> onRadio()
-                }
+                if (status.tncConnected) AprsService.send(context, AprsService.ACTION_BT_PAUSE) else onTnc()
             })
             Chip("GPS", status.manualPosition || status.gpsAccuracyM != null &&
                 status.gpsFixTimeMs > 0 && System.currentTimeMillis() - status.gpsFixTimeMs <= 120_000L)

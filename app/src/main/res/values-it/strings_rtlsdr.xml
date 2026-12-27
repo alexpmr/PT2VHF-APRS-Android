@@ -30,4 +30,11 @@
     <string name="rtl_start">Avvia RTL-SDR</string>
     <string name="rtl_reopen_driver">Riapri driver</string>
     <string name="rtl_rx_only_note">Solo ricezione: beacon, messaggi e ACK continuano a uscire via Internet (APRS-IS). La frequenza automatica segue il paese in cui ti trovi ora: prima la rete mobile in uso, poi la posizione GPS. Il paese del nominativo non viene usato.</string>
+    <string name="tnc_pick_title">Collega TNC</string>
+    <string name="tnc_pick_rtl">📡 RTL-SDR: ascolta APRS</string>
+    <string name="tnc_pick_rtl_connect">📡 Collega RTL-SDR ora</string>
+    <string name="tnc_pick_rtl_plugged">Chiavetta RTL-SDR rilevata sull\'USB: tocca per iniziare subito l\'ascolto.</string>
+    <string name="tnc_pick_rtl_unplugged">Collega la chiavetta RTL-SDR con un adattatore USB-OTG e tocca di nuovo. L\'app gratuita \"SDR driver\" la apre.</string>
+    <string name="tnc_pick_others">Radio e altri TNC</string>
+    <string name="tnc_pick_reconnect">Ricollega il TNC attuale</string>
 </resources>
