@@ -217,6 +217,12 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 
 ## Pendentes
 
+### 119. Chip "TNC" do topo: abrir as opções de rádios e interfaces que atuam como TNC — 27/12/2026
+- **Pedido:** mantenedor (Alex), 27/12/2026: "ao clicar em tnc, abre as opçoes sobre os rádios e interfaces que atuam como tnc".
+- **Contexto:** ao testar o RTL-SDR, ele tocou no chip "TNC" do topo e nada aconteceu; hoje esse chip só mostra o estado, e a escolha do tipo (Bluetooth, BLE, KISS TCP, Áudio, USB, RTL-SDR) fica na tela Rádio.
+- **Resolver:** tocar no chip "TNC" abre a escolha do tipo de TNC e dos rádios/interfaces (ou leva direto a essa parte da tela Rádio).
+- **Status:** registrado, não implementado.
+
 ### 118. Splash: mostrar a versão com a data entre parênteses — 26/12/2026
 - **Pedido:** mantenedor (Alex), 26/12/2026: "splash no android, mostrar versão com a data entre parênteses".
 - **Resolver:** na tela de abertura (splash) do app, mostrar a versão instalada com a data da versão entre parênteses, por exemplo "Versão 1.8.1 (25/12/2026)", no mesmo formato já usado no Sobre e em "Versão instalada" (#117, `BuildConfig.BUILD_DATE`, data em fonte menor ao lado do número).
