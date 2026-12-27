@@ -9,8 +9,8 @@ plugins {
 
 // Versão única do app; o site (updates.json) e o aviso de atualização usam este valor.
 // Release solicitada pelo mantenedor. versionCode > v0.1.0 para atualização sem perda de dados.
-val appVersionName = "1.8.3"
-val appVersionCode = 32
+val appVersionName = "1.8.4"
+val appVersionCode = 33
 // Dia em que esta versão foi gerada (horário de Brasília), mostrado ao lado da versão no app.
 val appBuildDate: String = LocalDate.now(ZoneId.of("America/Sao_Paulo")).toString()
 

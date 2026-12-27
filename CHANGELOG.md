@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.8.4 — Google Play (27/12/2026)
+
+Versão 1.8.4 (versionCode 33), pedida pelo mantenedor ("Gere outra versão e suba para o play com o backlog
+atendido", 27/12/2026). Sai por cima da 1.8.3, que estava em revisão.
+
+- **Chip "TNC" mostra os dispositivos e o RTL-SDR conecta sozinho (#119, refinamento do mantenedor em 27/12/2026:
+  "ao clicar em tnc, irá mostrar dispositivos tnc inclusive o sdr. se um sdr for plugado por otg, conecte
+  automaticamente, como em outro tnc"):** tocar em "TNC" (desconectado) abre "Conectar TNC" com os dispositivos
+  encontrados: o dongle RTL-SDR em primeiro e em destaque, os adaptadores USB ligados e os rádios Bluetooth
+  pareados; tocar num deles conecta. Embaixo ficam os tipos de TNC (levam à tela Rádio). Com o app aberto e nenhum TNC
+  conectado, ligar um dongle RTL-SDR no USB-OTG abre o "SDR driver" e começa a escutar sozinho; ao abrir o app com o
+  RTL-SDR escolhido e o dongle já ligado, a escuta também começa sozinha. **Não testado com dongle real.**
+
 ## 1.8.3 — Google Play (27/12/2026)
 
 Versão 1.8.3 (versionCode 32), pedida pelo mantenedor ("merge tudo e suba", 27/12/2026). Sai por cima da 1.8.2, que

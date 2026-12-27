@@ -37,4 +37,6 @@
     <string name="tnc_pick_rtl_unplugged">Branchez la clé RTL-SDR avec un adaptateur USB-OTG, puis touchez à nouveau. L\'app gratuite « SDR driver » l\'ouvre.</string>
     <string name="tnc_pick_others">Radios et autres TNC</string>
     <string name="tnc_pick_reconnect">Reconnecter le TNC actuel</string>
+    <string name="tnc_pick_devices">Appareils trouvés</string>
+    <string name="tnc_pick_none">Aucune radio, clé ou adaptateur USB trouvé. Appairez la radio en Bluetooth ou branchez-la en USB-OTG.</string>
 </resources>

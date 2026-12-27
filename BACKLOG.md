@@ -254,7 +254,10 @@ para cada lote de aprovações. Pendências não implementadas **não são baixa
 - Tocar no chip "TNC" (desconectado): com um dongle RTL2832U no USB-OTG, abre o "SDR driver" e já começa a escutar;
   sem dongle, abre "Conectar TNC" com o RTL-SDR em primeiro e em destaque, depois Bluetooth, BLE, KISS TCP, Áudio e
   USB (cada um leva à tela Rádio) e "Reconectar o TNC atual". Conectado, o toque continua pausando. 5 idiomas.
-- **Na versão 1.8.3** (vc32, 27/12/2026, "merge tudo e suba"). **Não testado com dongle real.**
+- **Na versão 1.8.3** (vc32, 27/12/2026, "merge tudo e suba").
+- Refinamento (27/12/2026): "ao clicar em tnc, irá mostrar dispositivos tnc inclusive o sdr. se um sdr for plugado
+  por otg, conecte automaticamente, como em outro tnc". A janela lista os dispositivos encontrados (RTL-SDR, USB,
+  Bluetooth pareado) e o dongle conecta sozinho ao ser ligado. **Na versão 1.8.4** (vc33). **Não testado com dongle real.**
 
 ### #116 Escutar a rede APRS com RTL-SDR, na frequência padrão do lugar — 25/12/2026
 
