@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8.3 — Google Play (27/12/2026)
+
+Versão 1.8.3 (versionCode 32), pedida pelo mantenedor ("merge tudo e suba", 27/12/2026). Sai por cima da 1.8.2, que
+estava em revisão. É a primeira vez desde a 1.4 que a `main` recebe todas as versões da Google Play (1.4.2 a 1.8.3).
+
+- **Chip "TNC" do topo abre as opções e conecta o RTL-SDR direto (#119, pedido do mantenedor em 27/12/2026):** com o
+  TNC desconectado e um dongle RTL-SDR (RTL2832U) no USB-OTG, tocar em "TNC" já abre o "SDR driver" e começa a
+  escutar. Sem dongle, abre "Conectar TNC" com o RTL-SDR em primeiro e em destaque, depois Bluetooth, BLE, KISS TCP,
+  Áudio e USB (levam à tela Rádio) e "Reconectar o TNC atual". Conectado, o toque continua pausando. 5 idiomas.
+  **Não testado com dongle real.**
+
 ## 1.8.2 — Google Play (26/12/2026)
 
 Versão 1.8.2 (versionCode 31), pedida pelo mantenedor ("gere nova versão e suba no play", 26/12/2026). Sai por
