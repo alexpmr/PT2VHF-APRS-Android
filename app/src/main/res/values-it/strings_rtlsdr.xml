@@ -37,4 +37,6 @@
     <string name="tnc_pick_rtl_unplugged">Collega la chiavetta RTL-SDR con un adattatore USB-OTG e tocca di nuovo. L\'app gratuita \"SDR driver\" la apre.</string>
     <string name="tnc_pick_others">Radio e altri TNC</string>
     <string name="tnc_pick_reconnect">Ricollega il TNC attuale</string>
+    <string name="tnc_pick_devices">Dispositivi trovati</string>
+    <string name="tnc_pick_none">Nessuna radio, chiavetta o adattatore USB trovato. Associa la radio via Bluetooth o collegala via USB-OTG.</string>
 </resources>

@@ -165,7 +165,7 @@ fun App(onExit: () -> Unit) {
         onDispose { view.keepScreenOn = false }
     }
 
-    // #119: chip "TNC" do topo. Com dongle RTL-SDR no USB-OTG, conecta direto; senão mostra as opções.
+    // #119: chip "TNC" do topo mostra os dispositivos TNC encontrados (RTL-SDR, USB, Bluetooth) e os outros tipos.
     var tncPicker by rememberSaveable { mutableStateOf(false) }
     val startRtlSdr = rememberRtlSdrStarter { msg -> android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_LONG).show() }
     fun useTnc(type: String): Settings {
@@ -178,17 +178,41 @@ fun App(onExit: () -> Unit) {
         return updated
     }
     fun connectRtlSdr() { tncPicker = false; startRtlSdr(useTnc("rtlsdr")) }
-    fun onTncChip() {
-        if (rtlSdrPlugged(context)) connectRtlSdr() else tncPicker = true
+    fun onTncChip() { tncPicker = true }
+    // #119: dongle RTL-SDR ligado no USB-OTG conecta sozinho, como os outros TNCs (se nenhum TNC estiver conectado).
+    DisposableEffect(Unit) {
+        val receiver = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context, intent: android.content.Intent) {
+                if (!AprsRepository.status.value.tncConnected && rtlSdrPlugged(context)) connectRtlSdr()
+            }
+        }
+        androidx.core.content.ContextCompat.registerReceiver(context, receiver,
+            android.content.IntentFilter(android.hardware.usb.UsbManager.ACTION_USB_DEVICE_ATTACHED),
+            androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose { runCatching { context.unregisterReceiver(receiver) } }
+    }
+    // Ao abrir o app com o RTL-SDR escolhido e o dongle já ligado, a escuta começa sozinha.
+    LaunchedEffect(Unit) {
+        if (settings.tncType == "rtlsdr" && !AprsRepository.status.value.tncConnected && rtlSdrPlugged(context)) connectRtlSdr()
     }
     MaterialTheme(colorScheme = scheme) {
         if (tncPicker) TncPickerDialog(
             settings = settings,
-            sdrPlugged = rtlSdrPlugged(context),
-            onRtlSdr = {
-                if (rtlSdrPlugged(context)) connectRtlSdr()
-                else { useTnc("rtlsdr"); tncPicker = false; tab = Tab.RADIO }
+            devices = remember(tncPicker) { availableTncDevices(context) },
+            onDevice = { d ->
+                when (d.kind) {
+                    "rtlsdr" -> connectRtlSdr()
+                    "usb" -> { tncPicker = false; useTnc("usb") }
+                    else -> {
+                        tncPicker = false
+                        val updated = settings.copy(tncType = "bt", btAddress = d.address)
+                        Settings.save(context, updated); settings = updated
+                        AprsService.send(context, AprsService.ACTION_RELOAD)
+                        AprsService.send(context, AprsService.ACTION_BT_CONNECT, mapOf(AprsService.EXTRA_ADDRESS to d.address))
+                    }
+                }
             },
+            onRtlSdr = { useTnc("rtlsdr"); tncPicker = false; tab = Tab.RADIO },
             onType = { type -> useTnc(type); tncPicker = false; tab = Tab.RADIO },
             onReconnect = if (settings.tncType != "rtlsdr" && (settings.tncType != "bt" || settings.btAddress.isNotBlank())) {
                 { tncPicker = false; AprsService.send(context, AprsService.ACTION_BT_RESUME) }
@@ -425,7 +449,7 @@ private fun TopBar(settings: Settings, onSettings: () -> Unit, onTnc: () -> Unit
                 AprsService.send(context, if (status.aprsIsConnected)
                     AprsService.ACTION_APRS_DISCONNECT else AprsService.ACTION_APRS_CONNECT)
             })
-            // #119: conectado pausa; com dongle RTL-SDR no USB já conecta; senão abre a escolha do TNC.
+            // #119: conectado pausa; senão abre a lista de dispositivos TNC (o RTL-SDR plugado conecta sozinho).
             Chip(tncChipLabel(status), status.tncConnected, onClick = {
                 if (status.tncConnected) AprsService.send(context, AprsService.ACTION_BT_PAUSE) else onTnc()
             })
