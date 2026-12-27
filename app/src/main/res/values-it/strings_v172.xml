@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- #58.1: busca por indicativo ou lugar no mapa (decisão do mantenedor, 24/12/2026). -->
+<resources>
+    <string name="map_search">Cerca nominativo o luogo</string>
+    <string name="map_search_hint">Nominativo o luogo</string>
+    <string name="map_search_place">Cerca luogo</string>
+    <string name="map_search_busy">Ricerca…</string>
+    <string name="map_search_none">Nessun luogo trovato.</string>
+    <string name="map_search_wait">Attendi un secondo e riprova.</string>
+    <string name="map_search_failed">Ricerca non riuscita. Controlla la connessione internet.</string>
+    <string name="map_search_privacy">I nominativi si cercano solo su questo telefono. \"Cerca luogo\" invia solo il testo digitato a Nominatim di OpenStreetMap. Dati © contributori di OpenStreetMap.</string>
+</resources>

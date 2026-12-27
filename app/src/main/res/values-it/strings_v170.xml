@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos da próxima versão (relato do PY2TED: sem posição, sem filtro de raio). -->
+<resources>
+    <string name="map_no_position_filter">Ancora nessuna posizione: il filtro di raggio (r/) non è attivo e APRS-IS invia solo le tue stazioni e i tuoi messaggi. Attiva il GPS o imposta una posizione fissa in Impostazioni.</string>
+</resources>

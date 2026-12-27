@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Apagar seletivo em Configurações → Sistema → Dados locais (pedido do mantenedor, 24/12/2026). -->
+<resources>
+    <string name="selective_clear_button">Apagar seletivamente…</string>
+    <string name="selective_clear_title">Escolha o que apagar</string>
+    <string name="selective_clear_stations">Estações por tipo (com os enlaces RF e trilhas):</string>
+    <string name="selective_clear_none">Nenhuma estação guardada.</string>
+    <string name="selective_clear_other">Outros dados:</string>
+    <string name="selective_clear_track">Tracklog (%1$d pontos)</string>
+    <string name="selective_clear_rf">Histórico de alcance RF (%1$d)</string>
+    <string name="selective_clear_messages">Mensagens (%1$d)</string>
+    <string name="selective_clear_logs">Logs de pacotes (%1$d)</string>
+    <string name="selective_clear_objects">Meus objetos e itens (%1$d)</string>
+    <string name="selective_clear_routes">Rotas GPX (%1$d)</string>
+    <string name="selective_clear_note">Os objetos saem só deste celular; nada é enviado à rede. Configurações, favoritos e indicativo são mantidos. Não dá para desfazer.</string>
+    <string name="selective_clear_confirm">Apagar selecionados</string>
+</resources>

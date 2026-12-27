@@ -22,11 +22,11 @@ class AprsTest {
     }
 
     @Test fun directMessageFilterCoversBareCallAndSsids() {
-        assertEquals("g/PT2VHF/PT2VHF-*",
+        assertEquals("g/PT2VHF/PT2VHF-* b/PT2VHF/PT2VHF-*",
             effectiveAprsFilter("r/4000", null, null, "PT2VHF-9"))
-        assertEquals("r/-15.780/-47.930/4000 g/PT2VHF/PT2VHF-*",
+        assertEquals("r/-15.780/-47.930/4000 g/PT2VHF/PT2VHF-* b/PT2VHF/PT2VHF-*",
             effectiveAprsFilter("r/4000", -15.78, -47.93, "PT2VHF-9"))
-        assertEquals("m/200 g/PT2VHF/PT2VHF-*",
+        assertEquals("m/200 g/PT2VHF/PT2VHF-* b/PT2VHF/PT2VHF-*",
             effectiveAprsFilter("m/200", null, null, "PT2VHF-9"))
     }
 

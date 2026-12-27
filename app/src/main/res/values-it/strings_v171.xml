@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Apagar seletivo em Configurações → Sistema → Dados locais (pedido do mantenedor, 24/12/2026). -->
+<resources>
+    <string name="selective_clear_button">Elimina selettivamente…</string>
+    <string name="selective_clear_title">Scegli cosa eliminare</string>
+    <string name="selective_clear_stations">Stazioni per tipo (con collegamenti RF e tracce):</string>
+    <string name="selective_clear_none">Nessuna stazione salvata.</string>
+    <string name="selective_clear_other">Altri dati:</string>
+    <string name="selective_clear_track">Tracklog (%1$d punti)</string>
+    <string name="selective_clear_rf">Storico portata RF (%1$d)</string>
+    <string name="selective_clear_messages">Messaggi (%1$d)</string>
+    <string name="selective_clear_logs">Log dei pacchetti (%1$d)</string>
+    <string name="selective_clear_objects">I miei oggetti e item (%1$d)</string>
+    <string name="selective_clear_routes">Percorsi GPX (%1$d)</string>
+    <string name="selective_clear_note">Gli oggetti vengono rimossi solo da questo telefono; nulla viene inviato alla rete. Impostazioni, preferiti e nominativo restano. Non si può annullare.</string>
+    <string name="selective_clear_confirm">Elimina selezionati</string>
+</resources>

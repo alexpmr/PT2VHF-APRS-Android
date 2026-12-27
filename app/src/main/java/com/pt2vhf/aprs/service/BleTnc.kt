@@ -121,7 +121,8 @@ class BleTnc(
             if (status != BluetoothGatt.GATT_SUCCESS || tx == null || rx == null) {
                 // Aparelho sem serviço KISS: não adianta insistir.
                 running = false
-                onState(false, name, InternalText.ERR_BLE_NO_KISS)
+                onState(false, name,
+                    if (BleKiss.programmingOnly(name)) InternalText.ERR_BLE_PROGRAMMING_ONLY else InternalText.ERR_BLE_NO_KISS)
                 runCatching { g.disconnect(); g.close() }
                 if (gatt === g) gatt = null
                 return

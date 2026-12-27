@@ -68,7 +68,7 @@ data class Settings(
     val quietStart: Int = 22,
     val quietEnd: Int = 7,
     // TNC KISS por TCP (herdado da 0.1.0)
-    val tncType: String = "bt", // bt | ble | tcp | audio | usb
+    val tncType: String = "bt", // bt | ble | tcp | audio | usb | rtlsdr
     val tncHost: String = "",
     val tncPort: Int = 8001,
     // #15 API para outros apps (desligada por padrão)
@@ -90,6 +90,15 @@ data class Settings(
     val audioVoxLeadMs: Int = 0,
     val audioHighQuality: Boolean = true,
     val usbBaud: Int = 9600,
+    // #116 escuta por RTL-SDR (só recepção): driver no celular ou rtl_tcp na rede
+    val rtlSource: String = "driver", // driver | network
+    val rtlHost: String = "",
+    val rtlPort: Int = 1234,
+    /** Frequência em kHz; 0 = automática pelo país onde o usuário está. */
+    val rtlFreqKhz: Int = 0,
+    /** Ganho em décimos de dB; 0 = automático. */
+    val rtlGain: Int = 0,
+    val rtlPpm: Int = 0,
     // #93 PTT do modem AFSK: vox | rts | dtr | cat, pelo adaptador USB-serial
     val pttMode: String = "vox",
     val pttBaud: Int = 9600,
@@ -163,7 +172,8 @@ data class Settings(
         const val PROFILE_MOBILE = "mobile"
         const val PROFILE_PORTABLE = "portable"
         const val PROFILE_RX = "rx"
-        val TNC_TYPES = setOf("bt", "ble", "tcp", "audio", "usb")
+        val TNC_TYPES = setOf("bt", "ble", "tcp", "audio", "usb", "rtlsdr")
+        val RTL_GAINS = listOf(0, 90, 144, 197, 254, 297, 340, 372, 402, 434, 457, 480, 496)
         val AUDIO_INPUTS = listOf("default", "unprocessed", "wired", "usb", "bt")
         val AUDIO_OUTPUTS = listOf("default", "wired", "usb", "bt")
         val USB_BAUDS = listOf(1200, 4800, 9600, 19200, 38400, 57600, 115200)
@@ -243,6 +253,12 @@ data class Settings(
                 audioVoxLeadMs = i("audio_vox_lead", d.audioVoxLeadMs).coerceIn(0, 1500),
                 audioHighQuality = b("audio_hq", d.audioHighQuality),
                 usbBaud = i("usb_baud", d.usbBaud).takeIf { it in USB_BAUDS } ?: d.usbBaud,
+                rtlSource = s("rtl_source", d.rtlSource).takeIf { it == "driver" || it == "network" } ?: d.rtlSource,
+                rtlHost = s("rtl_host", d.rtlHost),
+                rtlPort = i("rtl_port", d.rtlPort).coerceIn(1, 65535),
+                rtlFreqKhz = i("rtl_freq_khz", d.rtlFreqKhz).takeIf { it == 0 || it in 24_000..1_766_000 } ?: 0,
+                rtlGain = i("rtl_gain", d.rtlGain).coerceIn(0, 500),
+                rtlPpm = i("rtl_ppm", d.rtlPpm).coerceIn(-200, 200),
                 pttMode = s("ptt_mode", d.pttMode).takeIf { it in PttMode.ALL } ?: d.pttMode,
                 pttBaud = i("ptt_baud", d.pttBaud).takeIf { it in USB_BAUDS } ?: d.pttBaud,
                 catProtocol = s("cat_protocol", d.catProtocol).takeIf { it in CatPtt.PROTOCOLS } ?: d.catProtocol,
@@ -349,6 +365,12 @@ data class Settings(
                 .putInt("audio_vox_lead", s.audioVoxLeadMs.coerceIn(0, 1500))
                 .putBoolean("audio_hq", s.audioHighQuality)
                 .putInt("usb_baud", s.usbBaud)
+                .putString("rtl_source", s.rtlSource)
+                .putString("rtl_host", s.rtlHost.trim())
+                .putInt("rtl_port", s.rtlPort.coerceIn(1, 65535))
+                .putInt("rtl_freq_khz", s.rtlFreqKhz)
+                .putInt("rtl_gain", s.rtlGain.coerceIn(0, 500))
+                .putInt("rtl_ppm", s.rtlPpm.coerceIn(-200, 200))
                 .putString("ptt_mode", s.pttMode)
                 .putInt("ptt_baud", s.pttBaud)
                 .putString("cat_protocol", s.catProtocol)

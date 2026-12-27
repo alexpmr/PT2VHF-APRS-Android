@@ -17,4 +17,5 @@
     <string name="ptt_ready">Adaptateur PTT prêt : %1$s</string>
     <string name="ptt_cat_protocol">Protocole CAT</string>
     <string name="ptt_civ_address">Adresse CI-V (hex)</string>
+    <string name="err_ble_programming_only">Le Bluetooth de cette radio sert uniquement à la programmation (pas de TNC). Reliez-la par un câble audio et utilisez le modem audio (AFSK).</string>
 </resources>

@@ -402,14 +402,44 @@ object AprsRepository {
         return true
     }
 
+    /** Apagar seletivo (Configurações → Sistema → Dados locais): só as estações indicadas, com enlaces e trilhas. */
+    suspend fun deleteStations(calls: Set<String>): Boolean {
+        if (calls.isEmpty()) return true
+        val store = stationStore ?: return false
+        val success = withContext(Dispatchers.IO) {
+            try {
+                diskWorker.submit<Boolean> { store.deleteStations(calls); true }.get()
+            } catch (error: Exception) {
+                appContext?.let { CrashLog.recordRecoverable(it, "deleteStations", error) }
+                false
+            }
+        }
+        if (!success) return false
+        _stations.update { map -> map.filterKeys { it !in calls } }
+        _weatherHistory.update { history -> history.filterKeys { it !in calls } }
+        _links.update { list -> list.filter { it.from !in calls && it.to !in calls } }
+        _trails.update { history -> history.filterKeys { it !in calls } }
+        if (_followCall.value in calls) _followCall.value = null
+        return true
+    }
+
+    /** Apaga os objetos e itens criados no app (só no aparelho; não manda "kill" para a rede). */
+    fun clearObjects() { _myObjects.value = emptyList(); saveObjects() }
+
+    /** Apaga as rotas GPX importadas. */
+    fun clearRoutes() { _routes.value = emptyList(); saveRoutes() }
+
     /**
      * #41: Delete only the IDs present at confirmation time, on the serialized database
      * worker, before removing them from the displayed list. Messages received during
      * deletion remain untouched, and failure must not pretend the deletion succeeded.
      */
-    suspend fun clearMessages(category: MessageCategory? = null): Boolean {
+    suspend fun clearMessages(category: MessageCategory? = null): Boolean =
+        deleteMessages(deletionVictimIds(_messages.value, category))
+
+    /** Pedido do OE5REO (16/12/2026): apagar só uma conversa ou uma mensagem, pelos ids escolhidos. */
+    suspend fun deleteMessages(victims: Set<Long>): Boolean {
         val store = messageStore ?: return false
-        val victims = deletionVictimIds(_messages.value, category)
         if (victims.isEmpty()) return true
         val success = withContext(Dispatchers.IO) {
             try {

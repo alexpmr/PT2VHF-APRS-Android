@@ -10,12 +10,26 @@ import com.pt2vhf.aprs.data.AprsRepository
 import com.pt2vhf.aprs.data.Settings
 import com.pt2vhf.aprs.service.AprsService
 import com.pt2vhf.aprs.ui.App
+import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.appupdate.AppUpdateOptions
+import com.google.android.play.core.install.InstallStateUpdatedListener
+import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.InstallStatus
+import com.google.android.play.core.install.model.UpdateAvailability
 import org.osmdroid.config.Configuration
 
 class MainActivity : ComponentActivity() {
     private val permissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         // Reinicia o serviço com as permissões concedidas (GPS, Bluetooth, notificações).
         AprsService.send(this, AprsService.ACTION_RELOAD)
+    }
+
+    // Build da Play: verifica versão nova na loja a cada abertura (In-App Updates, fluxo flexível).
+    private var playUpdates: AppUpdateManager? = null
+    private val playUpdateFlow = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {}
+    private val playInstallListener = InstallStateUpdatedListener { state ->
+        if (state.installStatus() == InstallStatus.DOWNLOADED) playUpdateReady.value = true
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,6 +46,37 @@ class MainActivity : ComponentActivity() {
         // e a barra inferior continuavam na tela, esmagando o campo de escrever a mensagem.
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent { App(onExit = { finish() }) }
+        if (!BuildConfig.SELF_UPDATE && savedInstanceState == null) checkPlayUpdate()
+    }
+
+    private fun checkPlayUpdate() {
+        val manager = runCatching { AppUpdateManagerFactory.create(this) }.getOrNull() ?: return
+        playUpdates = manager
+        manager.registerListener(playInstallListener)
+        completePlayUpdate = { runCatching { manager.completeUpdate() } }
+        manager.appUpdateInfo.addOnSuccessListener { info ->
+            when {
+                info.installStatus() == InstallStatus.DOWNLOADED -> playUpdateReady.value = true
+                info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
+                    info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE) -> runCatching {
+                    manager.startUpdateFlowForResult(info, playUpdateFlow,
+                        AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build())
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Baixou com o app em segundo plano: oferece reiniciar ao voltar.
+        playUpdates?.appUpdateInfo?.addOnSuccessListener { info ->
+            if (info.installStatus() == InstallStatus.DOWNLOADED) playUpdateReady.value = true
+        }
+    }
+
+    override fun onDestroy() {
+        playUpdates?.unregisterListener(playInstallListener)
+        super.onDestroy()
     }
 
     override fun onNewIntent(intent: android.content.Intent) {
@@ -46,6 +91,9 @@ class MainActivity : ComponentActivity() {
         val showUpdateRequests = kotlinx.coroutines.flow.MutableStateFlow(0)
         /** #75: banner só na abertura a frio; rotação, volta do segundo plano e notificação não repetem. */
         var bannerShown = false
+        /** Build da Play: atualização da loja já baixada, esperando reiniciar o app. */
+        val playUpdateReady = kotlinx.coroutines.flow.MutableStateFlow(false)
+        var completePlayUpdate: () -> Unit = {}
     }
 
     fun requestPermissions() {

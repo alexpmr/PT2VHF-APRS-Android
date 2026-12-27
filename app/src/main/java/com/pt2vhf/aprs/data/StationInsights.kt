@@ -78,6 +78,42 @@ fun trailWithin(points: List<TrackPoint>, now: Long, periodMs: Long): List<Track
 fun trailDistanceKm(points: List<TrackPoint>): Double =
     points.zipWithNext().sumOf { (a, b) -> haversineKm(a.lat, a.lon, b.lat, b.lon) }
 
+/** Intervalo sem pontos que encerra um trecho do tracklog (#114). */
+const val TRACK_SEGMENT_GAP_MS = 30 * 60_000L
+
+/** Velocidade aparente (km/h) acima da qual dois pontos seguidos não são ligados (#114: salto de lugar). */
+const val TRACK_SEGMENT_MAX_KMH = 300.0
+
+/**
+ * Separa o tracklog em trechos (#114). Um trecho novo começa quando passa mais de [maxGapMs] sem pontos
+ * (o app ou o tracker ficou desligado, por exemplo de um dia para o outro) ou quando o ponto seguinte está longe
+ * demais para o tempo passado (mais de 1 km a mais de [maxKmh]). Assim o fim de um trecho nunca é ligado por
+ * uma reta ao começo do outro. A ordem de tempo é mantida.
+ */
+fun trackSegments(
+    points: List<TrackPoint>,
+    maxGapMs: Long = TRACK_SEGMENT_GAP_MS,
+    maxKmh: Double = TRACK_SEGMENT_MAX_KMH,
+): List<List<TrackPoint>> {
+    val out = ArrayList<List<TrackPoint>>()
+    var current = ArrayList<TrackPoint>()
+    for (p in points.sortedBy { it.recordedAt }) {
+        val last = current.lastOrNull()
+        if (last != null) {
+            val gapMs = p.recordedAt - last.recordedAt
+            val km = haversineKm(last.lat, last.lon, p.lat, p.lon)
+            val hours = gapMs.coerceAtLeast(1L) / 3_600_000.0
+            if (gapMs > maxGapMs || (km > 1.0 && km / hours > maxKmh)) {
+                out.add(current)
+                current = ArrayList()
+            }
+        }
+        current.add(p)
+    }
+    if (current.isNotEmpty()) out.add(current)
+    return out
+}
+
 private val ALTITUDE = Regex("/A=(-?\\d{6})")
 private val PHG = Regex("PHG(\\d{4})")
 

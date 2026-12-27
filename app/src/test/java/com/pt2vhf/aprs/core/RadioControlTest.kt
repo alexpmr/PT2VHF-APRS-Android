@@ -81,8 +81,24 @@ class RadioControlTest {
 class RadioControlTextTest {
     @Test fun newConnectionErrorsAreTranslated() {
         listOf(com.pt2vhf.aprs.data.InternalText.ERR_BLE_CLOSED, com.pt2vhf.aprs.data.InternalText.ERR_BLE_NO_KISS,
+            com.pt2vhf.aprs.data.InternalText.ERR_BLE_PROGRAMMING_ONLY,
             com.pt2vhf.aprs.data.InternalText.ERR_PTT_FAILED).forEach {
             org.junit.Assert.assertNotNull(it, com.pt2vhf.aprs.UiTextKeys.connectionError(it))
+        }
+    }
+}
+
+class BleProgrammingOnlyTest {
+    @Test fun tidradioNamesAreProgrammingOnly() {
+        listOf("TD-H3", "TD H3", "TDH3", "H3", "H3 Plus", "TIDRADIO H3", "TD-H8", "TD_H9", "tidradio").forEach {
+            org.junit.Assert.assertTrue(it, BleKiss.programmingOnly(it))
+        }
+    }
+
+    @Test fun kissTncsAreNot() {
+        listOf(null, "", "TNC4", "Mobilinkd TNC4", "UV-PRO", "RT-950 Pro", "TH-D75", "ID-5200", "PicoAPRS", "VR-N76",
+            "H30", "HT-H3X").forEach {
+            org.junit.Assert.assertFalse(it.toString(), BleKiss.programmingOnly(it))
         }
     }
 }

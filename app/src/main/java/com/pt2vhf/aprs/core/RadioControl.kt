@@ -33,6 +33,17 @@ object BleKiss {
 
     fun pick(services: Collection<UUID>): Profile? = PROFILES.firstOrNull { it.service in services }
 
+    /**
+     * #113: rádios cujo Bluetooth só serve para programação (app do fabricante), sem TNC KISS nem APRS. Hoje: a
+     * linha TIDRADIO (TD-H3, H3 Plus, TD-H8, TD-H9). Nesses o app explica o motivo e sugere o modem de áudio (AFSK)
+     * em vez de "sem serviço KISS". Pelo nome anunciado, porque não há serviço GATT documentado para identificar.
+     */
+    fun programmingOnly(deviceName: String?): Boolean {
+        val n = deviceName?.trim()?.uppercase()?.replace(" ", "")?.replace("_", "-") ?: return false
+        if (n.isEmpty()) return false
+        return n.contains("TIDRADIO") || Regex("^TD-?H\\d").containsMatchIn(n) || Regex("^H[389](PLUS)?$").matches(n)
+    }
+
     /** O anúncio do aparelho cita algum serviço KISS conhecido? (só para destacar na lista de busca) */
     fun advertisesKiss(services: Collection<UUID>): Boolean = pick(services) != null
 
